@@ -83,14 +83,17 @@ public class LoginPanel extends JPanel {
         }
     }
 
-    private void startGame() {
+    private String getSanitizedPlayerName() {
         String name = username.getText().trim();
         if (name.isEmpty() || name.equals(PLACEHOLDER)) {
-            name = "Player";
+            return "Player";
         }
-        if (name.length() > 16) {
-            name = name.substring(0, 16);
-        }
+        return name.length() > 16 ? name.substring(0, 16) : name;
+    }
+
+    private void startGame() {
+        String name = getSanitizedPlayerName();
+        System.out.println("Agent logged in: " + name);
         frame.setContentPane(new GamePanel(frame, name));
         frame.revalidate();
         frame.repaint();
@@ -110,6 +113,9 @@ public class LoginPanel extends JPanel {
                 getWidth(), getHeight(), new Color(35, 0, 75)
         ));
         g2.fillRect(0, 0, getWidth(), getHeight());
+        g2.setColor(new Color(0, 255, 255, 22));
+        for (int x = 0; x < getWidth(); x += 50) g2.drawLine(x, 0, x, getHeight());
+        for (int y = 0; y < getHeight(); y += 50) g2.drawLine(0, y, getWidth(), y);
         g2.setColor(Color.CYAN);
         g2.setFont(new Font("Arial", Font.BOLD, 65));
         g2.drawString("CYBER CITY", getWidth() / 2 - 220, getHeight() / 2 - 60);
@@ -122,6 +128,7 @@ public class LoginPanel extends JPanel {
         super.paintComponent(g);
         Graphics2D g2 = (Graphics2D) g.create();
         g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        g2.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
 
         if (background != null) {
             g2.drawImage(background, 0, 0, getWidth(), getHeight(), null);
@@ -131,30 +138,17 @@ public class LoginPanel extends JPanel {
 
         int w = getWidth();
         int h = getHeight();
-        g2.setColor(BOX_BG);
-        g2.fillRoundRect(w / 2 - 195, h / 2 + 28, 390, 60, 12, 12);
-        g2.setColor(Color.CYAN);
-        g2.drawRoundRect(w / 2 - 195, h / 2 + 28, 390, 60, 12, 12);
-
-        g2.dispose();
-        g2.setColor(new Color(0, 255, 255, 22));
-        for (int x = 0; x < getWidth(); x += 50) g2.drawLine(x, 0, x, getHeight());
-        for (int y = 0; y < getHeight(); y += 50) g2.drawLine(0, y, getWidth(), y);
-        g2.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
-        g2.setStroke(new BasicStroke(2f));
-        g2.drawRoundRect(w / 2 - 195, h / 2 + 28, 390, 60, 12, 12);
         g2.setColor(new Color(180, 230, 255));
         g2.setFont(new Font("Arial", Font.BOLD, 13));
         g2.drawString("AGENT CODENAME", w / 2 - 190, h / 2 + 20);
-        private String getSanitizedPlayerName() {
-        String name = username.getText().trim();
-        
-    }
-    if (name.isEmpty() || name.equals(PLACEHOLDER)) {
-            return "Player";
-        }
-        return name.length() > 16 ? name.substring(0, 16) : name;
+
+        g2.setColor(BOX_BG);
+        g2.fillRoundRect(w / 2 - 195, h / 2 + 28, 390, 60, 12, 12);
+        g2.setColor(Color.CYAN);
+        g2.setStroke(new BasicStroke(2f));
+        g2.drawRoundRect(w / 2 - 195, h / 2 + 28, 390, 60, 12, 12);
+
+        g2.dispose();
     }
     
 }
-    
