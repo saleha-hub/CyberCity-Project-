@@ -131,5 +131,6 @@ public class LoginPanel extends JPanel {
         g2.drawRoundRect(w / 2 - 195, h / 2 + 28, 390, 60, 12, 12);
 
         g2.dispose();
+        username.setToolTipText("Enter your Cyber Agent codename");
     }
 }
