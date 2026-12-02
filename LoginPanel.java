@@ -143,6 +143,9 @@ public class LoginPanel extends JPanel {
         g2.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
         g2.setStroke(new BasicStroke(2f));
         g2.drawRoundRect(w / 2 - 195, h / 2 + 28, 390, 60, 12, 12);
+        g2.setColor(new Color(180, 230, 255));
+        g2.setFont(new Font("Arial", Font.BOLD, 13));
+        g2.drawString("AGENT CODENAME", w / 2 - 190, h / 2 + 20);
     }
     
 }
