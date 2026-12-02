@@ -9,5 +9,7 @@ public class CyberCity {
     public static final String TITLE = "Cyber City";
 
     public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {
+        });
     }
 }
