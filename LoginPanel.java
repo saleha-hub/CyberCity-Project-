@@ -29,6 +29,7 @@ public class LoginPanel extends JPanel {
         username.setForeground(Color.WHITE);
         username.setCaretColor(Color.CYAN);
         username.setHorizontalAlignment(JTextField.CENTER);
+        username.setToolTipText("Enter your Cyber Agent codename");
         username.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
         username.addActionListener(e -> startGame());
         username.addFocusListener(new java.awt.event.FocusAdapter() {
@@ -53,6 +54,7 @@ public class LoginPanel extends JPanel {
         play.setBackground(BTN_BG);
         play.setFocusPainted(false);
         play.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        play.setToolTipText("Start defending Cyber City");
         play.setBorder(BorderFactory.createLineBorder(Color.CYAN, 3));
         play.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseEntered(java.awt.event.MouseEvent e) {
@@ -102,6 +104,19 @@ public class LoginPanel extends JPanel {
         play.setBounds(w / 2 - 125, h / 2 + 115, 250, 65);
     }
 
+    private void drawFallbackScreen(Graphics2D g2) {
+        g2.setPaint(new GradientPaint(
+                0, 0, new Color(2, 8, 28),
+                getWidth(), getHeight(), new Color(35, 0, 75)
+        ));
+        g2.fillRect(0, 0, getWidth(), getHeight());
+        g2.setColor(Color.CYAN);
+        g2.setFont(new Font("Arial", Font.BOLD, 65));
+        g2.drawString("CYBER CITY", getWidth() / 2 - 220, getHeight() / 2 - 60);
+        g2.setFont(new Font("Arial", Font.PLAIN, 20));
+        g2.drawString("ENTER THE DIGITAL WORLD", getWidth() / 2 - 145, getHeight() / 2 - 15);
+    }
+
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
@@ -111,16 +126,7 @@ public class LoginPanel extends JPanel {
         if (background != null) {
             g2.drawImage(background, 0, 0, getWidth(), getHeight(), null);
         } else {
-            g2.setPaint(new GradientPaint(
-                    0, 0, new Color(2, 8, 28),
-                    getWidth(), getHeight(), new Color(35, 0, 75)
-            ));
-            g2.fillRect(0, 0, getWidth(), getHeight());
-            g2.setColor(Color.CYAN);
-            g2.setFont(new Font("Arial", Font.BOLD, 65));
-            g2.drawString("CYBER CITY", getWidth() / 2 - 220, getHeight() / 2 - 60);
-            g2.setFont(new Font("Arial", Font.PLAIN, 20));
-            g2.drawString("ENTER THE DIGITAL WORLD", getWidth() / 2 - 145, getHeight() / 2 - 15);
+            drawFallbackScreen(g2);
         }
 
         int w = getWidth();
@@ -131,7 +137,4 @@ public class LoginPanel extends JPanel {
         g2.drawRoundRect(w / 2 - 195, h / 2 + 28, 390, 60, 12, 12);
 
         g2.dispose();
-        username.setToolTipText("Enter your Cyber Agent codename");
-        play.setToolTipText("Start defending Cyber City");
     }
-}
