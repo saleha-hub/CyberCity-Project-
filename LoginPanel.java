@@ -28,3 +28,6 @@ public class LoginPanel extends JPanel {
 }
 username.setFont(new Font("Arial", Font.PLAIN, 24));
         username.setOpaque(false);
+        username.setForeground(Color.WHITE);
+        username.setCaretColor(Color.CYAN);
+        
