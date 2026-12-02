@@ -34,12 +34,14 @@ public class LoginPanel extends JPanel {
         username.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
         username.addActionListener(e -> startGame());
         username.addFocusListener(new java.awt.event.FocusAdapter() {
+            @Override
             public void focusGained(java.awt.event.FocusEvent e) {
                 if (username.getText().equals(PLACEHOLDER)) {
                     username.setText("");
                 }
             }
 
+            @Override
             public void focusLost(java.awt.event.FocusEvent e) {
                 if (username.getText().trim().isEmpty()) {
                     username.setText(PLACEHOLDER);
@@ -58,10 +60,12 @@ public class LoginPanel extends JPanel {
         play.setToolTipText("Start defending Cyber City");
         play.setBorder(BorderFactory.createLineBorder(Color.CYAN, 3));
         play.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
             public void mouseEntered(java.awt.event.MouseEvent e) {
                 play.setBackground(BTN_HOVER);
             }
 
+            @Override
             public void mouseExited(java.awt.event.MouseEvent e) {
                 play.setBackground(BTN_BG);
             }
