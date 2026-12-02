@@ -129,6 +129,12 @@ public class LoginPanel extends JPanel {
         }
     }
     g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+    int w = getWidth();
+        int h = getHeight();
+        g2.setColor(new Color(8, 18, 42, 190));
+        g2.fillRoundRect(w / 2 - 195, h / 2 + 28, 390, 60, 12, 12);
+        g2.setColor(Color.CYAN);
+        g2.drawRoundRect(w / 2 - 195, h / 2 + 28, 390, 60, 12, 12);
     } 
     }
 
