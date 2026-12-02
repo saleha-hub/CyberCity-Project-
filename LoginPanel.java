@@ -151,4 +151,7 @@ public class LoginPanel extends JPanel {
         g2.dispose();
     }
     SwingUtilities.invokeLater(() -> play.requestFocusInWindow());
+        g2.setColor(new Color(160, 200, 220, 200));
+        g2.setFont(new Font("Arial", Font.PLAIN, 13));
+        g2.drawString("Press ENTER or click PLAY to begin mission", w / 2 - 135, h - 30);
 }
