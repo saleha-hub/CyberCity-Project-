@@ -30,6 +30,8 @@ public class LoginPanel extends JPanel {
         username.setCaretColor(Color.CYAN);
         username.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
         add(username);
+        JButton play = new JButton("PLAY");
+        play.setFont(new Font("Arial", Font.BOLD, 25));
     }
 }
 
