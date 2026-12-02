@@ -106,6 +106,15 @@ public class LoginPanel extends JPanel {
     }
     username.addActionListener(e -> startGame());
     play.setCursor(new Cursor(Cursor.HAND_CURSOR));
+    play.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent e) {
+                play.setBackground(new Color(115, 20, 220));
+            }
+
+            public void mouseExited(java.awt.event.MouseEvent e) {
+                play.setBackground(new Color(85, 0, 180));
+            }
+        });
     } 
     }
 
