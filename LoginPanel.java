@@ -115,6 +115,19 @@ public class LoginPanel extends JPanel {
                 play.setBackground(new Color(85, 0, 180));
             }
         });
+        private void loadBackground() {
+        try {
+            File f = new File("assets/cyber_city_login.png");
+            if (!f.exists()) {
+                f = new File("CyberCity/assets/cyber_city_login.png");
+            }
+            if (f.exists()) {
+                background = ImageIO.read(f);
+            }
+        } catch (Exception e) {
+            background = null;
+        }
+    }
     } 
     }
 
