@@ -32,6 +32,11 @@ public class LoginPanel extends JPanel {
         add(username);
         JButton play = new JButton("PLAY");
         play.setFont(new Font("Arial", Font.BOLD, 25));
+        play.setForeground(Color.WHITE);
+        play.setBackground(new Color(85, 0, 180));
+        play.setFocusPainted(false);
+        play.setBorder(BorderFactory.createLineBorder(Color.CYAN, 3));
+        add(play);
     }
 }
 
