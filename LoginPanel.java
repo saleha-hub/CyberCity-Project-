@@ -104,6 +104,7 @@ public class LoginPanel extends JPanel {
         frame.revalidate();
         frame.repaint();
     }
+    username.addActionListener(e -> startGame());
     } 
     }
 
