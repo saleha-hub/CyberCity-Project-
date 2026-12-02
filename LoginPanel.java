@@ -28,6 +28,8 @@ public class LoginPanel extends JPanel {
         username.setOpaque(false);
         username.setForeground(Color.WHITE);
         username.setCaretColor(Color.CYAN);
+        username.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
+        add(username);
     }
 }
 
