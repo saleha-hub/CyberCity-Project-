@@ -24,10 +24,10 @@ public class LoginPanel extends JPanel {
         } catch (Exception e) {
             background = null;
         }
-    }
-}
-username.setFont(new Font("Arial", Font.PLAIN, 24));
+        username.setFont(new Font("Arial", Font.PLAIN, 24));
         username.setOpaque(false);
         username.setForeground(Color.WHITE);
         username.setCaretColor(Color.CYAN);
-        
+    }
+}
+
