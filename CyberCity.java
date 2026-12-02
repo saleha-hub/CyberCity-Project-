@@ -1,7 +1,9 @@
 import javax.swing.*;
 import java.awt.*;
 
+// Main entry point for Cyber City game
 public class CyberCity {
+
     public static final int WIDTH = 1280;
     public static final int HEIGHT = 720;
     public static final int MIN_WIDTH = 1000;
