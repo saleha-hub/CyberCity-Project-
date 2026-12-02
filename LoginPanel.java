@@ -122,5 +122,8 @@ public class LoginPanel extends JPanel {
         if (name.length() > 16) {
             name = name.substring(0, 16);
         }
+        private static final Color BTN_BG = new Color(85, 0, 180);
+        private static final Color BTN_HOVER = new Color(115, 20, 220);
+        private static final Color BOX_BG = new Color(8, 18, 42, 190);
     }
 }
