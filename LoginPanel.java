@@ -137,4 +137,8 @@ public class LoginPanel extends JPanel {
         g2.drawRoundRect(w / 2 - 195, h / 2 + 28, 390, 60, 12, 12);
 
         g2.dispose();
+        g2.setColor(new Color(0, 255, 255, 22));
+        for (int x = 0; x < getWidth(); x += 50) g2.drawLine(x, 0, x, getHeight());
+        for (int y = 0; y < getHeight(); y += 50) g2.drawLine(0, y, getWidth(), y);
     }
+    
