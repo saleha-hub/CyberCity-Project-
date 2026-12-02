@@ -19,6 +19,7 @@ public class CyberCity {
             frame.setContentPane(new LoginPanel(frame));
             frame.setVisible(true);
             frame.toFront();
+            System.out.println("Cyber City launched successfully.");
         });
     }
 }
