@@ -8,16 +8,22 @@ public class LoginPanel extends JPanel {
     private static final Color BTN_BG = new Color(85, 0, 180);
     private static final Color BTN_HOVER = new Color(115, 20, 220);
     private static final Color BOX_BG = new Color(8, 18, 42, 190);
+    private static final String PLACEHOLDER = "Enter username";
 
     JFrame frame;
-    JTextField username = new JTextField("Enter username");
+    JTextField username = new JTextField(PLACEHOLDER);
+    JButton play = new JButton("PLAY");
     BufferedImage background;
 
     public LoginPanel(JFrame frame) {
         this.frame = frame;
         setLayout(null);
         loadBackground();
+        setupUsernameField();
+        setupPlayButton();
+    }
 
+    private void setupUsernameField() {
         username.setFont(new Font("Arial", Font.PLAIN, 24));
         username.setOpaque(false);
         username.setForeground(Color.WHITE);
@@ -27,20 +33,21 @@ public class LoginPanel extends JPanel {
         username.addActionListener(e -> startGame());
         username.addFocusListener(new java.awt.event.FocusAdapter() {
             public void focusGained(java.awt.event.FocusEvent e) {
-                if (username.getText().equals("Enter username")) {
+                if (username.getText().equals(PLACEHOLDER)) {
                     username.setText("");
                 }
             }
 
             public void focusLost(java.awt.event.FocusEvent e) {
                 if (username.getText().trim().isEmpty()) {
-                    username.setText("Enter username");
+                    username.setText(PLACEHOLDER);
                 }
             }
         });
         add(username);
+    }
 
-        JButton play = new JButton("PLAY");
+    private void setupPlayButton() {
         play.setFont(new Font("Arial", Font.BOLD, 25));
         play.setForeground(Color.WHITE);
         play.setBackground(BTN_BG);
@@ -56,9 +63,8 @@ public class LoginPanel extends JPanel {
                 play.setBackground(BTN_BG);
             }
         });
-        add(play);
-
         play.addActionListener(e -> startGame());
+        add(play);
     }
 
     private void loadBackground() {
@@ -77,7 +83,7 @@ public class LoginPanel extends JPanel {
 
     private void startGame() {
         String name = username.getText().trim();
-        if (name.isEmpty() || name.equals("Enter username")) {
+        if (name.isEmpty() || name.equals(PLACEHOLDER)) {
             name = "Player";
         }
         if (name.length() > 16) {
@@ -93,7 +99,7 @@ public class LoginPanel extends JPanel {
         int w = getWidth();
         int h = getHeight();
         username.setBounds(w / 2 - 190, h / 2 + 30, 380, 55);
-        getComponent(1).setBounds(w / 2 - 125, h / 2 + 115, 250, 65);
+        play.setBounds(w / 2 - 125, h / 2 + 115, 250, 65);
     }
 
     @Override
@@ -125,30 +131,5 @@ public class LoginPanel extends JPanel {
         g2.drawRoundRect(w / 2 - 195, h / 2 + 28, 390, 60, 12, 12);
 
         g2.dispose();
-    }
-    private static final String PLACEHOLDER = "Enter username";
-    JButton play = new JButton("PLAY");
-    private void setupUsernameField() {
-        username.setFont(new Font("Arial", Font.PLAIN, 24));
-        username.setOpaque(false);
-        username.setForeground(Color.WHITE);
-        username.setCaretColor(Color.CYAN);
-        username.setHorizontalAlignment(JTextField.CENTER);
-        username.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
-        username.addActionListener(e -> startGame());
-        username.addFocusListener(new java.awt.event.FocusAdapter() {
-            public void focusGained(java.awt.event.FocusEvent e) {
-                if (username.getText().equals(PLACEHOLDER)) {
-                    username.setText("");
-                }
-            }
-
-            public void focusLost(java.awt.event.FocusEvent e) {
-                if (username.getText().trim().isEmpty()) {
-                    username.setText(PLACEHOLDER);
-                }
-            }
-        });
-        add(username);
     }
 }
