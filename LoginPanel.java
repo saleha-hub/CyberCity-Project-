@@ -61,8 +61,21 @@ public class LoginPanel extends JPanel {
         if (background != null) {
             g2.drawImage(background, 0, 0, getWidth(), getHeight(), null);
         }
+        else {
+            g2.setPaint(new GradientPaint(
+                    0, 0, new Color(2, 8, 28),
+                    getWidth(), getHeight(), new Color(35, 0, 75)
+            ));
+            g2.fillRect(0, 0, getWidth(), getHeight());
+            g2.setColor(Color.CYAN);
+            g2.setFont(new Font("Arial", Font.BOLD, 65));
+            g2.drawString("CYBER CITY", getWidth() / 2 - 220, getHeight() / 2 - 60);
+            g2.setFont(new Font("Arial", Font.PLAIN, 20));
+            g2.drawString("ENTER THE DIGITAL WORLD", getWidth() / 2 - 145, getHeight() / 2 - 15);
+        }
         g2.dispose();
     }
+    } 
     }
-}
+
 
