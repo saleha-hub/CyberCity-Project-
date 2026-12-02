@@ -132,5 +132,6 @@ public class LoginPanel extends JPanel {
 
         g2.dispose();
         username.setToolTipText("Enter your Cyber Agent codename");
+        play.setToolTipText("Start defending Cyber City");
     }
 }
