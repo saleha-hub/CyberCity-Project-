@@ -4,4 +4,7 @@ import java.awt.*;
 public class CyberCity {
     public static final int WIDTH = 1280;
     public static final int HEIGHT = 720;
+    public static final int MIN_WIDTH = 1000;
+    public static final int MIN_HEIGHT = 650;
+    public static final String TITLE = "Cyber City";
 }
