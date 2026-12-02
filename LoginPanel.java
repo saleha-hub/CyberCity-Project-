@@ -4,16 +4,17 @@ import java.awt.image.BufferedImage;
 import javax.imageio.ImageIO;
 import java.io.File;
 
+// Login screen UI and player entry handler for Cyber City
 public class LoginPanel extends JPanel {
     private static final Color BTN_BG = new Color(85, 0, 180);
     private static final Color BTN_HOVER = new Color(115, 20, 220);
     private static final Color BOX_BG = new Color(8, 18, 42, 190);
     private static final String PLACEHOLDER = "Enter username";
 
-    JFrame frame;
-    JTextField username = new JTextField(PLACEHOLDER);
-    JButton play = new JButton("PLAY");
-    BufferedImage background;
+    private final JFrame frame;
+    private final JTextField username = new JTextField(PLACEHOLDER);
+    private final JButton play = new JButton("PLAY");
+    private BufferedImage background;
 
     public LoginPanel(JFrame frame) {
         this.frame = frame;
@@ -21,6 +22,7 @@ public class LoginPanel extends JPanel {
         loadBackground();
         setupUsernameField();
         setupPlayButton();
+        SwingUtilities.invokeLater(() -> play.requestFocusInWindow());
     }
 
     private void setupUsernameField() {
@@ -33,12 +35,14 @@ public class LoginPanel extends JPanel {
         username.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
         username.addActionListener(e -> startGame());
         username.addFocusListener(new java.awt.event.FocusAdapter() {
+            @Override
             public void focusGained(java.awt.event.FocusEvent e) {
                 if (username.getText().equals(PLACEHOLDER)) {
                     username.setText("");
                 }
             }
 
+            @Override
             public void focusLost(java.awt.event.FocusEvent e) {
                 if (username.getText().trim().isEmpty()) {
                     username.setText(PLACEHOLDER);
@@ -57,10 +61,12 @@ public class LoginPanel extends JPanel {
         play.setToolTipText("Start defending Cyber City");
         play.setBorder(BorderFactory.createLineBorder(Color.CYAN, 3));
         play.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
             public void mouseEntered(java.awt.event.MouseEvent e) {
                 play.setBackground(BTN_HOVER);
             }
 
+            @Override
             public void mouseExited(java.awt.event.MouseEvent e) {
                 play.setBackground(BTN_BG);
             }
@@ -83,14 +89,17 @@ public class LoginPanel extends JPanel {
         }
     }
 
-    private void startGame() {
+    private String getSanitizedPlayerName() {
         String name = username.getText().trim();
         if (name.isEmpty() || name.equals(PLACEHOLDER)) {
-            name = "Player";
+            return "Player";
         }
-        if (name.length() > 16) {
-            name = name.substring(0, 16);
-        }
+        return name.length() > 16 ? name.substring(0, 16) : name;
+    }
+
+    private void startGame() {
+        String name = getSanitizedPlayerName();
+        System.out.println("Agent logged in: " + name);
         frame.setContentPane(new GamePanel(frame, name));
         frame.revalidate();
         frame.repaint();
@@ -110,6 +119,9 @@ public class LoginPanel extends JPanel {
                 getWidth(), getHeight(), new Color(35, 0, 75)
         ));
         g2.fillRect(0, 0, getWidth(), getHeight());
+        g2.setColor(new Color(0, 255, 255, 22));
+        for (int x = 0; x < getWidth(); x += 50) g2.drawLine(x, 0, x, getHeight());
+        for (int y = 0; y < getHeight(); y += 50) g2.drawLine(0, y, getWidth(), y);
         g2.setColor(Color.CYAN);
         g2.setFont(new Font("Arial", Font.BOLD, 65));
         g2.drawString("CYBER CITY", getWidth() / 2 - 220, getHeight() / 2 - 60);
@@ -117,11 +129,30 @@ public class LoginPanel extends JPanel {
         g2.drawString("ENTER THE DIGITAL WORLD", getWidth() / 2 - 145, getHeight() / 2 - 15);
     }
 
+    private void drawInputFrame(Graphics2D g2) {
+        int w = getWidth();
+        int h = getHeight();
+        g2.setColor(new Color(180, 230, 255));
+        g2.setFont(new Font("Arial", Font.BOLD, 13));
+        g2.drawString("AGENT CODENAME", w / 2 - 190, h / 2 + 20);
+
+        g2.setColor(BOX_BG);
+        g2.fillRoundRect(w / 2 - 195, h / 2 + 28, 390, 60, 12, 12);
+        g2.setColor(Color.CYAN);
+        g2.setStroke(new BasicStroke(2f));
+        g2.drawRoundRect(w / 2 - 195, h / 2 + 28, 390, 60, 12, 12);
+
+        g2.setColor(new Color(160, 200, 220, 200));
+        g2.setFont(new Font("Arial", Font.PLAIN, 13));
+        g2.drawString("Press ENTER or click PLAY to begin mission", w / 2 - 135, h - 30);
+    }
+
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
         Graphics2D g2 = (Graphics2D) g.create();
         g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        g2.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
 
         if (background != null) {
             g2.drawImage(background, 0, 0, getWidth(), getHeight(), null);
@@ -129,18 +160,7 @@ public class LoginPanel extends JPanel {
             drawFallbackScreen(g2);
         }
 
-        int w = getWidth();
-        int h = getHeight();
-        g2.setColor(BOX_BG);
-        g2.fillRoundRect(w / 2 - 195, h / 2 + 28, 390, 60, 12, 12);
-        g2.setColor(Color.CYAN);
-        g2.drawRoundRect(w / 2 - 195, h / 2 + 28, 390, 60, 12, 12);
-
+        drawInputFrame(g2);
         g2.dispose();
-        g2.setColor(new Color(0, 255, 255, 22));
-        for (int x = 0; x < getWidth(); x += 50) g2.drawLine(x, 0, x, getHeight());
-        for (int y = 0; y < getHeight(); y += 50) g2.drawLine(0, y, getWidth(), y);
-        g2.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
     }
 }
-    
