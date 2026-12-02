@@ -146,6 +146,14 @@ public class LoginPanel extends JPanel {
         g2.setColor(new Color(180, 230, 255));
         g2.setFont(new Font("Arial", Font.BOLD, 13));
         g2.drawString("AGENT CODENAME", w / 2 - 190, h / 2 + 20);
+        private String getSanitizedPlayerName() {
+        String name = username.getText().trim();
+        
+    }
+    if (name.isEmpty() || name.equals(PLACEHOLDER)) {
+            return "Player";
+        }
+        return name.length() > 16 ? name.substring(0, 16) : name;
     }
     
 }
