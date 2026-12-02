@@ -75,6 +75,13 @@ public class LoginPanel extends JPanel {
         }
         g2.dispose();
     }
+    username.addFocusListener(new java.awt.event.FocusAdapter()) {
+            public void focusGained(java.awt.event.FocusEvent e) {
+                if (username.getText().equals("Enter username")) {
+                    username.setText("");
+                }
+            }
+        }
     } 
     }
 
