@@ -46,6 +46,14 @@ public class LoginPanel extends JPanel {
             frame.revalidate();
             frame.repaint();
         });
+        @Override
+    public void doLayout() {
+        int w = getWidth();
+        int h = getHeight();
+        username.setBounds(w / 2 - 190, h / 2 + 30, 380, 55);
+        getComponent(1).setBounds(w / 2 - 125, h / 2 + 115, 250, 65);
+    }
+    
     }
 }
 
