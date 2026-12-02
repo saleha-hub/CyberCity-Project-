@@ -105,6 +105,7 @@ public class LoginPanel extends JPanel {
         frame.repaint();
     }
     username.addActionListener(e -> startGame());
+    play.setCursor(new Cursor(Cursor.HAND_CURSOR));
     } 
     }
 
