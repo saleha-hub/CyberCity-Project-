@@ -7,4 +7,12 @@ public class CyberCity {
     public static final int MIN_WIDTH = 1000;
     public static final int MIN_HEIGHT = 650;
     public static final String TITLE = "Cyber City";
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {
+            JFrame frame = new JFrame(TITLE);
+            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            frame.setSize(WIDTH, HEIGHT);
+        });
+    }
 }
