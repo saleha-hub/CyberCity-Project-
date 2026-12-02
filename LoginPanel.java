@@ -141,6 +141,9 @@ public class LoginPanel extends JPanel {
         for (int x = 0; x < getWidth(); x += 50) g2.drawLine(x, 0, x, getHeight());
         for (int y = 0; y < getHeight(); y += 50) g2.drawLine(0, y, getWidth(), y);
         g2.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+        g2.setStroke(new BasicStroke(2f));
+        g2.drawRoundRect(w / 2 - 195, h / 2 + 28, 390, 60, 12, 12);
     }
+    
 }
     
