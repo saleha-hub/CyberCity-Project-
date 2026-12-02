@@ -150,5 +150,5 @@ public class LoginPanel extends JPanel {
 
         g2.dispose();
     }
-    
+    SwingUtilities.invokeLater(() -> play.requestFocusInWindow());
 }
