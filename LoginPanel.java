@@ -128,6 +128,7 @@ public class LoginPanel extends JPanel {
             background = null;
         }
     }
+    g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
     } 
     }
 
