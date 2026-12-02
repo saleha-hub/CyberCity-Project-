@@ -17,6 +17,7 @@ public class CyberCity {
             frame.setLocationRelativeTo(null);
             frame.setResizable(true);
             frame.setContentPane(new LoginPanel(frame));
+            frame.setVisible(true);
         });
     }
 }
