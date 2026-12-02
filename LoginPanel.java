@@ -12,5 +12,17 @@ public class LoginPanel extends JPanel {
     public LoginPanel(JFrame frame) {
         this.frame = frame;
         setLayout(null);
+
+        try {
+            File f = new File("assets/cyber_city_login.png");
+            if (!f.exists()) {
+                f = new File("CyberCity/assets/cyber_city_login.png");
+            }
+            if (f.exists()) {
+                background = ImageIO.read(f);
+            }
+        } catch (Exception e) {
+            background = null;
+        }
     }
 }
