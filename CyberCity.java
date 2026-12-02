@@ -13,6 +13,7 @@ public class CyberCity {
             JFrame frame = new JFrame(TITLE);
             frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
             frame.setSize(WIDTH, HEIGHT);
+            frame.setMinimumSize(new Dimension(MIN_WIDTH, MIN_HEIGHT));
         });
     }
 }
