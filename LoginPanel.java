@@ -5,6 +5,10 @@ import javax.imageio.ImageIO;
 import java.io.File;
 
 public class LoginPanel extends JPanel {
+    private static final Color BTN_BG = new Color(85, 0, 180);
+    private static final Color BTN_HOVER = new Color(115, 20, 220);
+    private static final Color BOX_BG = new Color(8, 18, 42, 190);
+
     JFrame frame;
     JTextField username = new JTextField("Enter username");
     BufferedImage background;
@@ -39,17 +43,17 @@ public class LoginPanel extends JPanel {
         JButton play = new JButton("PLAY");
         play.setFont(new Font("Arial", Font.BOLD, 25));
         play.setForeground(Color.WHITE);
-        play.setBackground(new Color(85, 0, 180));
+        play.setBackground(BTN_BG);
         play.setFocusPainted(false);
         play.setCursor(new Cursor(Cursor.HAND_CURSOR));
         play.setBorder(BorderFactory.createLineBorder(Color.CYAN, 3));
         play.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseEntered(java.awt.event.MouseEvent e) {
-                play.setBackground(new Color(115, 20, 220));
+                play.setBackground(BTN_HOVER);
             }
 
             public void mouseExited(java.awt.event.MouseEvent e) {
-                play.setBackground(new Color(85, 0, 180));
+                play.setBackground(BTN_BG);
             }
         });
         add(play);
@@ -75,6 +79,9 @@ public class LoginPanel extends JPanel {
         String name = username.getText().trim();
         if (name.isEmpty() || name.equals("Enter username")) {
             name = "Player";
+        }
+        if (name.length() > 16) {
+            name = name.substring(0, 16);
         }
         frame.setContentPane(new GamePanel(frame, name));
         frame.revalidate();
@@ -112,18 +119,12 @@ public class LoginPanel extends JPanel {
 
         int w = getWidth();
         int h = getHeight();
-        g2.setColor(new Color(8, 18, 42, 190));
+        g2.setColor(BOX_BG);
         g2.fillRoundRect(w / 2 - 195, h / 2 + 28, 390, 60, 12, 12);
         g2.setColor(Color.CYAN);
         g2.drawRoundRect(w / 2 - 195, h / 2 + 28, 390, 60, 12, 12);
 
         g2.dispose();
-    
-        if (name.length() > 16) {
-            name = name.substring(0, 16);
-        }
-        private static final Color BTN_BG = new Color(85, 0, 180);
-        private static final Color BTN_HOVER = new Color(115, 20, 220);
-        private static final Color BOX_BG = new Color(8, 18, 42, 190);
     }
+    private static final String PLACEHOLDER = "Enter username";
 }
