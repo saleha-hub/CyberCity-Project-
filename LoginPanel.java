@@ -128,4 +128,27 @@ public class LoginPanel extends JPanel {
     }
     private static final String PLACEHOLDER = "Enter username";
     JButton play = new JButton("PLAY");
+    private void setupUsernameField() {
+        username.setFont(new Font("Arial", Font.PLAIN, 24));
+        username.setOpaque(false);
+        username.setForeground(Color.WHITE);
+        username.setCaretColor(Color.CYAN);
+        username.setHorizontalAlignment(JTextField.CENTER);
+        username.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
+        username.addActionListener(e -> startGame());
+        username.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusGained(java.awt.event.FocusEvent e) {
+                if (username.getText().equals(PLACEHOLDER)) {
+                    username.setText("");
+                }
+            }
+
+            public void focusLost(java.awt.event.FocusEvent e) {
+                if (username.getText().trim().isEmpty()) {
+                    username.setText(PLACEHOLDER);
+                }
+            }
+        });
+        add(username);
+    }
 }
