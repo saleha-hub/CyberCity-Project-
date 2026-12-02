@@ -10,10 +10,10 @@ public class LoginPanel extends JPanel {
     private static final Color BOX_BG = new Color(8, 18, 42, 190);
     private static final String PLACEHOLDER = "Enter username";
 
-    JFrame frame;
-    JTextField username = new JTextField(PLACEHOLDER);
-    JButton play = new JButton("PLAY");
-    BufferedImage background;
+    private final JFrame frame;
+    private final JTextField username = new JTextField(PLACEHOLDER);
+    private final JButton play = new JButton("PLAY");
+    private BufferedImage background;
 
     public LoginPanel(JFrame frame) {
         this.frame = frame;
@@ -21,6 +21,7 @@ public class LoginPanel extends JPanel {
         loadBackground();
         setupUsernameField();
         setupPlayButton();
+        SwingUtilities.invokeLater(() -> play.requestFocusInWindow());
     }
 
     private void setupUsernameField() {
@@ -123,6 +124,24 @@ public class LoginPanel extends JPanel {
         g2.drawString("ENTER THE DIGITAL WORLD", getWidth() / 2 - 145, getHeight() / 2 - 15);
     }
 
+    private void drawInputFrame(Graphics2D g2) {
+        int w = getWidth();
+        int h = getHeight();
+        g2.setColor(new Color(180, 230, 255));
+        g2.setFont(new Font("Arial", Font.BOLD, 13));
+        g2.drawString("AGENT CODENAME", w / 2 - 190, h / 2 + 20);
+
+        g2.setColor(BOX_BG);
+        g2.fillRoundRect(w / 2 - 195, h / 2 + 28, 390, 60, 12, 12);
+        g2.setColor(Color.CYAN);
+        g2.setStroke(new BasicStroke(2f));
+        g2.drawRoundRect(w / 2 - 195, h / 2 + 28, 390, 60, 12, 12);
+
+        g2.setColor(new Color(160, 200, 220, 200));
+        g2.setFont(new Font("Arial", Font.PLAIN, 13));
+        g2.drawString("Press ENTER or click PLAY to begin mission", w / 2 - 135, h - 30);
+    }
+
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
@@ -136,39 +155,7 @@ public class LoginPanel extends JPanel {
             drawFallbackScreen(g2);
         }
 
-        int w = getWidth();
-        int h = getHeight();
-        g2.setColor(new Color(180, 230, 255));
-        g2.setFont(new Font("Arial", Font.BOLD, 13));
-        g2.drawString("AGENT CODENAME", w / 2 - 190, h / 2 + 20);
-
-        g2.setColor(BOX_BG);
-        g2.fillRoundRect(w / 2 - 195, h / 2 + 28, 390, 60, 12, 12);
-        g2.setColor(Color.CYAN);
-        g2.setStroke(new BasicStroke(2f));
-        g2.drawRoundRect(w / 2 - 195, h / 2 + 28, 390, 60, 12, 12);
-
+        drawInputFrame(g2);
         g2.dispose();
-    }
-    SwingUtilities.invokeLater(() -> play.requestFocusInWindow());
-        g2.setColor(new Color(160, 200, 220, 200));
-        g2.setFont(new Font("Arial", Font.PLAIN, 13));
-        g2.drawString("Press ENTER or click PLAY to begin mission", w / 2 - 135, h - 30);
-        private void drawInputFrame(Graphics2D g2) {
-        int w = getWidth();
-        int h = getHeight();
-        g2.setColor(new Color(180, 230, 255));
-        g2.setFont(new Font("Arial", Font.BOLD, 13));
-        g2.drawString("AGENT CODENAME", w / 2 - 190, h / 2 + 20);
-
-        g2.setColor(BOX_BG);
-        g2.fillRoundRect(w / 2 - 195, h / 2 + 28, 390, 60, 12, 12);
-        g2.setColor(Color.CYAN);
-        g2.setStroke(new BasicStroke(2f));
-        g2.drawRoundRect(w / 2 - 195, h / 2 + 28, 390, 60, 12, 12);
-
-        g2.setColor(new Color(160, 200, 220, 200));
-        g2.setFont(new Font("Arial", Font.PLAIN, 13));
-        g2.drawString("Press ENTER or click PLAY to begin mission", w / 2 - 135, h - 30);
     }
 }
