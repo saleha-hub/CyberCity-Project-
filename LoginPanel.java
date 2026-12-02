@@ -95,6 +95,15 @@ public class LoginPanel extends JPanel {
                 }
             }
         });
+        private void startGame() {
+        String name = username.getText().trim();
+        if (name.isEmpty() || name.equals("Enter username")) {
+            name = "Player";
+        }
+        frame.setContentPane(new GamePanel(frame, name));
+        frame.revalidate();
+        frame.repaint();
+    }
     } 
     }
 
