@@ -127,4 +127,5 @@ public class LoginPanel extends JPanel {
         g2.dispose();
     }
     private static final String PLACEHOLDER = "Enter username";
+    JButton play = new JButton("PLAY");
 }
