@@ -7,4 +7,5 @@ import java.io.File;
 public class LoginPanel extends JPanel {
     JFrame frame;
     JTextField username = new JTextField("Enter username");
+    BufferedImage background;
 }
