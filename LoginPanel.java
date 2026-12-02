@@ -4,6 +4,7 @@ import java.awt.image.BufferedImage;
 import javax.imageio.ImageIO;
 import java.io.File;
 
+// Login screen UI and player entry handler for Cyber City
 public class LoginPanel extends JPanel {
     private static final Color BTN_BG = new Color(85, 0, 180);
     private static final Color BTN_HOVER = new Color(115, 20, 220);
