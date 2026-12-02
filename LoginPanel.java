@@ -37,6 +37,15 @@ public class LoginPanel extends JPanel {
         play.setFocusPainted(false);
         play.setBorder(BorderFactory.createLineBorder(Color.CYAN, 3));
         add(play);
+        play.addActionListener(e -> {
+            String name = username.getText().trim();
+            if (name.isEmpty() || name.equals("Enter username")) {
+                name = "Player";
+            }
+            frame.setContentPane(new GamePanel(frame, name));
+            frame.revalidate();
+            frame.repaint();
+        });
     }
 }
 
