@@ -234,4 +234,10 @@ public class Player {
         g2.drawString(label, x, y - 10);
     }
     public static final int MAX_HEALTH = 100;
+    public void setMaxHealth(int maxHealth) {
+        if (maxHealth > 0) {
+            this.maxHealth = maxHealth;
+            this.health = Math.min(this.health, maxHealth);
+        }
+    }
 }
