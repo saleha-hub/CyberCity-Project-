@@ -4,4 +4,5 @@ import java.awt.Rectangle;
 public class BuildingInfo {
     private String name;
     private String category;
+    private String description;
 }
