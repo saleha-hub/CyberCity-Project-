@@ -18,4 +18,6 @@ public class Player {
   private int score = 0;
  private boolean shieldActive = false;
  private String direction = "DOWN";
+ public Player(String name, int startX, int startY) {
+    }
 }
