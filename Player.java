@@ -150,6 +150,13 @@ public class Player {
         this.direction = "DOWN";
     }
     private void loadSprite() {
+        File file = new File("assets/player.png");
+        if (!file.exists()) {
+            file = new File("CyberCity/assets/player.png");
+        }
+        if (file.exists()) {
+            sprite = new ImageIcon(file.getAbsolutePath()).getImage();
+        }
     }
     private Image sprite;
 }
