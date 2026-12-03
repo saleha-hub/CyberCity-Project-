@@ -24,4 +24,5 @@ public class BuildingInfo {
     public String getName() {
         return name;
     }
+    public String getCategory() { return category; }
 }
