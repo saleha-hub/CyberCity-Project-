@@ -117,4 +117,6 @@ public class Player {
     public int getScore() { return score; }
     public boolean isShieldActive() { return shieldActive; }
     public String getDirection() { return direction; }
+    public void setPosition(int x, int y) {
+    }
 }
