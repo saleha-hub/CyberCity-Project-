@@ -7,37 +7,44 @@ import java.awt.Rectangle;
 public class Player {
     private String name;
     private int x = 600;
-    private int y;
     private int y = 340;
-    private int width;
-   private int height = 48;
-   private int speed = 5;
-   private int health = 100;
-   private int maxHealth = 100;
-   private int energy = 100;
-  private int score = 0;
- private boolean shieldActive = false;
- private String direction = "DOWN";
- public Player(String name, int startX, int startY) {
-    this.name = name;
-    this.x = startX;
-    this.y = startY;
-    }
-    public void moveUp() {
-        y -= speed;
-        direction = "UP";
-    }
-    public void moveDown(int panelHeight) {
-        if (y + height + speed <= panelHeight) {
-            y += speed;
-            direction = "DOWN";
-        }
-        public void moveUp() {
-            if (y - speed >= 0) {
-            y -= speed;
-        }
-        direction = "UP";
-        }
+    private int width = 48;
+    private int height = 48;
+    private int speed = 5;
+    private int health = 100;
+    private int maxHealth = 100;
+    private int energy = 100;
+    private int score = 0;
+    private boolean shieldActive = false;
+    private String direction = "DOWN";
+
+    public Player(String name, int startX, int startY) {
+        this.name = name;
+        this.x = startX;
+        this.y = startY;
     }
 
+    public void moveUp() {
+        y = Math.max(0, y - speed);
+        direction = "UP";
+    }
+
+    public void moveDown(int panelHeight) {
+        y = Math.max(0, Math.min(panelHeight - height, y + speed));
+        direction = "DOWN";
+    }
+
+    public void moveLeft() {
+        x = Math.max(0, x - speed);
+        direction = "LEFT";
+    }
+
+    public void moveRight(int panelWidth) {
+        x = Math.max(0, Math.min(panelWidth - width, x + speed));
+        direction = "RIGHT";
+    }
+    public void takeDamage(int amount) {
+        health = Math.max(0, health - amount);
+        health = Math.max(0, health - actualDamage);
+    }
 }
