@@ -35,4 +35,6 @@ public class Player {
         }
         direction = "DOWN";
     }
+    public void moveLeft() {
+    }
 }
