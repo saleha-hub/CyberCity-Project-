@@ -7,3 +7,4 @@ An interactive 2D top-down cyberpunk simulation built in Java Swing (java.awt & 
 ### Completed Core Modules (4 / 5 Files)
 - [x] **Main.java** — Swing JFrame window launcher, high-DPI rendering hints, clean shutdown hooks, and game loop bootstrap.
 - [x] **Player.java** — Directional movement, sprint boost mechanics, energy consumption/recharge, health (HP), score tracking, and agent rendering.
+- [x] **NPC.java** — Autonomous patrol AI, waypoint/boundary turning, player proximity detection, multi-line cyberpunk dialogue cycling, and visual indicators.
