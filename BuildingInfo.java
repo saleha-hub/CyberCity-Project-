@@ -5,6 +5,10 @@ import java.awt.Rectangle;
 
 // Data model representing an interactive building in Cyber City
 public class BuildingInfo {
+    public static final int DEFAULT_DOOR_WIDTH = 28;
+    public static final int DEFAULT_DOOR_HEIGHT = 22;
+    public static final int DEFAULT_INTERACTION_PADDING = 18;
+
     private String name;
     private String category;
     private String description;
@@ -24,10 +28,46 @@ public class BuildingInfo {
         this.rewardPoints = Math.max(0, rewardPoints);
     }
 
+    public String interact(Player player) {
+        if (player == null) return "Invalid agent.";
+        if (!unlocked) return name + " is currently locked!";
+        if ("Power".equalsIgnoreCase(category)) {
+            visited = true;
+            player.rechargeEnergy(40);
+            return name + ": Recharged +40 Energy!";
+        }
+        if (!visited) {
+            if (!player.useEnergy(energyCost)) {
+                return "Not enough energy (" + energyCost + " required) to access " + name;
+            }
+            visited = true;
+            player.addScore(rewardPoints);
+            if ("Medical".equalsIgnoreCase(category)) {
+                player.heal(25);
+            }
+            return name + " accessed! +" + rewardPoints + " pts";
+        }
+        if ("Medical".equalsIgnoreCase(category)) {
+            player.heal(25);
+            return name + ": Bio-nanites restored +25 HP!";
+        }
+        return description;
+    }
+
+    public boolean isPlayerInRange(Player player) {
+        return player != null && player.getBounds().intersects(getInteractionZone());
+    }
+
     public Rectangle getDoorBounds() {
-        int doorWidth = 28;
-        int doorHeight = 22;
-        return new Rectangle(bounds.x + (bounds.width - doorWidth) / 2, bounds.y + bounds.height - doorHeight, doorWidth, doorHeight);
+        return new Rectangle(bounds.x + (bounds.width - DEFAULT_DOOR_WIDTH) / 2, bounds.y + bounds.height - DEFAULT_DOOR_HEIGHT, DEFAULT_DOOR_WIDTH, DEFAULT_DOOR_HEIGHT);
+    }
+
+    public Rectangle getInteractionZone() {
+        return getInteractionZone(DEFAULT_INTERACTION_PADDING);
+    }
+
+    public Rectangle getInteractionZone(int padding) {
+        return new Rectangle(bounds.x - padding, bounds.y - padding, bounds.width + padding * 2, bounds.height + padding * 2);
     }
 
     public void draw(Graphics2D g2, boolean highlighted) {
@@ -43,6 +83,10 @@ public class BuildingInfo {
         g2.setFont(new Font("Arial", Font.PLAIN, 11));
         g2.setColor(accentColor);
         g2.drawString("[" + category + "]", bounds.x + 10, bounds.y + 42);
+        g2.setColor(new Color(accentColor.getRed(), accentColor.getGreen(), accentColor.getBlue(), 70));
+        for (int wx = bounds.x + 14; wx < bounds.x + bounds.width - 20; wx += 26) {
+            g2.fillRect(wx, bounds.y + 52, 14, 10);
+        }
         Rectangle door = getDoorBounds();
         g2.setColor(new Color(10, 14, 26));
         g2.fillRect(door.x, door.y, door.width, door.height);
@@ -61,6 +105,10 @@ public class BuildingInfo {
         }
     }
 
+    public void reset() {
+        this.visited = false;
+    }
+
     public String getName() { return name; }
     public String getCategory() { return category; }
     public String getDescription() { return description; }
@@ -73,7 +121,9 @@ public class BuildingInfo {
     public void setUnlocked(boolean unlocked) { this.unlocked = unlocked; }
     public int getEnergyCost() { return energyCost; }
     public void setEnergyCost(int energyCost) { this.energyCost = Math.max(0, energyCost); }
-    public Rectangle getInteractionZone(int padding) {
-        return new Rectangle(bounds.x - padding, bounds.y - padding, bounds.width + padding * 2, bounds.height + padding * 2);
+
+    @Override
+    public String toString() {
+        return "BuildingInfo{name='" + name + "', category='" + category + "', visited=" + visited + ", unlocked=" + unlocked + "}";
     }
 }
