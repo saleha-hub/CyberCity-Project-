@@ -1,1 +1,37 @@
-# CyberCity-Project-
+﻿# Cyber City — 2D Java Swing Exploration & Agent Simulation
+
+An interactive 2D top-down cyberpunk simulation built in Java Swing (java.awt & javax.swing) where the player controls an undercover Cyber Agent navigating districts, interacting with AI NPCs, and hacking/unlocking city infrastructure.
+
+## What We Have Done So Far
+
+### Completed Core Modules (4 / 5 Files)
+- [x] **Main.java** — Swing JFrame window launcher, high-DPI rendering hints, clean shutdown hooks, and game loop bootstrap.
+- [x] **Player.java** — Directional movement, sprint boost mechanics, energy consumption/recharge, health (HP), score tracking, and agent rendering.
+- [x] **NPC.java** — Autonomous patrol AI, waypoint/boundary turning, player proximity detection, multi-line cyberpunk dialogue cycling, and visual indicators.
+- [x] **BuildingInfo.java** — Interactive city landmarks (Cyber Lab, Plasma Grid, Neon MedBay, Data Vault, Nexus Citadel) with unlock thresholds, energy/heal rewards, collision helpers, and rooftop beacon visuals.
+- [ ] **GamePanel.java** — Main 60 FPS game loop, keyboard input handler, HUD overlay, and full world integration *(Up Next)*.
+
+### Key Systems Implemented
+1. **Resource Management Loop:** Accessing research/finance buildings costs agent energy (10 pts), while **Plasma Grid** recharges +40 energy and **Neon MedBay** restores +25 HP.
+2. **Score-Gated Progression:** High-tier facilities like **Nexus Citadel** remain locked until the player accumulates 450 points across district missions.
+3. **Collision & Proximity Detection:** Bounding-box obstacle checks (collidesWithAny) and padded interaction zones (getInteractionZone) trigger contextual [E] Interact prompts.
+4. **Custom Procedural Graphics:** Rendered with Graphics2D primitives including neon roof trims, window grids, doorway frames, and status-colored rooftop antenna beacons.
+
+### Planned Controls
+- **W / A / S / D** or **Arrow Keys**: Move Cyber Agent across the city
+- **Shift**: Activate sprint boost (consumes stamina/energy)
+- **E**: Interact with nearby buildings or talk to NPCs
+- **R**: Reset city buildings and mission state
+
+### Build & Run (JDK 17+)
+```bash
+javac *.java
+java Main
+```
+
+### Milestone Summary
+- **Architecture:** Object-oriented separation across entity models (Player, NPC), world structures (BuildingInfo), and window bootstrap (Main).
+- **Status:** Core data models and rendering layers verified and merged via feature-branch Pull Requests.
+
+### Next Session Roadmap
+- Implement GamePanel.java with Timer-driven game loop, double-buffered rendering, live HUD status bars, and win-condition verification.
