@@ -183,4 +183,6 @@ public class Player {
     public String toString() {
         return "Player{name='" + name + "', hp=" + health + ", energy=" + energy + ", dir=" + direction + ", score=" + score + "}";
     }
+    public static final int DEFAULT_WIDTH = 48;
+    public static final int DEFAULT_HEIGHT = 48;
 }
