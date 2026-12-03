@@ -155,4 +155,9 @@ public class BuildingInfo {
     }
     public int getCenterX() { return bounds.x + bounds.width / 2; }
     public int getCenterY() { return bounds.y + bounds.height / 2; }
+    public static List<BuildingInfo> createDefaultCityBuildings() {
+        List<BuildingInfo> list = new ArrayList<>();
+        list.add(new BuildingInfo("Cyber Lab", "Research", "AI neural core and quantum encryption research hub.", new Rectangle(90, 90, 190, 110), Color.CYAN, 150));
+        return list;
+    }
 }
