@@ -243,4 +243,7 @@ public class Player {
     public double getHealthPercentage() {
         return health / (double) maxHealth;
     }
+    public double getEnergyPercentage() {
+        return energy / (double) MAX_ENERGY;
+    }
 }
