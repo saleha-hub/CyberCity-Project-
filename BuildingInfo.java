@@ -136,5 +136,9 @@ public class BuildingInfo {
         
     }
     public boolean tryUnlock(int currentScore) {
+        if (!unlocked && currentScore >= requiredScoreToUnlock) {
+            unlocked = true;
+            return true;
+        }
         }
 }
