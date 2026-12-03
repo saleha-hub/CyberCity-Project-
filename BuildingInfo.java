@@ -107,4 +107,9 @@ public class BuildingInfo {
     public void setUnlocked(boolean unlocked) { this.unlocked = unlocked; }
     public int getEnergyCost() { return energyCost; }
     public void setEnergyCost(int energyCost) { this.energyCost = Math.max(0, energyCost); }
+
+    @Override
+    public String toString() {
+        return "BuildingInfo{name='" + name + "', category='" + category + "', visited=" + visited + ", unlocked=" + unlocked + "}";
+    }
 }
