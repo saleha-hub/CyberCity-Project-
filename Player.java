@@ -30,25 +30,17 @@ public class Player {
     }
 
     public void moveDown(int panelHeight) {
-        if (y + height + speed <= panelHeight) {
-            y += speed;
-        }
+        y = Math.max(0, Math.min(panelHeight - height, y + speed));
         direction = "DOWN";
     }
+
     public void moveLeft() {
         x = Math.max(0, x - speed);
         direction = "LEFT";
     }
+
     public void moveRight(int panelWidth) {
-        x = Math.min(panelWidth - width, x + speed);
+        x = Math.max(0, Math.min(panelWidth - width, x + speed));
         direction = "RIGHT";
-    }
-    public void moveDown(int panelHeight) {
-        y = Math.min(panelHeight - height, y + speed);
-        direction = "DOWN";
-    }
-    public void moveDown(int panelHeight) {
-        y = Math.max(0, Math.min(panelHeight - height, y + speed));
-        direction = "DOWN";
     }
 }
