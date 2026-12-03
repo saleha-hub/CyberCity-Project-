@@ -61,5 +61,9 @@ public class BuildingInfo {
         int doorHeight = 22;
        g2.setColor(accentColor);
         g2.drawRect(bounds.x + (bounds.width - doorWidth) / 2, bounds.y + bounds.height - doorHeight, doorWidth, doorHeight);
+        if (visited) {
+            g2.setColor(Color.GREEN);
+            g2.drawString("✓", bounds.x + bounds.width - 18, bounds.y + 24);
+        }
 }
 }
