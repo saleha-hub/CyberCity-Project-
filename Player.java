@@ -223,5 +223,6 @@ public class Player {
         g2.fillOval(x - 6, y - 6, width + 12, height + 12);
         g2.setColor(new Color(0, 220, 255, 180));
         g2.drawOval(x - 6, y - 6, width + 12, height + 12);
+        g2.drawOval(x - 3, y - 3, width + 6, height + 6);
     }
 }
