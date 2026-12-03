@@ -202,4 +202,7 @@ public class Player {
         Rectangle expanded = new Rectangle(area.x - range, area.y - range, area.width + range * 2, area.height + range * 2);
         return getBounds().intersects(expanded);
     }
+    public boolean collidesWith(Rectangle obstacle) {
+        return obstacle != null && getBounds().intersects(obstacle);
+    }
 }
