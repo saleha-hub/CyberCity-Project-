@@ -194,4 +194,7 @@ public class Player {
     public int getCenterY() {
         return y + height / 2;
     }
+    public double distanceTo(int targetX, int targetY) {
+        return Math.hypot(getCenterX() - targetX, getCenterY() - targetY);
+    }
 }
