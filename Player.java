@@ -21,6 +21,7 @@ public class Player {
  public Player(String name, int startX, int startY) {
     this.name = name;
     this.x = startX;
+    this.y = startY;
     }
 
 }
