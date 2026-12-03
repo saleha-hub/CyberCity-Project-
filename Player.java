@@ -191,4 +191,7 @@ public class Player {
     public int getCenterX() {
         return x + width / 2;
     }
+    public int getCenterY() {
+        return y + height / 2;
+    }
 }
