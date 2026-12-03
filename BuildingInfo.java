@@ -127,4 +127,11 @@ public class BuildingInfo {
         return "BuildingInfo{name='" + name + "', category='" + category + "', visited=" + visited + ", unlocked=" + unlocked + "}";
     }
     private int requiredScoreToUnlock = 0;
+    public int getRequiredScoreToUnlock() { return requiredScoreToUnlock; }
+    public void setRequiredScoreToUnlock(int requiredScoreToUnlock) {
+        this.requiredScoreToUnlock = Math.max(0, requiredScoreToUnlock);
+        if (this.requiredScoreToUnlock > 0) {
+            this.unlocked = false;
+        }
+    }
 }
