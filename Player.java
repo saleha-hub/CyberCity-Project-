@@ -90,5 +90,7 @@ public class Player {
         g2.fillRoundRect(x, y, width, height, 10, 10);
         g2.setColor(new Color(15, 25, 60));
         g2.fillRect(x + 8, y + 12, width - 16, 10);
+        g2.setColor(Color.WHITE);
+        g2.drawRoundRect(x, y, width, height, 10, 10);
     }
 }
