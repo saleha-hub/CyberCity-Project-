@@ -171,4 +171,12 @@ public class BuildingInfo {
         }
         return count;
     }
+    public static int unlockEligibleBuildings(List<BuildingInfo> buildings, int score) {
+        if (buildings == null) return 0;
+        int newlyUnlocked = 0;
+        for (BuildingInfo b : buildings) {
+            if (b != null && b.tryUnlock(score)) newlyUnlocked++;
+        }
+        return newlyUnlocked;
+    }
 }
