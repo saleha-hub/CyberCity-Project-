@@ -9,4 +9,5 @@ public class BuildingInfo {
     private Color accentColor;
     private int rewardPoints;
     private boolean visited = false;
+    private boolean unlocked = true;
 }
