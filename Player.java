@@ -172,5 +172,7 @@ public class Player {
         g2.fillRect(x + 8, y + 12, width - 16, 10);
         g2.setColor(Color.WHITE);
         g2.drawRoundRect(x, y, width, height, 10, 10);
-    }
+        int visorY = direction.equals("UP") ? y + 6 : y + 12;
+        g2.fillRect(x + 8, visorY, width - 16, 10);
+    }   
 }
