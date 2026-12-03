@@ -5,6 +5,10 @@ import java.awt.Rectangle;
 
 // Data model representing an interactive building in Cyber City
 public class BuildingInfo {
+    public static final int DEFAULT_DOOR_WIDTH = 28;
+    public static final int DEFAULT_DOOR_HEIGHT = 22;
+    public static final int DEFAULT_INTERACTION_PADDING = 18;
+
     private String name;
     private String category;
     private String description;
@@ -50,10 +54,16 @@ public class BuildingInfo {
         return description;
     }
 
+    public boolean isPlayerInRange(Player player) {
+        return player != null && player.getBounds().intersects(getInteractionZone());
+    }
+
     public Rectangle getDoorBounds() {
-        int doorWidth = 28;
-        int doorHeight = 22;
-        return new Rectangle(bounds.x + (bounds.width - doorWidth) / 2, bounds.y + bounds.height - doorHeight, doorWidth, doorHeight);
+        return new Rectangle(bounds.x + (bounds.width - DEFAULT_DOOR_WIDTH) / 2, bounds.y + bounds.height - DEFAULT_DOOR_HEIGHT, DEFAULT_DOOR_WIDTH, DEFAULT_DOOR_HEIGHT);
+    }
+
+    public Rectangle getInteractionZone() {
+        return getInteractionZone(DEFAULT_INTERACTION_PADDING);
     }
 
     public Rectangle getInteractionZone(int padding) {
@@ -112,7 +122,4 @@ public class BuildingInfo {
     public String toString() {
         return "BuildingInfo{name='" + name + "', category='" + category + "', visited=" + visited + ", unlocked=" + unlocked + "}";
     }
-    public static final int DEFAULT_DOOR_WIDTH = 28;
-    public static final int DEFAULT_DOOR_HEIGHT = 22;
-    public static final int DEFAULT_INTERACTION_PADDING = 18;
 }
