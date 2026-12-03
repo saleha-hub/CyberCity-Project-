@@ -88,5 +88,7 @@ public class Player {
     public void draw(Graphics2D g2) {
         g2.setColor(Color.CYAN);
         g2.fillRoundRect(x, y, width, height, 10, 10);
+        g2.setColor(new Color(15, 25, 60));
+        g2.fillRect(x + 8, y + 12, width - 16, 10);
     }
 }
