@@ -126,4 +126,5 @@ public class Player {
             this.speed = speed;
         }
     }
+    public int getSpeed() { return speed; }
 }
