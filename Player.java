@@ -86,5 +86,7 @@ public class Player {
         return health > 0;
     }
     public void draw(Graphics2D g2) {
+        g2.setColor(Color.CYAN);
+        g2.fillRoundRect(x, y, width, height, 10, 10);
     }
 }
