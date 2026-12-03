@@ -75,5 +75,8 @@ public class Player {
         if (!shieldActive && useEnergy(20)) {
             shieldActive = true;
         }
+        else {
+            shieldActive = false;
+        }
     }
 }
