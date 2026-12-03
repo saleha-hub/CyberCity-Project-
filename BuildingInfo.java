@@ -126,4 +126,5 @@ public class BuildingInfo {
     public String toString() {
         return "BuildingInfo{name='" + name + "', category='" + category + "', visited=" + visited + ", unlocked=" + unlocked + "}";
     }
+    private int requiredScoreToUnlock = 0;
 }
