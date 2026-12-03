@@ -8,4 +8,5 @@ public class BuildingInfo {
     private Rectangle bounds;
     private Color accentColor;
     private int rewardPoints;
+    private boolean visited = false;
 }
