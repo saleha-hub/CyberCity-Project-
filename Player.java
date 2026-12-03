@@ -252,4 +252,8 @@ public class Player {
     public boolean canActivateShield() {
         return !shieldActive && energy >= SHIELD_COST;
     }
+    public void moveBy(int dx, int dy, int panelWidth, int panelHeight) {
+        x = Math.max(0, Math.min(panelWidth - width, x + dx));
+        y = Math.max(0, Math.min(panelHeight - height, y + dy));
+    }
 }
