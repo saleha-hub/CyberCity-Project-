@@ -4,6 +4,7 @@ import java.awt.Graphics2D;
 import java.awt.Image;
 import java.awt.Rectangle;
 import java.io.File;
+import java.awt.Font;
 
 // Represents the Cyber Agent controlled by the user in Cyber City
 public class Player {
