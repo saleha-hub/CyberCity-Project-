@@ -79,6 +79,14 @@ public class BuildingInfo {
     public String interact(Player player) {
         if (player == null) return "Invalid agent.";
         if (!unlocked) return name + " is currently locked!";
-        return "Entered " + name;
+        if (!visited) {
+            if (!player.useEnergy(energyCost)) {
+                return "Not enough energy (" + energyCost + " required) to access " + name;
+            }
+            visited = true;
+            player.addScore(rewardPoints);
+            return name + " accessed! +" + rewardPoints + " pts";
+        }
+        
     }
 }
