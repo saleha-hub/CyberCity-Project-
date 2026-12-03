@@ -7,4 +7,5 @@ public class BuildingInfo {
     private String description;
     private Rectangle bounds;
     private Color accentColor;
+    private int rewardPoints;
 }
