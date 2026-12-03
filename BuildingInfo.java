@@ -15,5 +15,8 @@ public class BuildingInfo {
         this.name = name;
         this.category = category;
         this.description = description;
+        this.bounds = bounds;
+        this.accentColor = accentColor;
+        this.rewardPoints = rewardPoints;
     }
 }
