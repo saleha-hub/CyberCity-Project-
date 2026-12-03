@@ -114,4 +114,5 @@ public class BuildingInfo {
     }
     public static final int DEFAULT_DOOR_WIDTH = 28;
     public static final int DEFAULT_DOOR_HEIGHT = 22;
+    public static final int DEFAULT_INTERACTION_PADDING = 18;
 }
