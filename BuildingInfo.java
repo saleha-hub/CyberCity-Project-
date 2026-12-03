@@ -179,4 +179,11 @@ public class BuildingInfo {
         }
         return newlyUnlocked;
     }
+    public static BuildingInfo findNearestBuilding(List<BuildingInfo> buildings, Player player) {
+        if (buildings == null || player == null) return null;
+        for (BuildingInfo b : buildings) {
+            if (b != null && b.isPlayerInRange(player)) return b;
+        }
+        return null;
+    }
 }
