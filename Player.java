@@ -92,5 +92,9 @@ public class Player {
         g2.fillRect(x + 8, y + 12, width - 16, 10);
         g2.setColor(Color.WHITE);
         g2.drawRoundRect(x, y, width, height, 10, 10);
-    }
+    if (shieldActive) {
+            g2.setColor(new Color(0, 200, 255, 140));
+            g2.drawOval(x - 6, y - 6, width + 12, height + 12);
+        }
+}
 }
