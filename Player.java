@@ -9,4 +9,5 @@ public class Player {
     private int x = 600;
     private int y;
     private int y = 340;
+    private int width;
 }
