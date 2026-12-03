@@ -43,8 +43,34 @@ public class Player {
         x = Math.max(0, Math.min(panelWidth - width, x + speed));
         direction = "RIGHT";
     }
+
     public void takeDamage(int amount) {
-        health = Math.max(0, health - amount);
+        if (amount <= 0) return;
+        int actualDamage = shieldActive ? amount / 2 : amount;
         health = Math.max(0, health - actualDamage);
+    }
+    public void heal(int amount) {
+        if (amount > 0) {
+            health = Math.min(maxHealth, health + amount);
+        }
+    }
+    public boolean useEnergy(int cost) {
+        if (energy >= cost) {
+            energy -= cost;
+            return true;
+        }
+        return false;
+    }
+    public void rechargeEnergy(int amount) {
+      if (amount > 0) {
+            energy = Math.min(100, energy + amount);
+        }
+    }
+    public void addScore(int points) {
+        if (points > 0) {
+            score += points;
+        }
+    }
+    public void toggleShield() {
     }
 }
