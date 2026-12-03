@@ -50,5 +50,8 @@ public class Player {
         health = Math.max(0, health - actualDamage);
     }
     public void heal(int amount) {
+        if (amount > 0) {
+            health = Math.min(maxHealth, health + amount);
+        }
     }
 }
