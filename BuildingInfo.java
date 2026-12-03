@@ -18,5 +18,7 @@ public class BuildingInfo {
         this.bounds = bounds;
         this.accentColor = accentColor;
         this.rewardPoints = rewardPoints;
+        this.accentColor = accentColor != null ? accentColor : Color.CYAN;
+        this.rewardPoints = Math.max(0, rewardPoints);
     }
 }
