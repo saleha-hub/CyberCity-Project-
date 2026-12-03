@@ -83,6 +83,10 @@ public class BuildingInfo {
         g2.setFont(new Font("Arial", Font.PLAIN, 11));
         g2.setColor(accentColor);
         g2.drawString("[" + category + "]", bounds.x + 10, bounds.y + 42);
+        g2.setColor(new Color(accentColor.getRed(), accentColor.getGreen(), accentColor.getBlue(), 70));
+        for (int wx = bounds.x + 14; wx < bounds.x + bounds.width - 20; wx += 26) {
+            g2.fillRect(wx, bounds.y + 52, 14, 10);
+        }
         Rectangle door = getDoorBounds();
         g2.setColor(new Color(10, 14, 26));
         g2.fillRect(door.x, door.y, door.width, door.height);
