@@ -133,5 +133,8 @@ public class BuildingInfo {
         if (this.requiredScoreToUnlock > 0) {
             this.unlocked = false;
         }
+        
     }
+    public boolean tryUnlock(int currentScore) {
+        }
 }
