@@ -31,4 +31,6 @@ public class BuildingInfo {
     public int getRewardPoints() { return rewardPoints; }
     public boolean isVisited() { return visited; }
     public void setVisited(boolean visited) { this.visited = visited; }
+    public boolean isUnlocked() { return unlocked; }
+    public void setUnlocked(boolean unlocked) { this.unlocked = unlocked; }
 }
