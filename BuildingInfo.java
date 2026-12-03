@@ -69,5 +69,9 @@ public class BuildingInfo {
             g2.setColor(Color.RED);
             g2.drawString("LOCKED", bounds.x + bounds.width - 50, bounds.y + 24);
         }
+        if (highlighted) {
+            g2.setColor(Color.YELLOW);
+            g2.drawString("[E] Interact", bounds.x + 10, bounds.y - 6);
+        }
 }
 }
