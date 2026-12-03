@@ -36,6 +36,7 @@ public class Player {
             if (y - speed >= 0) {
             y -= speed;
         }
+        direction = "UP";
         }
     }
 
