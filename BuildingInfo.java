@@ -155,6 +155,8 @@ public class BuildingInfo {
         g2.setColor(accentColor);
         g2.fillRect(bounds.x, bounds.y, bounds.width, 8);
         g2.fillRect(bounds.x + bounds.width - 18, bounds.y - 12, 3, 12);
+        g2.setColor(unlocked ? Color.GREEN : Color.RED);
+        g2.fillOval(bounds.x + bounds.width - 19, bounds.y - 16, 5, 5);
         g2.setColor(highlighted ? Color.WHITE : accentColor);
         g2.drawRect(bounds.x, bounds.y, bounds.width, bounds.height);
         g2.setFont(new Font("Arial", Font.BOLD, 13));
