@@ -27,5 +27,7 @@ public class Player {
         y -= speed;
         direction = "UP";
     }
+    public void moveDown(int panelHeight) {
+    }
 
 }
