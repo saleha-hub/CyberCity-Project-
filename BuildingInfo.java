@@ -2,6 +2,8 @@ import java.awt.Color;
 import java.awt.Font;
 import java.awt.Graphics2D;
 import java.awt.Rectangle;
+import java.util.ArrayList;
+import java.util.List;
 
 // Data model representing an interactive building in Cyber City
 public class BuildingInfo {
@@ -18,6 +20,7 @@ public class BuildingInfo {
     private boolean visited = false;
     private boolean unlocked = true;
     private int energyCost = 10;
+    private int requiredScoreToUnlock = 0;
 
     public BuildingInfo(String name, String category, String description, Rectangle bounds, Color accentColor, int rewardPoints) {
         this.name = name;
@@ -28,9 +31,57 @@ public class BuildingInfo {
         this.rewardPoints = Math.max(0, rewardPoints);
     }
 
+    public static List<BuildingInfo> createDefaultCityBuildings() {
+        List<BuildingInfo> list = new ArrayList<>();
+        list.add(new BuildingInfo("Cyber Lab", "Research", "AI neural core and quantum encryption research hub.", new Rectangle(90, 90, 190, 110), Color.CYAN, 150));
+        list.add(new BuildingInfo("Plasma Grid", "Power", "High-voltage fusion substation recharging agent suits.", new Rectangle(920, 90, 190, 110), Color.ORANGE, 100));
+        list.add(new BuildingInfo("Neon MedBay", "Medical", "Automated cybernetic trauma and bio-repair clinic.", new Rectangle(90, 480, 190, 110), Color.GREEN, 120));
+        list.add(new BuildingInfo("Data Vault", "Finance", "Encrypted crypto-ledger and high-security server bank.", new Rectangle(920, 480, 190, 110), Color.MAGENTA, 200));
+        BuildingInfo citadel = new BuildingInfo("Nexus Citadel", "Command", "Central mainframe tower governing Cyber City.", new Rectangle(500, 70, 200, 115), new Color(255, 70, 130), 500);
+        citadel.setRequiredScoreToUnlock(450);
+        list.add(citadel);
+        return list;
+    }
+
+    public static int countVisited(List<BuildingInfo> buildings) {
+        if (buildings == null) return 0;
+        int count = 0;
+        for (BuildingInfo b : buildings) {
+            if (b != null && b.isVisited()) count++;
+        }
+        return count;
+    }
+
+    public static int unlockEligibleBuildings(List<BuildingInfo> buildings, int score) {
+        if (buildings == null) return 0;
+        int newlyUnlocked = 0;
+        for (BuildingInfo b : buildings) {
+            if (b != null && b.tryUnlock(score)) newlyUnlocked++;
+        }
+        return newlyUnlocked;
+    }
+
+    public static BuildingInfo findNearestBuilding(List<BuildingInfo> buildings, Player player) {
+        if (buildings == null || player == null) return null;
+        for (BuildingInfo b : buildings) {
+            if (b != null && b.isPlayerInRange(player)) return b;
+        }
+        return null;
+    }
+
+    public boolean tryUnlock(int currentScore) {
+        if (!unlocked && currentScore >= requiredScoreToUnlock) {
+            unlocked = true;
+            return true;
+        }
+        return false;
+    }
+
     public String interact(Player player) {
         if (player == null) return "Invalid agent.";
-        if (!unlocked) return name + " is currently locked!";
+        if (!unlocked && !tryUnlock(player.getScore())) {
+            return name + " locked! Requires " + requiredScoreToUnlock + " pts.";
+        }
         if ("Power".equalsIgnoreCase(category)) {
             visited = true;
             player.rechargeEnergy(40);
@@ -94,12 +145,15 @@ public class BuildingInfo {
         g2.drawRect(door.x, door.y, door.width, door.height);
         if (!unlocked) {
             g2.setColor(Color.RED);
-            g2.drawString("LOCKED", bounds.x + bounds.width - 50, bounds.y + 24);
+            g2.drawString("LOCKED (" + requiredScoreToUnlock + "pt)", bounds.x + bounds.width - 88, bounds.y + 24);
         } else if (visited) {
             g2.setColor(Color.GREEN);
             g2.drawString("DONE", bounds.x + bounds.width - 38, bounds.y + 24);
         }
         if (highlighted) {
+            Rectangle zone = getInteractionZone();
+            g2.setColor(new Color(255, 255, 0, 75));
+            g2.drawRect(zone.x, zone.y, zone.width, zone.height);
             g2.setColor(Color.YELLOW);
             g2.drawString("[E] Interact", bounds.x + 10, bounds.y - 6);
         }
@@ -107,12 +161,17 @@ public class BuildingInfo {
 
     public void reset() {
         this.visited = false;
+        if (requiredScoreToUnlock > 0) {
+            this.unlocked = false;
+        }
     }
 
     public String getName() { return name; }
     public String getCategory() { return category; }
     public String getDescription() { return description; }
     public Rectangle getBounds() { return bounds; }
+    public int getCenterX() { return bounds.x + bounds.width / 2; }
+    public int getCenterY() { return bounds.y + bounds.height / 2; }
     public Color getAccentColor() { return accentColor; }
     public int getRewardPoints() { return rewardPoints; }
     public boolean isVisited() { return visited; }
@@ -121,9 +180,25 @@ public class BuildingInfo {
     public void setUnlocked(boolean unlocked) { this.unlocked = unlocked; }
     public int getEnergyCost() { return energyCost; }
     public void setEnergyCost(int energyCost) { this.energyCost = Math.max(0, energyCost); }
+    public int getRequiredScoreToUnlock() { return requiredScoreToUnlock; }
+    public void setRequiredScoreToUnlock(int requiredScoreToUnlock) {
+        this.requiredScoreToUnlock = Math.max(0, requiredScoreToUnlock);
+        if (this.requiredScoreToUnlock > 0) {
+            this.unlocked = false;
+        }
+    }
 
     @Override
     public String toString() {
         return "BuildingInfo{name='" + name + "', category='" + category + "', visited=" + visited + ", unlocked=" + unlocked + "}";
+    }
+    public static boolean areAllVisited(List<BuildingInfo> buildings) {
+        return buildings != null && !buildings.isEmpty() && countVisited(buildings) == buildings.size();
+    }
+    public static void resetAll(List<BuildingInfo> buildings) {
+        if (buildings == null) return;
+        for (BuildingInfo b : buildings) {
+            if (b != null) b.reset();
+        }
     }
 }
