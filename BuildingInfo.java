@@ -18,6 +18,7 @@ public class BuildingInfo {
     private boolean visited = false;
     private boolean unlocked = true;
     private int energyCost = 10;
+    private int requiredScoreToUnlock = 0;
 
     public BuildingInfo(String name, String category, String description, Rectangle bounds, Color accentColor, int rewardPoints) {
         this.name = name;
@@ -28,9 +29,19 @@ public class BuildingInfo {
         this.rewardPoints = Math.max(0, rewardPoints);
     }
 
+    public boolean tryUnlock(int currentScore) {
+        if (!unlocked && currentScore >= requiredScoreToUnlock) {
+            unlocked = true;
+            return true;
+        }
+        return false;
+    }
+
     public String interact(Player player) {
         if (player == null) return "Invalid agent.";
-        if (!unlocked) return name + " is currently locked!";
+        if (!unlocked && !tryUnlock(player.getScore())) {
+            return name + " locked! Requires " + requiredScoreToUnlock + " pts.";
+        }
         if ("Power".equalsIgnoreCase(category)) {
             visited = true;
             player.rechargeEnergy(40);
@@ -107,6 +118,9 @@ public class BuildingInfo {
 
     public void reset() {
         this.visited = false;
+        if (requiredScoreToUnlock > 0) {
+            this.unlocked = false;
+        }
     }
 
     public String getName() { return name; }
@@ -121,24 +135,16 @@ public class BuildingInfo {
     public void setUnlocked(boolean unlocked) { this.unlocked = unlocked; }
     public int getEnergyCost() { return energyCost; }
     public void setEnergyCost(int energyCost) { this.energyCost = Math.max(0, energyCost); }
-
-    @Override
-    public String toString() {
-        return "BuildingInfo{name='" + name + "', category='" + category + "', visited=" + visited + ", unlocked=" + unlocked + "}";
-    }
-    private int requiredScoreToUnlock = 0;
     public int getRequiredScoreToUnlock() { return requiredScoreToUnlock; }
     public void setRequiredScoreToUnlock(int requiredScoreToUnlock) {
         this.requiredScoreToUnlock = Math.max(0, requiredScoreToUnlock);
         if (this.requiredScoreToUnlock > 0) {
             this.unlocked = false;
         }
-        
     }
-    public boolean tryUnlock(int currentScore) {
-        if (!unlocked && currentScore >= requiredScoreToUnlock) {
-            unlocked = true;
-            return true;
-        }
-        }
+
+    @Override
+    public String toString() {
+        return "BuildingInfo{name='" + name + "', category='" + category + "', visited=" + visited + ", unlocked=" + unlocked + "}";
+    }
 }
