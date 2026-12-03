@@ -122,6 +122,8 @@ public class Player {
         this.y = y;
     }
     public void setSpeed(int speed) {
-        this.speed = speed;
+        if (speed > 0) {
+            this.speed = speed;
+        }
     }
 }
