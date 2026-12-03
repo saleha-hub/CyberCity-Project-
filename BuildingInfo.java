@@ -33,4 +33,6 @@ public class BuildingInfo {
     public void setVisited(boolean visited) { this.visited = visited; }
     public boolean isUnlocked() { return unlocked; }
     public void setUnlocked(boolean unlocked) { this.unlocked = unlocked; }
+    public int getEnergyCost() { return energyCost; }
+    public void setEnergyCost(int energyCost) { this.energyCost = Math.max(0, energyCost); }
 }
