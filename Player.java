@@ -44,6 +44,6 @@ public class Player {
         direction = "RIGHT";
     }
     public void moveDown(int panelHeight) {
-        
+        y = Math.min(panelHeight - height, y + speed);
     }
 }
