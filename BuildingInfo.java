@@ -38,4 +38,8 @@ public class BuildingInfo {
     public void setUnlocked(boolean unlocked) { this.unlocked = unlocked; }
     public int getEnergyCost() { return energyCost; }
     public void setEnergyCost(int energyCost) { this.energyCost = Math.max(0, energyCost); }
+    public void draw(Graphics2D g2, boolean highlighted) {
+        g2.setColor(new Color(22, 28, 48));
+        g2.fillRect(bounds.x, bounds.y, bounds.width, bounds.height);
+    }
 }
