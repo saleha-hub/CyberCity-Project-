@@ -267,4 +267,7 @@ public class Player {
             this.name = name.trim();
         }
     }
+    public Player(String name) {
+        this(name, 600, 340);
+    }
 }
