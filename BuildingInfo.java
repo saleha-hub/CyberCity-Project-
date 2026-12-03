@@ -6,4 +6,5 @@ public class BuildingInfo {
     private String category;
     private String description;
     private Rectangle bounds;
+    private Color accentColor;
 }
