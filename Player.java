@@ -45,5 +45,6 @@ public class Player {
     }
     public void takeDamage(int amount) {
         health = Math.max(0, health - amount);
+        health = Math.max(0, health - actualDamage);
     }
 }
