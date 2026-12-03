@@ -37,5 +37,6 @@ public class Player {
     }
     public void moveLeft() {
         x = Math.max(0, x - speed);
+        direction = "LEFT";
     }
 }
