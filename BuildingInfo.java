@@ -4,6 +4,10 @@ import java.awt.Rectangle;
 import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Rectangle;
+import java.awt.Color;
+import java.awt.Font;
+import java.awt.Graphics2D;
+import java.awt.Rectangle;
 public class BuildingInfo {
     private String name;
     private String category;
