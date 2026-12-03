@@ -28,4 +28,5 @@ public class BuildingInfo {
     public String getDescription() { return description; }
     public Rectangle getBounds() { return bounds; }
     public Color getAccentColor() { return accentColor; }
+    public int getRewardPoints() { return rewardPoints; }
 }
