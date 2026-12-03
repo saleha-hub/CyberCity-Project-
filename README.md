@@ -16,3 +16,5 @@ An interactive 2D top-down cyberpunk simulation built in Java Swing (java.awt & 
 2. **Score-Gated Progression:** High-tier facilities like **Nexus Citadel** remain locked until the player accumulates 450 points across district missions.
 3. **Collision & Proximity Detection:** Bounding-box obstacle checks (collidesWithAny) and padded interaction zones (getInteractionZone) trigger contextual [E] Interact prompts.
 4. **Custom Procedural Graphics:** Rendered with Graphics2D primitives including neon roof trims, window grids, doorway frames, and status-colored rooftop antenna beacons.
+
+### Planned Controls
