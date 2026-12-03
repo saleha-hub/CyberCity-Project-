@@ -112,4 +112,6 @@ public class BuildingInfo {
     public String toString() {
         return "BuildingInfo{name='" + name + "', category='" + category + "', visited=" + visited + ", unlocked=" + unlocked + "}";
     }
+    public static final int DEFAULT_DOOR_WIDTH = 28;
+    public static final int DEFAULT_DOOR_HEIGHT = 22;
 }
