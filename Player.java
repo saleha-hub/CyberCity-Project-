@@ -8,4 +8,5 @@ public class Player {
     private String name;
     private int x = 600;
     private int y;
+    private int y = 340;
 }
