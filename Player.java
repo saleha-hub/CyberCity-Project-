@@ -226,8 +226,11 @@ public class Player {
         g2.drawOval(x - 3, y - 3, width + 6, height + 6);
     }
     private void drawNameTag(Graphics2D g2) {
+        String label = name != null ? name : "Player";
         g2.setFont(new Font("Arial", Font.BOLD, 12));
+        g2.setColor(Color.BLACK);
+        g2.drawString(label, x + 1, y - 9);
         g2.setColor(Color.WHITE);
-        g2.drawString(name != null ? name : "Player", x, y - 10);
+        g2.drawString(label, x, y - 10);
     }
 }
