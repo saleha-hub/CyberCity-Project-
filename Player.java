@@ -178,8 +178,9 @@ public class Player {
         this.shieldActive = false;
         this.direction = "DOWN";
     }
+    
     @Override
     public String toString() {
-        return "Player{name='" + name + "', hp=" + health + ", score=" + score + "}";
+        return "Player{name='" + name + "', hp=" + health + ", energy=" + energy + ", dir=" + direction + ", score=" + score + "}";
     }
 }
