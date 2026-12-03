@@ -40,5 +40,6 @@ public class Player {
         direction = "LEFT";
     }
     public void moveRight(int panelWidth) {
+        x = Math.min(panelWidth - width, x + speed);
     }
 }
