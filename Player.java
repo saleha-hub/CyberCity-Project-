@@ -240,4 +240,7 @@ public class Player {
             this.health = Math.min(this.health, maxHealth);
         }
     }
+    public double getHealthPercentage() {
+        return health / (double) maxHealth;
+    }
 }
