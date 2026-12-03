@@ -43,5 +43,7 @@ public class BuildingInfo {
         g2.fillRect(bounds.x, bounds.y, bounds.width, bounds.height);
         g2.setColor(highlighted ? Color.WHITE : accentColor);
         g2.drawRect(bounds.x, bounds.y, bounds.width, bounds.height);
+        g2.setColor(accentColor);
+        g2.fillRect(bounds.x, bounds.y, bounds.width, 8);
     }
 }
