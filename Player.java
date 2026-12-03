@@ -187,4 +187,5 @@ public class Player {
     public static final int DEFAULT_HEIGHT = 48;
     public static final int MAX_ENERGY = 100;
     public static final int SHIELD_COST = 20;
+    public static final int DEFAULT_SPEED = 5;
 }
