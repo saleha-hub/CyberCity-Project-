@@ -114,4 +114,5 @@ public class Player {
     public int getY() { return y; }
     public int getHealth() { return health; }
     public int getEnergy() { return energy; }
+    public int getScore() { return score; }
 }
