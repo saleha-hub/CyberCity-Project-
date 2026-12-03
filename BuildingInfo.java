@@ -10,4 +10,5 @@ public class BuildingInfo {
     private int rewardPoints;
     private boolean visited = false;
     private boolean unlocked = true;
+    private int energyCost = 10;
 }
