@@ -24,10 +24,35 @@ public class BuildingInfo {
         this.rewardPoints = Math.max(0, rewardPoints);
     }
 
+    public String interact(Player player) {
+        if (player == null) return "Invalid agent.";
+        if (!unlocked) return name + " is currently locked!";
+        if (!visited) {
+            if (!player.useEnergy(energyCost)) {
+                return "Not enough energy (" + energyCost + " required) to access " + name;
+            }
+            visited = true;
+            player.addScore(rewardPoints);
+            if ("Medical".equalsIgnoreCase(category)) {
+                player.heal(25);
+            }
+            return name + " accessed! +" + rewardPoints + " pts";
+        }
+        if ("Medical".equalsIgnoreCase(category)) {
+            player.heal(25);
+            return name + ": Bio-nanites restored +25 HP!";
+        }
+        return description;
+    }
+
     public Rectangle getDoorBounds() {
         int doorWidth = 28;
         int doorHeight = 22;
         return new Rectangle(bounds.x + (bounds.width - doorWidth) / 2, bounds.y + bounds.height - doorHeight, doorWidth, doorHeight);
+    }
+
+    public Rectangle getInteractionZone(int padding) {
+        return new Rectangle(bounds.x - padding, bounds.y - padding, bounds.width + padding * 2, bounds.height + padding * 2);
     }
 
     public void draw(Graphics2D g2, boolean highlighted) {
@@ -73,20 +98,4 @@ public class BuildingInfo {
     public void setUnlocked(boolean unlocked) { this.unlocked = unlocked; }
     public int getEnergyCost() { return energyCost; }
     public void setEnergyCost(int energyCost) { this.energyCost = Math.max(0, energyCost); }
-    public Rectangle getInteractionZone(int padding) {
-        return new Rectangle(bounds.x - padding, bounds.y - padding, bounds.width + padding * 2, bounds.height + padding * 2);
-    }
-    public String interact(Player player) {
-        if (player == null) return "Invalid agent.";
-        if (!unlocked) return name + " is currently locked!";
-        if (!visited) {
-            if (!player.useEnergy(energyCost)) {
-                return "Not enough energy (" + energyCost + " required) to access " + name;
-            }
-            visited = true;
-            player.addScore(rewardPoints);
-            return name + " accessed! +" + rewardPoints + " pts";
-        }
-        return description;
-    }
 }
