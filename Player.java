@@ -1,5 +1,6 @@
 import javax.swing.ImageIcon;
 import java.awt.Color;
+import java.awt.Font;
 import java.awt.Graphics2D;
 import java.awt.Image;
 import java.awt.Rectangle;
@@ -7,15 +8,21 @@ import java.io.File;
 
 // Represents the Cyber Agent controlled by the user in Cyber City
 public class Player {
+    public static final int DEFAULT_WIDTH = 48;
+    public static final int DEFAULT_HEIGHT = 48;
+    public static final int DEFAULT_SPEED = 5;
+    public static final int MAX_ENERGY = 100;
+    public static final int SHIELD_COST = 20;
+
     private String name;
     private int x = 600;
     private int y = 340;
-    private int width = 48;
-    private int height = 48;
-    private int speed = 5;
+    private int width = DEFAULT_WIDTH;
+    private int height = DEFAULT_HEIGHT;
+    private int speed = DEFAULT_SPEED;
     private int health = 100;
     private int maxHealth = 100;
-    private int energy = 100;
+    private int energy = MAX_ENERGY;
     private int score = 0;
     private boolean shieldActive = false;
     private String direction = "DOWN";
@@ -83,7 +90,7 @@ public class Player {
 
     public void rechargeEnergy(int amount) {
         if (amount > 0) {
-            energy = Math.min(100, energy + amount);
+            energy = Math.min(MAX_ENERGY, energy + amount);
         }
     }
 
@@ -94,7 +101,7 @@ public class Player {
     }
 
     public void toggleShield() {
-        if (!shieldActive && useEnergy(20)) {
+        if (!shieldActive && useEnergy(SHIELD_COST)) {
             shieldActive = true;
         } else {
             shieldActive = false;
@@ -111,6 +118,20 @@ public class Player {
 
     public boolean isAlive() {
         return health > 0;
+    }
+
+    public double distanceTo(int targetX, int targetY) {
+        return Math.hypot(getCenterX() - targetX, getCenterY() - targetY);
+    }
+
+    public boolean isNear(Rectangle area, int range) {
+        if (area == null) return false;
+        Rectangle expanded = new Rectangle(area.x - range, area.y - range, area.width + range * 2, area.height + range * 2);
+        return getBounds().intersects(expanded);
+    }
+
+    public boolean collidesWith(Rectangle obstacle) {
+        return obstacle != null && getBounds().intersects(obstacle);
     }
 
     private void drawFallbackAvatar(Graphics2D g2) {
@@ -141,6 +162,7 @@ public class Player {
         int hpWidth = (int) ((health / (double) maxHealth) * width);
         g2.setColor(health > 30 ? Color.GREEN : Color.RED);
         g2.fillRect(x, y - 5, hpWidth, 4);
+        g2.setFont(new Font("Arial", Font.BOLD, 12));
         g2.setColor(Color.WHITE);
         g2.drawString(name != null ? name : "Player", x, y - 10);
     }
@@ -148,6 +170,8 @@ public class Player {
     public String getName() { return name; }
     public int getX() { return x; }
     public int getY() { return y; }
+    public int getCenterX() { return x + width / 2; }
+    public int getCenterY() { return y + height / 2; }
     public int getHealth() { return health; }
     public int getMaxHealth() { return maxHealth; }
     public int getEnergy() { return energy; }
@@ -172,14 +196,25 @@ public class Player {
     public void reset(int startX, int startY) {
         this.x = startX;
         this.y = startY;
+        this.speed = DEFAULT_SPEED;
         this.health = maxHealth;
-        this.energy = 100;
+        this.energy = MAX_ENERGY;
         this.score = 0;
         this.shieldActive = false;
         this.direction = "DOWN";
     }
+
     @Override
     public String toString() {
-        return "Player{name='" + name + "', hp=" + health + ", score=" + score + "}";
+        return "Player{name='" + name + "', hp=" + health + ", energy=" + energy + ", dir=" + direction + ", score=" + score + "}";
+    }
+    private void drawHealthBar(Graphics2D g2) {
+        g2.setColor(Color.DARK_GRAY);
+        g2.fillRect(x, y - 5, width, 4);
+        int hpWidth = (int) ((health / (double) maxHealth) * width);
+        g2.setColor(health > 30 ? Color.GREEN : Color.RED);
+        g2.fillRect(x, y - 5, hpWidth, 4);
+        Color barColor = health > 60 ? Color.GREEN : (health > 30 ? Color.YELLOW : Color.RED);
+        g2.setColor(barColor);
     }
 }
