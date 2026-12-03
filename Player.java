@@ -32,6 +32,8 @@ public class Player {
             y += speed;
             direction = "DOWN";
         }
+        public void moveUp() {
+        }
     }
 
 }
