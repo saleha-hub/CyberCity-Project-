@@ -214,5 +214,7 @@ public class Player {
         int hpWidth = (int) ((health / (double) maxHealth) * width);
         g2.setColor(health > 30 ? Color.GREEN : Color.RED);
         g2.fillRect(x, y - 5, hpWidth, 4);
+        Color barColor = health > 60 ? Color.GREEN : (health > 30 ? Color.YELLOW : Color.RED);
+        g2.setColor(barColor);
     }
 }
