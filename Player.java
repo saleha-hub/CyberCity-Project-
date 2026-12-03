@@ -225,4 +225,9 @@ public class Player {
         g2.drawOval(x - 6, y - 6, width + 12, height + 12);
         g2.drawOval(x - 3, y - 3, width + 6, height + 6);
     }
+    private void drawNameTag(Graphics2D g2) {
+        g2.setFont(new Font("Arial", Font.BOLD, 12));
+        g2.setColor(Color.WHITE);
+        g2.drawString(name != null ? name : "Player", x, y - 10);
+    }
 }
