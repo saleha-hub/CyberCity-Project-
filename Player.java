@@ -83,6 +83,6 @@ public class Player {
         return new Rectangle(x, y, width, height);
     }
     public boolean isAlive() {
-        return false;
+        return health > 0;
     }
 }
