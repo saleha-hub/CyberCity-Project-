@@ -197,4 +197,9 @@ public class Player {
     public double distanceTo(int targetX, int targetY) {
         return Math.hypot(getCenterX() - targetX, getCenterY() - targetY);
     }
+    public boolean isNear(Rectangle area, int range) {
+        if (area == null) return false;
+        Rectangle expanded = new Rectangle(area.x - range, area.y - range, area.width + range * 2, area.height + range * 2);
+        return getBounds().intersects(expanded);
+    }
 }
