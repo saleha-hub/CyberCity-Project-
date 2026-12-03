@@ -16,5 +16,5 @@ public class Player {
    private int maxHealth = 100;
    private int energy = 100;
   private int score = 0;
-  private boolean shieldActive;
+ private boolean shieldActive = false;
 }
