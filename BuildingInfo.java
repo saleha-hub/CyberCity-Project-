@@ -76,4 +76,9 @@ public class BuildingInfo {
     public Rectangle getInteractionZone(int padding) {
         return new Rectangle(bounds.x - padding, bounds.y - padding, bounds.width + padding * 2, bounds.height + padding * 2);
     }
+    public String interact(Player player) {
+        if (player == null) return "Invalid agent.";
+        if (!unlocked) return name + " is currently locked!";
+        return "Entered " + name;
+    }
 }
