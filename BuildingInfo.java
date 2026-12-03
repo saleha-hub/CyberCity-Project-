@@ -212,4 +212,12 @@ public class BuildingInfo {
         String state = !unlocked ? "LOCKED (" + requiredScoreToUnlock + " pts)" : (visited ? "COMPLETED" : "ACTIVE (+" + rewardPoints + " pts)");
         return name + " [" + category + "] - " + state;
     }
+    public static int getTotalAvailablePoints(List<BuildingInfo> buildings) {
+        if (buildings == null) return 0;
+        int total = 0;
+        for (BuildingInfo b : buildings) {
+            if (b != null) total += b.getRewardPoints();
+        }
+        return total;
+    }
 }
