@@ -54,4 +54,7 @@ public class Player {
             health = Math.min(maxHealth, health + amount);
         }
     }
+    public boolean useEnergy(int cost) {
+        return false;
+    }
 }
