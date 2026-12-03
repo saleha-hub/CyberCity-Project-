@@ -112,4 +112,9 @@ public class Player {
     public String getName() { return name; }
     public int getX() { return x; }
     public int getY() { return y; }
+    public int getHealth() { return health; }
+    public int getEnergy() { return energy; }
+    public int getScore() { return score; }
+    public boolean isShieldActive() { return shieldActive; }
+    public String getDirection() { return direction; }
 }
