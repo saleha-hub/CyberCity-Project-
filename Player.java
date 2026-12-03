@@ -115,4 +115,6 @@ public class Player {
     public int getHealth() { return health; }
     public int getEnergy() { return energy; }
     public int getScore() { return score; }
+    public boolean isShieldActive() { return shieldActive; }
+    public String getDirection() { return direction; }
 }
