@@ -1,0 +1,22 @@
+import java.awt.Color;
+import java.awt.Color;
+import java.awt.Rectangle;
+public class BuildingInfo {
+    private String name;
+    private String category;
+    private String description;
+    private Rectangle bounds;
+    private Color accentColor;
+    private int rewardPoints;
+    private boolean visited = false;
+    private boolean unlocked = true;
+    private int energyCost = 10;
+    public BuildingInfo(String name, String category, String description, Rectangle bounds, Color accentColor, int rewardPoints) {
+        this.name = name;
+        this.category = category;
+        this.description = description;
+        this.bounds = bounds;
+        this.accentColor = accentColor;
+        this.rewardPoints = rewardPoints;
+    }
+}
