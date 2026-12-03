@@ -5,4 +5,5 @@ public class BuildingInfo {
     private String name;
     private String category;
     private String description;
+    private Rectangle bounds;
 }
