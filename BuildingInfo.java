@@ -192,4 +192,7 @@ public class BuildingInfo {
     public String toString() {
         return "BuildingInfo{name='" + name + "', category='" + category + "', visited=" + visited + ", unlocked=" + unlocked + "}";
     }
+    public static boolean areAllVisited(List<BuildingInfo> buildings) {
+        return buildings != null && !buildings.isEmpty() && countVisited(buildings) == buildings.size();
+    }
 }
