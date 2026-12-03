@@ -79,4 +79,7 @@ public class Player {
             shieldActive = false;
         }
     }
+    public Rectangle getBounds() {
+        return null;
+    }
 }
