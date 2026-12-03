@@ -23,5 +23,21 @@ public class Player {
     this.x = startX;
     this.y = startY;
     }
+    public void moveUp() {
+        y -= speed;
+        direction = "UP";
+    }
+    public void moveDown(int panelHeight) {
+        if (y + height + speed <= panelHeight) {
+            y += speed;
+            direction = "DOWN";
+        }
+        public void moveUp() {
+            if (y - speed >= 0) {
+            y -= speed;
+        }
+        direction = "UP";
+        }
+    }
 
 }
