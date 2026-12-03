@@ -62,6 +62,9 @@ public class Player {
         if (amount <= 0) return;
         int actualDamage = shieldActive ? amount / 2 : amount;
         health = Math.max(0, health - actualDamage);
+        if (health == 0) {
+            deactivateShield();
+        }
     }
 
     public void heal(int amount) {
@@ -96,6 +99,10 @@ public class Player {
         } else {
             shieldActive = false;
         }
+    }
+
+    public void deactivateShield() {
+        this.shieldActive = false;
     }
 
     public Rectangle getBounds() {
@@ -170,8 +177,5 @@ public class Player {
         this.score = 0;
         this.shieldActive = false;
         this.direction = "DOWN";
-    }
-    public void deactivateShield() {
-        this.shieldActive = false;
     }
 }
