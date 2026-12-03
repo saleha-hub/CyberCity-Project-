@@ -57,5 +57,9 @@ public class BuildingInfo {
         g2.setFont(new Font("Arial", Font.PLAIN, 11));
         g2.setColor(accentColor);
         g2.drawString("[" + category + "]", bounds.x + 10, bounds.y + 42);
+        int doorWidth = 28;
+        int doorHeight = 22;
+        g2.setColor(new Color(10, 14, 26));
+        g2.fillRect(bounds.x + (bounds.width - doorWidth) / 2, bounds.y + bounds.height - doorHeight, doorWidth, doorHeight);
     }
 }
