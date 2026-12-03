@@ -44,5 +44,6 @@ public class Player {
         direction = "RIGHT";
     }
     public void takeDamage(int amount) {
+        health = Math.max(0, health - amount);
     }
 }
