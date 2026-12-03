@@ -208,4 +208,11 @@ public class Player {
     public String toString() {
         return "Player{name='" + name + "', hp=" + health + ", energy=" + energy + ", dir=" + direction + ", score=" + score + "}";
     }
+    private void drawHealthBar(Graphics2D g2) {
+        g2.setColor(Color.DARK_GRAY);
+        g2.fillRect(x, y - 5, width, 4);
+        int hpWidth = (int) ((health / (double) maxHealth) * width);
+        g2.setColor(health > 30 ? Color.GREEN : Color.RED);
+        g2.fillRect(x, y - 5, hpWidth, 4);
+    }
 }
