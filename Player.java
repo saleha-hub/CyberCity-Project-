@@ -5,4 +5,5 @@ import java.awt.Rectangle;
 
 // Represents the Cyber Agent controlled by the user in Cyber City
 public class Player {
+    String name;
 }
