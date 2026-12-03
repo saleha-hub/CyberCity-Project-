@@ -106,16 +106,22 @@ public class Player {
         return health > 0;
     }
 
+    private void drawFallbackAvatar(Graphics2D g2) {
+        g2.setColor(Color.CYAN);
+        g2.fillRoundRect(x, y, width, height, 10, 10);
+        g2.setColor(new Color(15, 25, 60));
+        int visorX = direction.equals("LEFT") ? x + 4 : (direction.equals("RIGHT") ? x + 12 : x + 8);
+        int visorY = direction.equals("UP") ? y + 6 : y + 12;
+        g2.fillRect(visorX, visorY, width - 16, 10);
+        g2.setColor(Color.WHITE);
+        g2.drawRoundRect(x, y, width, height, 10, 10);
+    }
+
     public void draw(Graphics2D g2) {
         if (sprite != null) {
             g2.drawImage(sprite, x, y, width, height, null);
         } else {
-            g2.setColor(Color.CYAN);
-            g2.fillRoundRect(x, y, width, height, 10, 10);
-            g2.setColor(new Color(15, 25, 60));
-            g2.fillRect(x + 8, y + 12, width - 16, 10);
-            g2.setColor(Color.WHITE);
-            g2.drawRoundRect(x, y, width, height, 10, 10);
+            drawFallbackAvatar(g2);
         }
         if (shieldActive) {
             g2.setColor(new Color(0, 200, 255, 50));
@@ -165,14 +171,4 @@ public class Player {
         this.shieldActive = false;
         this.direction = "DOWN";
     }
-    private void drawFallbackAvatar(Graphics2D g2) {
-        g2.setColor(Color.CYAN);
-        g2.fillRoundRect(x, y, width, height, 10, 10);
-        g2.setColor(new Color(15, 25, 60));
-        g2.fillRect(x + 8, y + 12, width - 16, 10);
-        g2.setColor(Color.WHITE);
-        g2.drawRoundRect(x, y, width, height, 10, 10);
-        int visorY = direction.equals("UP") ? y + 6 : y + 12;
-        g2.fillRect(x + 8, visorY, width - 16, 10);
-    }   
 }
