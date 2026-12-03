@@ -20,3 +20,5 @@ An interactive 2D top-down cyberpunk simulation built in Java Swing (java.awt & 
 ### Planned Controls
 - **W / A / S / D** or **Arrow Keys**: Move Cyber Agent across the city
 - **Shift**: Activate sprint boost (consumes stamina/energy)
+- **E**: Interact with nearby buildings or talk to NPCs
+- **R**: Reset city buildings and mission state
