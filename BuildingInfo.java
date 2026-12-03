@@ -1,6 +1,9 @@
 import java.awt.Color;
 import java.awt.Color;
 import java.awt.Rectangle;
+import java.awt.Color;
+import java.awt.Graphics2D;
+import java.awt.Rectangle;
 public class BuildingInfo {
     private String name;
     private String category;
@@ -18,5 +21,31 @@ public class BuildingInfo {
         this.bounds = bounds;
         this.accentColor = accentColor;
         this.rewardPoints = rewardPoints;
+        this.accentColor = accentColor != null ? accentColor : Color.CYAN;
+        this.rewardPoints = Math.max(0, rewardPoints);
+    }
+    public String getName() {
+        return name;
+    }
+    public String getCategory() { return category; }
+    public String getDescription() { return description; }
+    public Rectangle getBounds() { return bounds; }
+    public Color getAccentColor() { return accentColor; }
+    public int getRewardPoints() { return rewardPoints; }
+    public boolean isVisited() { return visited; }
+    public void setVisited(boolean visited) { this.visited = visited; }
+    public boolean isUnlocked() { return unlocked; }
+    public void setUnlocked(boolean unlocked) { this.unlocked = unlocked; }
+    public int getEnergyCost() { return energyCost; }
+    public void setEnergyCost(int energyCost) { this.energyCost = Math.max(0, energyCost); }
+    public void draw(Graphics2D g2, boolean highlighted) {
+        g2.setColor(new Color(22, 28, 48));
+        g2.fillRect(bounds.x, bounds.y, bounds.width, bounds.height);
+        g2.setColor(highlighted ? Color.WHITE : accentColor);
+        g2.drawRect(bounds.x, bounds.y, bounds.width, bounds.height);
+        g2.setColor(accentColor);
+        g2.fillRect(bounds.x, bounds.y, bounds.width, 8);
+        g2.setColor(Color.WHITE);
+        g2.drawString(name, bounds.x + 10, bounds.y + 26);
     }
 }
