@@ -43,8 +43,10 @@ public class Player {
         x = Math.max(0, Math.min(panelWidth - width, x + speed));
         direction = "RIGHT";
     }
+
     public void takeDamage(int amount) {
-        health = Math.max(0, health - amount);
+        if (amount <= 0) return;
+        int actualDamage = shieldActive ? amount / 2 : amount;
         health = Math.max(0, health - actualDamage);
     }
 }
