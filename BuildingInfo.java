@@ -163,4 +163,12 @@ public class BuildingInfo {
     public String toString() {
         return "BuildingInfo{name='" + name + "', category='" + category + "', visited=" + visited + ", unlocked=" + unlocked + "}";
     }
+    public static int countVisited(List<BuildingInfo> buildings) {
+        if (buildings == null) return 0;
+        int count = 0;
+        for (BuildingInfo b : buildings) {
+            if (b != null && b.isVisited()) count++;
+        }
+        return count;
+    }
 }
