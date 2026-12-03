@@ -49,4 +49,6 @@ public class Player {
         int actualDamage = shieldActive ? amount / 2 : amount;
         health = Math.max(0, health - actualDamage);
     }
+    public void heal(int amount) {
+    }
 }
