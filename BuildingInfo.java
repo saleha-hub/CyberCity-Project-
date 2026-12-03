@@ -147,4 +147,6 @@ public class BuildingInfo {
     public String toString() {
         return "BuildingInfo{name='" + name + "', category='" + category + "', visited=" + visited + ", unlocked=" + unlocked + "}";
     }
+    public int getCenterX() { return bounds.x + bounds.width / 2; }
+    public int getCenterY() { return bounds.y + bounds.height / 2; }
 }
