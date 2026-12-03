@@ -12,4 +12,5 @@ public class Player {
     private int width;
    private int height = 48;
    private int speed = 5;
+   private int health;
 }
