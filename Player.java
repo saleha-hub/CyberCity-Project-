@@ -249,4 +249,7 @@ public class Player {
     public boolean hasLowHealth() {
         return health <= 30;
     }
+    public boolean canActivateShield() {
+        return !shieldActive && energy >= SHIELD_COST;
+    }
 }
