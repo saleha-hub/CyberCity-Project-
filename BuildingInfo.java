@@ -208,4 +208,8 @@ public class BuildingInfo {
         }
         return false;
     }
+    public String getSummaryLine() {
+        String state = !unlocked ? "LOCKED (" + requiredScoreToUnlock + " pts)" : (visited ? "COMPLETED" : "ACTIVE (+" + rewardPoints + " pts)");
+        return name + " [" + category + "] - " + state;
+    }
 }
