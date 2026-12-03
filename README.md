@@ -3,3 +3,5 @@
 An interactive 2D top-down cyberpunk simulation built in Java Swing (java.awt & javax.swing) where the player controls an undercover Cyber Agent navigating districts, interacting with AI NPCs, and hacking/unlocking city infrastructure.
 
 ## What We Have Done So Far
+
+### Completed Core Modules (4 / 5 Files)
