@@ -14,4 +14,5 @@ public class Player {
    private int speed = 5;
    private int health = 100;
    private int maxHealth = 100;
+   private int energy;
 }
