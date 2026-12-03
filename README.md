@@ -14,3 +14,4 @@ An interactive 2D top-down cyberpunk simulation built in Java Swing (java.awt & 
 ### Key Systems Implemented
 1. **Resource Management Loop:** Accessing research/finance buildings costs agent energy (10 pts), while **Plasma Grid** recharges +40 energy and **Neon MedBay** restores +25 HP.
 2. **Score-Gated Progression:** High-tier facilities like **Nexus Citadel** remain locked until the player accumulates 450 points across district missions.
+3. **Collision & Proximity Detection:** Bounding-box obstacle checks (collidesWithAny) and padded interaction zones (getInteractionZone) trigger contextual [E] Interact prompts.
