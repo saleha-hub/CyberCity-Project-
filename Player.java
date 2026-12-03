@@ -171,4 +171,7 @@ public class Player {
         this.shieldActive = false;
         this.direction = "DOWN";
     }
+    public void deactivateShield() {
+        this.shieldActive = false;
+    }
 }
