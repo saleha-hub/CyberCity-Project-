@@ -5,3 +5,4 @@ An interactive 2D top-down cyberpunk simulation built in Java Swing (java.awt & 
 ## What We Have Done So Far
 
 ### Completed Core Modules (4 / 5 Files)
+- [x] **Main.java** — Swing JFrame window launcher, high-DPI rendering hints, clean shutdown hooks, and game loop bootstrap.
