@@ -15,4 +15,13 @@ public class Player {
    private int health = 100;
    private int maxHealth = 100;
    private int energy = 100;
+  private int score = 0;
+ private boolean shieldActive = false;
+ private String direction = "DOWN";
+ public Player(String name, int startX, int startY) {
+    this.name = name;
+    this.x = startX;
+    this.y = startY;
+    }
+
 }
