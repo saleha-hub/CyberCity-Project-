@@ -85,4 +85,6 @@ public class Player {
     public boolean isAlive() {
         return health > 0;
     }
+    public void draw(Graphics2D g2) {
+    }
 }
