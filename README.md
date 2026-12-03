@@ -12,3 +12,4 @@ An interactive 2D top-down cyberpunk simulation built in Java Swing (java.awt & 
 - [ ] **GamePanel.java** — Main 60 FPS game loop, keyboard input handler, HUD overlay, and full world integration *(Up Next)*.
 
 ### Key Systems Implemented
+1. **Resource Management Loop:** Accessing research/finance buildings costs agent energy (10 pts), while **Plasma Grid** recharges +40 energy and **Neon MedBay** restores +25 HP.
