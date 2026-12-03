@@ -43,4 +43,6 @@ public class Player {
         x = Math.max(0, Math.min(panelWidth - width, x + speed));
         direction = "RIGHT";
     }
+    public void takeDamage(int amount) {
+    }
 }
