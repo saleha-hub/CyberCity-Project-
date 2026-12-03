@@ -260,5 +260,11 @@ public class Player {
         } else if (dy != 0) {
             direction = dy > 0 ? "DOWN" : "UP";
         }
+        
+    }
+    public void setName(String name) {
+        if (name != null && !name.trim().isEmpty()) {
+            this.name = name.trim();
+        }
     }
 }
