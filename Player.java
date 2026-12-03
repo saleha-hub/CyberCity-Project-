@@ -55,6 +55,10 @@ public class Player {
         }
     }
     public boolean useEnergy(int cost) {
+        if (energy >= cost) {
+            energy -= cost;
+            return true;
+        }
         return false;
     }
 }
