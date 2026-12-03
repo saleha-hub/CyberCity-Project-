@@ -129,4 +129,6 @@ public class Player {
     public int getSpeed() { return speed; }
     public int getWidth() { return width; }
     public int getHeight() { return height; }
+    public void reset(int startX, int startY) {
+    }
 }
