@@ -87,6 +87,6 @@ public class BuildingInfo {
             player.addScore(rewardPoints);
             return name + " accessed! +" + rewardPoints + " pts";
         }
-        
+        return description;
     }
 }
