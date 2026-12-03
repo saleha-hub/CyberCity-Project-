@@ -28,3 +28,7 @@ An interactive 2D top-down cyberpunk simulation built in Java Swing (java.awt & 
 javac *.java
 java Main
 ```
+
+### Milestone Summary
+- **Architecture:** Object-oriented separation across entity models (Player, NPC), world structures (BuildingInfo), and window bootstrap (Main).
+- **Status:** Core data models and rendering layers verified and merged via feature-branch Pull Requests.
