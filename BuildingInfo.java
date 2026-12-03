@@ -43,6 +43,32 @@ public class BuildingInfo {
         return list;
     }
 
+    public static int countVisited(List<BuildingInfo> buildings) {
+        if (buildings == null) return 0;
+        int count = 0;
+        for (BuildingInfo b : buildings) {
+            if (b != null && b.isVisited()) count++;
+        }
+        return count;
+    }
+
+    public static int unlockEligibleBuildings(List<BuildingInfo> buildings, int score) {
+        if (buildings == null) return 0;
+        int newlyUnlocked = 0;
+        for (BuildingInfo b : buildings) {
+            if (b != null && b.tryUnlock(score)) newlyUnlocked++;
+        }
+        return newlyUnlocked;
+    }
+
+    public static BuildingInfo findNearestBuilding(List<BuildingInfo> buildings, Player player) {
+        if (buildings == null || player == null) return null;
+        for (BuildingInfo b : buildings) {
+            if (b != null && b.isPlayerInRange(player)) return b;
+        }
+        return null;
+    }
+
     public boolean tryUnlock(int currentScore) {
         if (!unlocked && currentScore >= requiredScoreToUnlock) {
             unlocked = true;
@@ -125,6 +151,9 @@ public class BuildingInfo {
             g2.drawString("DONE", bounds.x + bounds.width - 38, bounds.y + 24);
         }
         if (highlighted) {
+            Rectangle zone = getInteractionZone();
+            g2.setColor(new Color(255, 255, 0, 75));
+            g2.drawRect(zone.x, zone.y, zone.width, zone.height);
             g2.setColor(Color.YELLOW);
             g2.drawString("[E] Interact", bounds.x + 10, bounds.y - 6);
         }
@@ -162,28 +191,5 @@ public class BuildingInfo {
     @Override
     public String toString() {
         return "BuildingInfo{name='" + name + "', category='" + category + "', visited=" + visited + ", unlocked=" + unlocked + "}";
-    }
-    public static int countVisited(List<BuildingInfo> buildings) {
-        if (buildings == null) return 0;
-        int count = 0;
-        for (BuildingInfo b : buildings) {
-            if (b != null && b.isVisited()) count++;
-        }
-        return count;
-    }
-    public static int unlockEligibleBuildings(List<BuildingInfo> buildings, int score) {
-        if (buildings == null) return 0;
-        int newlyUnlocked = 0;
-        for (BuildingInfo b : buildings) {
-            if (b != null && b.tryUnlock(score)) newlyUnlocked++;
-        }
-        return newlyUnlocked;
-    }
-    public static BuildingInfo findNearestBuilding(List<BuildingInfo> buildings, Player player) {
-        if (buildings == null || player == null) return null;
-        for (BuildingInfo b : buildings) {
-            if (b != null && b.isPlayerInRange(player)) return b;
-        }
-        return null;
     }
 }
