@@ -41,5 +41,7 @@ public class BuildingInfo {
     public void draw(Graphics2D g2, boolean highlighted) {
         g2.setColor(new Color(22, 28, 48));
         g2.fillRect(bounds.x, bounds.y, bounds.width, bounds.height);
+        g2.setColor(highlighted ? Color.WHITE : accentColor);
+        g2.drawRect(bounds.x, bounds.y, bounds.width, bounds.height);
     }
 }
