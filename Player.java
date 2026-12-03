@@ -118,5 +118,7 @@ public class Player {
     public boolean isShieldActive() { return shieldActive; }
     public String getDirection() { return direction; }
     public void setPosition(int x, int y) {
+        this.x = x;
+        this.y = y;
     }
 }
