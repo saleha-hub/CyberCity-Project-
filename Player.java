@@ -101,6 +101,8 @@ public class Player {
             g2.drawString(name, x, y - 8);
             g2.setColor(Color.WHITE);
             g2.drawString(name != null ? name : "Player", x, y - 8);
-        }
+        }    
 }
+public String getName() { 
+    return name; }
 }
