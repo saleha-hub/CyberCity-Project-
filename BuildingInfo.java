@@ -21,4 +21,7 @@ public class BuildingInfo {
         this.accentColor = accentColor != null ? accentColor : Color.CYAN;
         this.rewardPoints = Math.max(0, rewardPoints);
     }
+    public String getName() {
+        return name;
+    }
 }
