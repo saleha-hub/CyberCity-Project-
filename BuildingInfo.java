@@ -36,6 +36,10 @@ public class BuildingInfo {
         list.add(new BuildingInfo("Cyber Lab", "Research", "AI neural core and quantum encryption research hub.", new Rectangle(90, 90, 190, 110), Color.CYAN, 150));
         list.add(new BuildingInfo("Plasma Grid", "Power", "High-voltage fusion substation recharging agent suits.", new Rectangle(920, 90, 190, 110), Color.ORANGE, 100));
         list.add(new BuildingInfo("Neon MedBay", "Medical", "Automated cybernetic trauma and bio-repair clinic.", new Rectangle(90, 480, 190, 110), Color.GREEN, 120));
+        list.add(new BuildingInfo("Data Vault", "Finance", "Encrypted crypto-ledger and high-security server bank.", new Rectangle(920, 480, 190, 110), Color.MAGENTA, 200));
+        BuildingInfo citadel = new BuildingInfo("Nexus Citadel", "Command", "Central mainframe tower governing Cyber City.", new Rectangle(500, 70, 200, 115), new Color(255, 70, 130), 500);
+        citadel.setRequiredScoreToUnlock(450);
+        list.add(citadel);
         return list;
     }
 
