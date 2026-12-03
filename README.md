@@ -32,3 +32,6 @@ java Main
 ### Milestone Summary
 - **Architecture:** Object-oriented separation across entity models (Player, NPC), world structures (BuildingInfo), and window bootstrap (Main).
 - **Status:** Core data models and rendering layers verified and merged via feature-branch Pull Requests.
+
+### Next Session Roadmap
+- Implement GamePanel.java with Timer-driven game loop, double-buffered rendering, live HUD status bars, and win-condition verification.
