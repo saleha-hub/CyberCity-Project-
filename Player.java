@@ -105,30 +105,36 @@ public class Player {
             g2.setColor(new Color(0, 220, 255, 180));
             g2.drawOval(x - 6, y - 6, width + 12, height + 12);
         }
+        g2.setColor(Color.DARK_GRAY);
+        g2.fillRect(x, y - 5, width, 4);
         g2.setColor(Color.WHITE);
-        g2.drawString(name != null ? name : "Player", x, y - 8);
+        g2.drawString(name != null ? name : "Player", x, y - 10);
     }
 
     public String getName() { return name; }
     public int getX() { return x; }
     public int getY() { return y; }
     public int getHealth() { return health; }
+    public int getMaxHealth() { return maxHealth; }
     public int getEnergy() { return energy; }
     public int getScore() { return score; }
     public boolean isShieldActive() { return shieldActive; }
     public String getDirection() { return direction; }
+    public int getSpeed() { return speed; }
+    public int getWidth() { return width; }
+    public int getHeight() { return height; }
+
     public void setPosition(int x, int y) {
         this.x = x;
         this.y = y;
     }
+
     public void setSpeed(int speed) {
         if (speed > 0) {
             this.speed = speed;
         }
     }
-    public int getSpeed() { return speed; }
-    public int getWidth() { return width; }
-    public int getHeight() { return height; }
+
     public void reset(int startX, int startY) {
         this.x = startX;
         this.y = startY;
