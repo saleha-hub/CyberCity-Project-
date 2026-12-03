@@ -246,4 +246,7 @@ public class Player {
     public double getEnergyPercentage() {
         return energy / (double) MAX_ENERGY;
     }
+    public boolean hasLowHealth() {
+        return health <= 30;
+    }
 }
