@@ -201,4 +201,11 @@ public class BuildingInfo {
             if (b != null) b.reset();
         }
     }
+    public static boolean collidesWithAny(List<BuildingInfo> buildings, Rectangle entityBounds) {
+        if (buildings == null || entityBounds == null) return false;
+        for (BuildingInfo b : buildings) {
+            if (b != null && b.getBounds().intersects(entityBounds)) return true;
+        }
+        return false;
+    }
 }
