@@ -1,8 +1,8 @@
 import javax.swing.ImageIcon;
 import java.awt.Color;
 import java.awt.Graphics2D;
-import java.awt.Rectangle;
 import java.awt.Image;
+import java.awt.Rectangle;
 import java.io.File;
 
 // Represents the Cyber Agent controlled by the user in Cyber City
@@ -19,11 +19,23 @@ public class Player {
     private int score = 0;
     private boolean shieldActive = false;
     private String direction = "DOWN";
+    private Image sprite;
 
     public Player(String name, int startX, int startY) {
         this.name = name;
         this.x = startX;
         this.y = startY;
+        loadSprite();
+    }
+
+    private void loadSprite() {
+        File file = new File("assets/player.png");
+        if (!file.exists()) {
+            file = new File("CyberCity/assets/player.png");
+        }
+        if (file.exists()) {
+            sprite = new ImageIcon(file.getAbsolutePath()).getImage();
+        }
     }
 
     public void moveUp() {
@@ -95,12 +107,16 @@ public class Player {
     }
 
     public void draw(Graphics2D g2) {
-        g2.setColor(Color.CYAN);
-        g2.fillRoundRect(x, y, width, height, 10, 10);
-        g2.setColor(new Color(15, 25, 60));
-        g2.fillRect(x + 8, y + 12, width - 16, 10);
-        g2.setColor(Color.WHITE);
-        g2.drawRoundRect(x, y, width, height, 10, 10);
+        if (sprite != null) {
+            g2.drawImage(sprite, x, y, width, height, null);
+        } else {
+            g2.setColor(Color.CYAN);
+            g2.fillRoundRect(x, y, width, height, 10, 10);
+            g2.setColor(new Color(15, 25, 60));
+            g2.fillRect(x + 8, y + 12, width - 16, 10);
+            g2.setColor(Color.WHITE);
+            g2.drawRoundRect(x, y, width, height, 10, 10);
+        }
         if (shieldActive) {
             g2.setColor(new Color(0, 200, 255, 50));
             g2.fillOval(x - 6, y - 6, width + 12, height + 12);
@@ -148,5 +164,13 @@ public class Player {
         this.score = 0;
         this.shieldActive = false;
         this.direction = "DOWN";
+    }
+    private void drawFallbackAvatar(Graphics2D g2) {
+        g2.setColor(Color.CYAN);
+        g2.fillRoundRect(x, y, width, height, 10, 10);
+        g2.setColor(new Color(15, 25, 60));
+        g2.fillRect(x + 8, y + 12, width - 16, 10);
+        g2.setColor(Color.WHITE);
+        g2.drawRoundRect(x, y, width, height, 10, 10);
     }
 }
