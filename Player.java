@@ -217,4 +217,57 @@ public class Player {
         Color barColor = health > 60 ? Color.GREEN : (health > 30 ? Color.YELLOW : Color.RED);
         g2.setColor(barColor);
     }
+    private void drawShieldAura(Graphics2D g2) {
+        if (!shieldActive) return;
+        g2.setColor(new Color(0, 200, 255, 50));
+        g2.fillOval(x - 6, y - 6, width + 12, height + 12);
+        g2.setColor(new Color(0, 220, 255, 180));
+        g2.drawOval(x - 6, y - 6, width + 12, height + 12);
+        g2.drawOval(x - 3, y - 3, width + 6, height + 6);
+    }
+    private void drawNameTag(Graphics2D g2) {
+        String label = name != null ? name : "Player";
+        g2.setFont(new Font("Arial", Font.BOLD, 12));
+        g2.setColor(Color.BLACK);
+        g2.drawString(label, x + 1, y - 9);
+        g2.setColor(Color.WHITE);
+        g2.drawString(label, x, y - 10);
+    }
+    public static final int MAX_HEALTH = 100;
+    public void setMaxHealth(int maxHealth) {
+        if (maxHealth > 0) {
+            this.maxHealth = maxHealth;
+            this.health = Math.min(this.health, maxHealth);
+        }
+    }
+    public double getHealthPercentage() {
+        return health / (double) maxHealth;
+    }
+    public double getEnergyPercentage() {
+        return energy / (double) MAX_ENERGY;
+    }
+    public boolean hasLowHealth() {
+        return health <= 30;
+    }
+    public boolean canActivateShield() {
+        return !shieldActive && energy >= SHIELD_COST;
+    }
+    public void moveBy(int dx, int dy, int panelWidth, int panelHeight) {
+        x = Math.max(0, Math.min(panelWidth - width, x + dx));
+        y = Math.max(0, Math.min(panelHeight - height, y + dy));
+        if (Math.abs(dx) >= Math.abs(dy) && dx != 0) {
+            direction = dx > 0 ? "RIGHT" : "LEFT";
+        } else if (dy != 0) {
+            direction = dy > 0 ? "DOWN" : "UP";
+        }
+        
+    }
+    public void setName(String name) {
+        if (name != null && !name.trim().isEmpty()) {
+            this.name = name.trim();
+        }
+    }
+    public Player(String name) {
+        this(name, 600, 340);
+    }
 }
