@@ -28,6 +28,9 @@ public class Player {
         direction = "UP";
     }
     public void moveDown(int panelHeight) {
+        if (y + height + speed <= panelHeight) {
+            y += speed;
+        }
     }
 
 }
