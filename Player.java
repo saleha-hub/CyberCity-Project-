@@ -72,5 +72,8 @@ public class Player {
         }
     }
     public void toggleShield() {
+        if (!shieldActive && useEnergy(20)) {
+            shieldActive = true;
+        }
     }
 }
