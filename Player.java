@@ -11,5 +11,5 @@ public class Player {
     private int y = 340;
     private int width;
    private int height = 48;
-   private int speed;
+   private int speed = 5;
 }
