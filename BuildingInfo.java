@@ -29,4 +29,6 @@ public class BuildingInfo {
     public Rectangle getBounds() { return bounds; }
     public Color getAccentColor() { return accentColor; }
     public int getRewardPoints() { return rewardPoints; }
+    public boolean isVisited() { return visited; }
+    public void setVisited(boolean visited) { this.visited = visited; }
 }
