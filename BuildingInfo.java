@@ -11,4 +11,6 @@ public class BuildingInfo {
     private boolean visited = false;
     private boolean unlocked = true;
     private int energyCost = 10;
+    public BuildingInfo(String name, String category, String description, Rectangle bounds, Color accentColor, int rewardPoints) {
+    }
 }
