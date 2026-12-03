@@ -255,5 +255,10 @@ public class Player {
     public void moveBy(int dx, int dy, int panelWidth, int panelHeight) {
         x = Math.max(0, Math.min(panelWidth - width, x + dx));
         y = Math.max(0, Math.min(panelHeight - height, y + dy));
+        if (Math.abs(dx) >= Math.abs(dy) && dx != 0) {
+            direction = dx > 0 ? "RIGHT" : "LEFT";
+        } else if (dy != 0) {
+            direction = dy > 0 ? "DOWN" : "UP";
+        }
     }
 }
