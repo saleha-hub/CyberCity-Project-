@@ -195,4 +195,10 @@ public class BuildingInfo {
     public static boolean areAllVisited(List<BuildingInfo> buildings) {
         return buildings != null && !buildings.isEmpty() && countVisited(buildings) == buildings.size();
     }
+    public static void resetAll(List<BuildingInfo> buildings) {
+        if (buildings == null) return;
+        for (BuildingInfo b : buildings) {
+            if (b != null) b.reset();
+        }
+    }
 }
