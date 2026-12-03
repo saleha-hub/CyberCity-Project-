@@ -24,6 +24,8 @@ public class Player {
     this.y = startY;
     }
     public void moveUp() {
+        y -= speed;
+        direction = "UP";
     }
 
 }
