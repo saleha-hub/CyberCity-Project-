@@ -33,6 +33,9 @@ public class Player {
             direction = "DOWN";
         }
         public void moveUp() {
+            if (y - speed >= 0) {
+            y -= speed;
+        }
         }
     }
 
