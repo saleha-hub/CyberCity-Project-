@@ -18,3 +18,5 @@ An interactive 2D top-down cyberpunk simulation built in Java Swing (java.awt & 
 4. **Custom Procedural Graphics:** Rendered with Graphics2D primitives including neon roof trims, window grids, doorway frames, and status-colored rooftop antenna beacons.
 
 ### Planned Controls
+- **W / A / S / D** or **Arrow Keys**: Move Cyber Agent across the city
+- **Shift**: Activate sprint boost (consumes stamina/energy)
