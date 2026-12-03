@@ -30,6 +30,7 @@ public class Player {
     public void moveDown(int panelHeight) {
         if (y + height + speed <= panelHeight) {
             y += speed;
+            direction = "DOWN";
         }
     }
 
