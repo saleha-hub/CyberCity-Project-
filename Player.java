@@ -61,4 +61,7 @@ public class Player {
         }
         return false;
     }
+    public void rechargeEnergy(int amount) {
+        git add Player.java; git commit -m "Declare rechargeEnergy restoration method"
+    }
 }
