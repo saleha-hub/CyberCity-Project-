@@ -51,5 +51,8 @@ public class BuildingInfo {
         g2.fillRect(bounds.x, bounds.y, bounds.width, 8);
         g2.setColor(Color.WHITE);
         g2.drawString(name, bounds.x + 10, bounds.y + 26);
+        g2.setFont(new Font("Arial", Font.BOLD, 13));
+        g2.setColor(Color.WHITE);
+        g2.drawString(name, bounds.x + 10, bounds.y + 26);
     }
 }
