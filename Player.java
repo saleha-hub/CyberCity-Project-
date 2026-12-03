@@ -149,5 +149,7 @@ public class Player {
         this.shieldActive = false;
         this.direction = "DOWN";
     }
+    private void loadSprite() {
+    }
     private Image sprite;
 }
