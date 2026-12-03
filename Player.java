@@ -19,5 +19,7 @@ public class Player {
  private boolean shieldActive = false;
  private String direction = "DOWN";
  public Player(String name, int startX, int startY) {
+    this.name = name;
     }
+
 }
