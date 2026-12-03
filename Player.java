@@ -98,7 +98,9 @@ public class Player {
             g2.setColor(new Color(0, 200, 255, 140));
             g2.drawOval(x - 6, y - 6, width + 12, height + 12);
             g2.setColor(Color.WHITE);
-        g2.drawString(name, x, y - 8);
+            g2.drawString(name, x, y - 8);
+            g2.setColor(Color.WHITE);
+            g2.drawString(name != null ? name : "Player", x, y - 8);
         }
 }
 }
