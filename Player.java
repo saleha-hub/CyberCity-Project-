@@ -217,4 +217,11 @@ public class Player {
         Color barColor = health > 60 ? Color.GREEN : (health > 30 ? Color.YELLOW : Color.RED);
         g2.setColor(barColor);
     }
+    private void drawShieldAura(Graphics2D g2) {
+        if (!shieldActive) return;
+        g2.setColor(new Color(0, 200, 255, 50));
+        g2.fillOval(x - 6, y - 6, width + 12, height + 12);
+        g2.setColor(new Color(0, 220, 255, 180));
+        g2.drawOval(x - 6, y - 6, width + 12, height + 12);
+    }
 }
