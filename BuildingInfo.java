@@ -105,7 +105,7 @@ public class BuildingInfo {
         g2.drawRect(door.x, door.y, door.width, door.height);
         if (!unlocked) {
             g2.setColor(Color.RED);
-            g2.drawString("LOCKED", bounds.x + bounds.width - 50, bounds.y + 24);
+            g2.drawString("LOCKED (" + requiredScoreToUnlock + "pt)", bounds.x + bounds.width - 88, bounds.y + 24);
         } else if (visited) {
             g2.setColor(Color.GREEN);
             g2.drawString("DONE", bounds.x + bounds.width - 38, bounds.y + 24);
