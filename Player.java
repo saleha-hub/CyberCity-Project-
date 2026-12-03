@@ -130,5 +130,12 @@ public class Player {
     public int getWidth() { return width; }
     public int getHeight() { return height; }
     public void reset(int startX, int startY) {
+        this.x = startX;
+        this.y = startY;
+        this.health = maxHealth;
+        this.energy = 100;
+        this.score = 0;
+        this.shieldActive = false;
+        this.direction = "DOWN";
     }
 }
