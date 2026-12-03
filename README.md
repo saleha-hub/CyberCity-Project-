@@ -8,3 +8,4 @@ An interactive 2D top-down cyberpunk simulation built in Java Swing (java.awt & 
 - [x] **Main.java** — Swing JFrame window launcher, high-DPI rendering hints, clean shutdown hooks, and game loop bootstrap.
 - [x] **Player.java** — Directional movement, sprint boost mechanics, energy consumption/recharge, health (HP), score tracking, and agent rendering.
 - [x] **NPC.java** — Autonomous patrol AI, waypoint/boundary turning, player proximity detection, multi-line cyberpunk dialogue cycling, and visual indicators.
+- [x] **BuildingInfo.java** — Interactive city landmarks (Cyber Lab, Plasma Grid, Neon MedBay, Data Vault, Nexus Citadel) with unlock thresholds, energy/heal rewards, collision helpers, and rooftop beacon visuals.
