@@ -65,5 +65,9 @@ public class BuildingInfo {
             g2.setColor(Color.GREEN);
             g2.drawString("✓", bounds.x + bounds.width - 18, bounds.y + 24);
         }
+        if (!unlocked) {
+            g2.setColor(Color.RED);
+            g2.drawString("LOCKED", bounds.x + bounds.width - 50, bounds.y + 24);
+        }
 }
 }
