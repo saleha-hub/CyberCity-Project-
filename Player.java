@@ -66,4 +66,6 @@ public class Player {
             energy = Math.min(100, energy + amount);
         }
     }
+    public void addScore(int points) {
+    }
 }
