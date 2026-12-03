@@ -2,10 +2,6 @@ import java.awt.Color;
 import java.awt.Font;
 import java.awt.Graphics2D;
 import java.awt.Rectangle;
-import java.awt.Color;
-import java.awt.Font;
-import java.awt.Graphics2D;
-import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -33,6 +29,14 @@ public class BuildingInfo {
         this.bounds = bounds;
         this.accentColor = accentColor != null ? accentColor : Color.CYAN;
         this.rewardPoints = Math.max(0, rewardPoints);
+    }
+
+    public static List<BuildingInfo> createDefaultCityBuildings() {
+        List<BuildingInfo> list = new ArrayList<>();
+        list.add(new BuildingInfo("Cyber Lab", "Research", "AI neural core and quantum encryption research hub.", new Rectangle(90, 90, 190, 110), Color.CYAN, 150));
+        list.add(new BuildingInfo("Plasma Grid", "Power", "High-voltage fusion substation recharging agent suits.", new Rectangle(920, 90, 190, 110), Color.ORANGE, 100));
+        list.add(new BuildingInfo("Neon MedBay", "Medical", "Automated cybernetic trauma and bio-repair clinic.", new Rectangle(90, 480, 190, 110), Color.GREEN, 120));
+        return list;
     }
 
     public boolean tryUnlock(int currentScore) {
@@ -133,6 +137,8 @@ public class BuildingInfo {
     public String getCategory() { return category; }
     public String getDescription() { return description; }
     public Rectangle getBounds() { return bounds; }
+    public int getCenterX() { return bounds.x + bounds.width / 2; }
+    public int getCenterY() { return bounds.y + bounds.height / 2; }
     public Color getAccentColor() { return accentColor; }
     public int getRewardPoints() { return rewardPoints; }
     public boolean isVisited() { return visited; }
@@ -152,12 +158,5 @@ public class BuildingInfo {
     @Override
     public String toString() {
         return "BuildingInfo{name='" + name + "', category='" + category + "', visited=" + visited + ", unlocked=" + unlocked + "}";
-    }
-    public int getCenterX() { return bounds.x + bounds.width / 2; }
-    public int getCenterY() { return bounds.y + bounds.height / 2; }
-    public static List<BuildingInfo> createDefaultCityBuildings() {
-        List<BuildingInfo> list = new ArrayList<>();
-        list.add(new BuildingInfo("Cyber Lab", "Research", "AI neural core and quantum encryption research hub.", new Rectangle(90, 90, 190, 110), Color.CYAN, 150));
-        return list;
     }
 }
