@@ -49,11 +49,13 @@ public class Player {
         int actualDamage = shieldActive ? amount / 2 : amount;
         health = Math.max(0, health - actualDamage);
     }
+
     public void heal(int amount) {
         if (amount > 0) {
             health = Math.min(maxHealth, health + amount);
         }
     }
+
     public boolean useEnergy(int cost) {
         if (energy >= cost) {
             energy -= cost;
@@ -61,30 +63,35 @@ public class Player {
         }
         return false;
     }
+
     public void rechargeEnergy(int amount) {
-      if (amount > 0) {
+        if (amount > 0) {
             energy = Math.min(100, energy + amount);
         }
     }
+
     public void addScore(int points) {
         if (points > 0) {
             score += points;
         }
     }
+
     public void toggleShield() {
         if (!shieldActive && useEnergy(20)) {
             shieldActive = true;
-        }
-        else {
+        } else {
             shieldActive = false;
         }
     }
+
     public Rectangle getBounds() {
         return new Rectangle(x, y, width, height);
     }
+
     public boolean isAlive() {
         return health > 0;
     }
+
     public void draw(Graphics2D g2) {
         g2.setColor(Color.CYAN);
         g2.fillRoundRect(x, y, width, height, 10, 10);
@@ -92,17 +99,17 @@ public class Player {
         g2.fillRect(x + 8, y + 12, width - 16, 10);
         g2.setColor(Color.WHITE);
         g2.drawRoundRect(x, y, width, height, 10, 10);
-    if (shieldActive) {
+        if (shieldActive) {
             g2.setColor(new Color(0, 200, 255, 50));
             g2.fillOval(x - 6, y - 6, width + 12, height + 12);
-            g2.setColor(new Color(0, 200, 255, 140));
+            g2.setColor(new Color(0, 220, 255, 180));
             g2.drawOval(x - 6, y - 6, width + 12, height + 12);
-            g2.setColor(Color.WHITE);
-            g2.drawString(name, x, y - 8);
-            g2.setColor(Color.WHITE);
-            g2.drawString(name != null ? name : "Player", x, y - 8);
-        }    
-}
-public String getName() { 
-    return name; }
+        }
+        g2.setColor(Color.WHITE);
+        g2.drawString(name != null ? name : "Player", x, y - 8);
+    }
+
+    public String getName() { return name; }
+    public int getX() { return x; }
+    public int getY() { return y; }
 }
