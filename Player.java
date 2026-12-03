@@ -17,5 +17,5 @@ public class Player {
    private int energy = 100;
   private int score = 0;
  private boolean shieldActive = false;
- private String direction;
+ private String direction = "DOWN";
 }
