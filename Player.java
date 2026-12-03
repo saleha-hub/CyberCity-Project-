@@ -233,4 +233,5 @@ public class Player {
         g2.setColor(Color.WHITE);
         g2.drawString(label, x, y - 10);
     }
+    public static final int MAX_HEALTH = 100;
 }
