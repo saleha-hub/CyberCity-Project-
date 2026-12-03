@@ -52,6 +52,10 @@ public class BuildingInfo {
         return count;
     }
 
+    public static boolean areAllVisited(List<BuildingInfo> buildings) {
+        return buildings != null && !buildings.isEmpty() && countVisited(buildings) == buildings.size();
+    }
+
     public static int unlockEligibleBuildings(List<BuildingInfo> buildings, int score) {
         if (buildings == null) return 0;
         int newlyUnlocked = 0;
@@ -59,6 +63,30 @@ public class BuildingInfo {
             if (b != null && b.tryUnlock(score)) newlyUnlocked++;
         }
         return newlyUnlocked;
+    }
+
+    public static void resetAll(List<BuildingInfo> buildings) {
+        if (buildings == null) return;
+        for (BuildingInfo b : buildings) {
+            if (b != null) b.reset();
+        }
+    }
+
+    public static boolean collidesWithAny(List<BuildingInfo> buildings, Rectangle entityBounds) {
+        if (buildings == null || entityBounds == null) return false;
+        for (BuildingInfo b : buildings) {
+            if (b != null && b.getBounds().intersects(entityBounds)) return true;
+        }
+        return false;
+    }
+
+    public static int getTotalAvailablePoints(List<BuildingInfo> buildings) {
+        if (buildings == null) return 0;
+        int total = 0;
+        for (BuildingInfo b : buildings) {
+            if (b != null) total += b.getRewardPoints();
+        }
+        return total;
     }
 
     public static BuildingInfo findNearestBuilding(List<BuildingInfo> buildings, Player player) {
@@ -126,6 +154,7 @@ public class BuildingInfo {
         g2.fillRect(bounds.x, bounds.y, bounds.width, bounds.height);
         g2.setColor(accentColor);
         g2.fillRect(bounds.x, bounds.y, bounds.width, 8);
+        g2.fillRect(bounds.x + bounds.width - 18, bounds.y - 12, 3, 12);
         g2.setColor(highlighted ? Color.WHITE : accentColor);
         g2.drawRect(bounds.x, bounds.y, bounds.width, bounds.height);
         g2.setFont(new Font("Arial", Font.BOLD, 13));
@@ -157,6 +186,11 @@ public class BuildingInfo {
             g2.setColor(Color.YELLOW);
             g2.drawString("[E] Interact", bounds.x + 10, bounds.y - 6);
         }
+    }
+
+    public String getSummaryLine() {
+        String state = !unlocked ? "LOCKED (" + requiredScoreToUnlock + " pts)" : (visited ? "COMPLETED" : "ACTIVE (+" + rewardPoints + " pts)");
+        return name + " [" + category + "] - " + state;
     }
 
     public void reset() {
@@ -191,33 +225,5 @@ public class BuildingInfo {
     @Override
     public String toString() {
         return "BuildingInfo{name='" + name + "', category='" + category + "', visited=" + visited + ", unlocked=" + unlocked + "}";
-    }
-    public static boolean areAllVisited(List<BuildingInfo> buildings) {
-        return buildings != null && !buildings.isEmpty() && countVisited(buildings) == buildings.size();
-    }
-    public static void resetAll(List<BuildingInfo> buildings) {
-        if (buildings == null) return;
-        for (BuildingInfo b : buildings) {
-            if (b != null) b.reset();
-        }
-    }
-    public static boolean collidesWithAny(List<BuildingInfo> buildings, Rectangle entityBounds) {
-        if (buildings == null || entityBounds == null) return false;
-        for (BuildingInfo b : buildings) {
-            if (b != null && b.getBounds().intersects(entityBounds)) return true;
-        }
-        return false;
-    }
-    public String getSummaryLine() {
-        String state = !unlocked ? "LOCKED (" + requiredScoreToUnlock + " pts)" : (visited ? "COMPLETED" : "ACTIVE (+" + rewardPoints + " pts)");
-        return name + " [" + category + "] - " + state;
-    }
-    public static int getTotalAvailablePoints(List<BuildingInfo> buildings) {
-        if (buildings == null) return 0;
-        int total = 0;
-        for (BuildingInfo b : buildings) {
-            if (b != null) total += b.getRewardPoints();
-        }
-        return total;
     }
 }
