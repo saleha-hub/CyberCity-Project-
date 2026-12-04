@@ -78,4 +78,6 @@ public class GamePanel extends JPanel implements ActionListener {
         }
         repaint();
     }
+    private void updateGame() {
+        pulseTick++;
 }
