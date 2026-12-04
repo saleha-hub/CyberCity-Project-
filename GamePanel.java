@@ -182,6 +182,11 @@ public class GamePanel extends JPanel implements ActionListener {
     if (keyCode == KeyEvent.VK_SHIFT) {
             sprintPressed = false;
         }
+        @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+        Graphics2D g2d = (Graphics2D) g;
     }
+}
 
 
