@@ -61,3 +61,4 @@ java Main
 - **Sprint Boost:** Hold `Shift` while moving (consumes energy)
 - **Interact with Building / NPC:** Press `E` when highlighted within proximity range
 - **Pause / Resume Simulation:** Press `P`
+- **Reset Cyber City World:** Press `R`
