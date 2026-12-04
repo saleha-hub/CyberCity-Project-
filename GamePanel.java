@@ -67,10 +67,12 @@ public class GamePanel extends JPanel implements ActionListener {
         paused = false;
         setStatus("Cyber City online. Explore all 5 districts!", 240);
     }
+
     private void setStatus(String message, int durationFrames) {
         this.statusMessage = message;
         this.statusTimer = durationFrames;
     }
+
     @Override
     public void actionPerformed(ActionEvent e) {
         if (!paused && !missionComplete) {
@@ -78,13 +80,12 @@ public class GamePanel extends JPanel implements ActionListener {
         }
         repaint();
     }
+
     private void updateGame() {
         pulseTick++;
         if (statusTimer > 0) {
             statusTimer--;
         }
-       
-}
         player.setSprinting(sprintPressed);
         updatePlayerMovement();
         for (NPC npc : npcs) {
@@ -100,5 +101,9 @@ public class GamePanel extends JPanel implements ActionListener {
             missionComplete = true;
             setStatus("MISSION COMPLETE! All Cyber City sectors secured!", 600);
         }
+    }
+    private void updatePlayerMovement() {
+        int dx = 0;
+        int dy = 0;
     }
 }
