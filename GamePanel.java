@@ -253,5 +253,7 @@ public class GamePanel extends JPanel implements ActionListener {
             g2d.drawString(statusMessage, 242, PANEL_HEIGHT - 31);
         }
     }
+    private void drawOverlayBanner(Graphics2D g2d, String title, String subtitle) {
         }
+    }
 
