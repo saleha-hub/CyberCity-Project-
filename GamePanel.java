@@ -67,4 +67,8 @@ public class GamePanel extends JPanel implements ActionListener {
         paused = false;
         setStatus("Cyber City online. Explore all 5 districts!", 240);
     }
+    private void setStatus(String message, int durationFrames) {
+        this.statusMessage = message;
+        this.statusTimer = durationFrames;
+    }
 }
