@@ -29,4 +29,5 @@ public class GamePanel extends JPanel implements ActionListener {
     private int statusTimer = 240;
     private BuildingInfo nearbyBuilding;
     private NPC nearbyNpc;
+    private int pulseTick = 0;
 }
