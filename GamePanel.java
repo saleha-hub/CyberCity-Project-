@@ -102,6 +102,7 @@ public class GamePanel extends JPanel implements ActionListener {
             setStatus("MISSION COMPLETE! All Cyber City sectors secured!", 600);
         }
     }
+
     private void updatePlayerMovement() {
         int dx = 0;
         int dy = 0;
@@ -122,20 +123,22 @@ public class GamePanel extends JPanel implements ActionListener {
         if (BuildingInfo.collidesWithAny(buildings, player.getBounds())) {
             player.setPosition(player.getX(), prevY);
         }
-        private void handleInteraction() {
+    }
+
+    private void handleInteraction() {
         if (nearbyBuilding != null) {
             String result = nearbyBuilding.interact(player);
             setStatus(result, 240);
             return;
         }
-    }
-    if (nearbyNpc != null) {
+        if (nearbyNpc != null) {
             String dialogue = nearbyNpc.talk(player);
             setStatus(nearbyNpc.getName() + ": " + dialogue, 260);
             return;
         }
         setStatus("Nothing in range to interact with.", 120);
     }
+
     private void handleKeyPressed(KeyEvent e) {
         int keyCode = e.getKeyCode();
         if (keyCode == KeyEvent.VK_W || keyCode == KeyEvent.VK_UP) {
@@ -164,6 +167,7 @@ public class GamePanel extends JPanel implements ActionListener {
             initWorld();
         }
     }
+
     private void handleKeyReleased(KeyEvent e) {
         int keyCode = e.getKeyCode();
         if (keyCode == KeyEvent.VK_W || keyCode == KeyEvent.VK_UP) {
@@ -172,27 +176,25 @@ public class GamePanel extends JPanel implements ActionListener {
         if (keyCode == KeyEvent.VK_S || keyCode == KeyEvent.VK_DOWN) {
             downPressed = false;
         }
-    if (keyCode == KeyEvent.VK_A || keyCode == KeyEvent.VK_LEFT) {
+        if (keyCode == KeyEvent.VK_A || keyCode == KeyEvent.VK_LEFT) {
             leftPressed = false;
         }
         if (keyCode == KeyEvent.VK_D || keyCode == KeyEvent.VK_RIGHT) {
             rightPressed = false;
         }
-    }
-    if (keyCode == KeyEvent.VK_SHIFT) {
+        if (keyCode == KeyEvent.VK_SHIFT) {
             sprintPressed = false;
         }
-        @Override
+    }
+
+    @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
         Graphics2D g2d = (Graphics2D) g;
-        
-}
-    }
-    g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-    g2d.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
-     drawCityGrid(g2d);
-     for (BuildingInfo building : buildings) {
+        g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        g2d.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+        drawCityGrid(g2d);
+        for (BuildingInfo building : buildings) {
             building.draw(g2d, building == nearbyBuilding, pulseTick);
         }
         for (NPC npc : npcs) {
@@ -205,7 +207,51 @@ public class GamePanel extends JPanel implements ActionListener {
         } else if (missionComplete) {
             drawOverlayBanner(g2d, "CYBER CITY SECURED!", "Final Score: " + player.getScore() + " | Press [R] to play again");
         }
-    
-
-
+        
+    }
+    private void drawCityGrid(Graphics2D g2d) {
+        g2d.setColor(new Color(20, 32, 52));
+        for (int x = 0; x < PANEL_WIDTH; x += 50) {
+            g2d.drawLine(x, 0, x, PANEL_HEIGHT);
+        }
+        for (int y = 0; y < PANEL_HEIGHT; y += 50) {
+            g2d.drawLine(0, y, PANEL_WIDTH, y);
+            g2d.setColor(new Color(26, 34, 48));
+        g2d.fillRect(0, 315, PANEL_WIDTH, 70);
+        g2d.fillRect(565, 0, 70, PANEL_HEIGHT);
+        g2d.setColor(new Color(0, 210, 230, 95));
+        for (int x = 15; x < PANEL_WIDTH; x += 40) {
+            g2d.fillRect(x, 348, 20, 4);
+        }
+        for (int y = 15; y < PANEL_HEIGHT; y += 40) {
+            g2d.fillRect(598, y, 4, 20);
+        }
+    }
+        }
+        private void drawHud(Graphics2D g2d) {
+        g2d.setColor(new Color(8, 12, 22, 215));
+        g2d.fillRect(0, 0, PANEL_WIDTH, 42);
+        g2d.setColor(new Color(0, 240, 255, 130));
+        g2d.drawLine(0, 42, PANEL_WIDTH, 42);
+        g2d.setFont(new Font("Consolas", Font.BOLD, 15));
+        g2d.setColor(new Color(0, 255, 220));
+        g2d.drawString("AGENT: " + player.getName(), 18, 26);
+        g2d.setColor(Color.WHITE);
+        g2d.drawString("SCORE: " + player.getScore() + "   |   ENERGY: " + player.getEnergy() + "%", 230, 26);
+        int visited = BuildingInfo.countVisited(buildings);
+        g2d.setColor(new Color(255, 210, 90));
+        g2d.drawString("DISTRICTS: " + visited + "/" + buildings.size(), 560, 26);
+        g2d.setColor(new Color(170, 195, 220));
+        g2d.setFont(new Font("Consolas", Font.PLAIN, 13));
+        g2d.drawString("[WASD] Move  [SHIFT] Sprint  [E] Interact  [P] Pause  [R] Reset", 760, 26);
+        if (statusTimer > 0 && statusMessage != null) {
+            g2d.setColor(new Color(10, 16, 28, 225));
+            g2d.fillRoundRect(220, PANEL_HEIGHT - 54, 760, 36, 12, 12);
+            g2d.setColor(new Color(0, 240, 255));
+            g2d.drawRoundRect(220, PANEL_HEIGHT - 54, 760, 36, 12, 12);
+            g2d.setFont(new Font("Consolas", Font.BOLD, 14));
+            g2d.drawString(statusMessage, 242, PANEL_HEIGHT - 31);
+        }
+    }
+        }
 
