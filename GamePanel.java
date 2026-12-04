@@ -67,4 +67,38 @@ public class GamePanel extends JPanel implements ActionListener {
         paused = false;
         setStatus("Cyber City online. Explore all 5 districts!", 240);
     }
+    private void setStatus(String message, int durationFrames) {
+        this.statusMessage = message;
+        this.statusTimer = durationFrames;
+    }
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        if (!paused && !missionComplete) {
+            updateGame();
+        }
+        repaint();
+    }
+    private void updateGame() {
+        pulseTick++;
+        if (statusTimer > 0) {
+            statusTimer--;
+        }
+       
+}
+        player.setSprinting(sprintPressed);
+        updatePlayerMovement();
+        for (NPC npc : npcs) {
+            npc.update(PANEL_WIDTH, PANEL_HEIGHT, buildings);
+        }
+        int unlockedCount = BuildingInfo.unlockEligibleBuildings(buildings, player.getScore());
+        if (unlockedCount > 0) {
+            setStatus("ALERT: Nexus Citadel mainframe unlocked!", 240);
+        }
+        nearbyBuilding = BuildingInfo.findNearestBuilding(buildings, player);
+        nearbyNpc = NPC.findNearestNPC(npcs, player);
+        if (BuildingInfo.areAllVisited(buildings)) {
+            missionComplete = true;
+            setStatus("MISSION COMPLETE! All Cyber City sectors secured!", 600);
+        }
+    }
 }
