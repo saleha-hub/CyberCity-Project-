@@ -37,3 +37,4 @@ java Main
 - Implement GamePanel.java with Timer-driven game loop, double-buffered rendering, live HUD status bars, and win-condition verification.
 
 ## What We Have Done So Far
+- Designed and implemented the core 2D Cyber City Java Swing simulation architecture across 5 modular Java classes.
