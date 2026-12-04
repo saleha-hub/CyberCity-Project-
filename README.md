@@ -46,3 +46,17 @@ java Main
 - **NPC.java:** Developed autonomous city inhabitants with waypoint patrol routines, building-aware obstacle avoidance, and directional movement vectors.
 - **NPC Interactions:** Implemented proximity detection and interactive cyber-intel dialogue exchanges that reward players with hints and bonus score points.
 - **GamePanel.java:** Built the double-buffered 60 FPS Swing `Timer` game loop orchestrating real-time physics updates, entity rendering, and state transitions.
+- **Input System:** Integrated responsive `KeyAdapter` listeners supporting simultaneous multi-key movement (`WASD`/Arrows), `[SHIFT]` sprint, `[E]` interact, `[P]` pause, and `[R]` world reset.
+- **Collision Physics:** Implemented axis-separated horizontal and vertical movement rollback so the player slides smoothly along building walls without getting stuck.
+- **World Rendering:** Added anti-aliased `Graphics2D` rendering for the dark cyber grid, central asphalt avenues, and glowing cyan lane dividers.
+- **HUD & Alerts:** Designed a translucent top telemetry bar displaying Agent name, live score, energy percentage, visited district count, and timed bottom status banners.
+- **Modal Overlays:** Implemented `drawOverlayBanner` modal screens for simulation pause states and final victory summaries upon securing all 5 districts.
+
+### Build & Run Instructions
+1. Compile all 5 source files using JDK: `javac Main.java Player.java NPC.java BuildingInfo.java GamePanel.java`
+2. Launch the Cyber City simulation window: `java Main`
+
+### Controls Reference
+- **Move Agent:** `W / A / S / D` or `Arrow Keys`
+- **Sprint Boost:** Hold `Shift` while moving (consumes energy)
+- **Interact with Building / NPC:** Press `E` when highlighted within proximity range
