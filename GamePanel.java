@@ -12,42 +12,59 @@ import java.awt.event.KeyEvent;
 import java.util.List;
 import javax.swing.JPanel;
 import javax.swing.Timer;
+
+// Main game canvas managing game loop, input, collisions, and HUD rendering
 public class GamePanel extends JPanel implements ActionListener {
     public static final int PANEL_WIDTH = 1200;
     public static final int PANEL_HEIGHT = 700;
     public static final int TARGET_FPS = 60;
     public static final int FRAME_DELAY_MS = 1000 / TARGET_FPS;
+
     private Timer gameTimer;
     private Player player;
     private List<BuildingInfo> buildings;
     private List<NPC> npcs;
+
     private boolean upPressed, downPressed, leftPressed, rightPressed;
     private boolean sprintPressed;
+
     private boolean paused = false;
     private boolean missionComplete = false;
+
     private String statusMessage = "Explore Cyber City! Press [E] near buildings or NPCs.";
     private int statusTimer = 240;
+
     private BuildingInfo nearbyBuilding;
     private NPC nearbyNpc;
     private int pulseTick = 0;
+
     public GamePanel() {
         setPreferredSize(new Dimension(PANEL_WIDTH, PANEL_HEIGHT));
         setBackground(new Color(10, 14, 24));
         setDoubleBuffered(true);
-        setFocusable(true); 
-    }
-    initWorld();
-    addKeyListener(new KeyAdapter() {
-    }
-    @Override
+        setFocusable(true);
+        initWorld();
+        addKeyListener(new KeyAdapter() {
+            @Override
             public void keyPressed(KeyEvent e) {
                 handleKeyPressed(e);
             }
+
             @Override
             public void keyReleased(KeyEvent e) {
                 handleKeyReleased(e);
-                gameTimer = new Timer(FRAME_DELAY_MS, this);
+            }
+        });
+        gameTimer = new Timer(FRAME_DELAY_MS, this);
         gameTimer.start();
     }
-            }
-        }
+
+    private void initWorld() {
+        player = new Player("Agent Nova", PANEL_WIDTH / 2 - 16, PANEL_HEIGHT / 2 - 16);
+        buildings = BuildingInfo.createDefaultCityBuildings();
+        npcs = NPC.createDefaultCityNPCs();
+        missionComplete = false;
+        paused = false;
+        setStatus("Cyber City online. Explore all 5 districts!", 240);
+    }
+}
