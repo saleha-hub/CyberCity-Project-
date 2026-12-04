@@ -253,5 +253,18 @@ public class GamePanel extends JPanel implements ActionListener {
             g2d.drawString(statusMessage, 242, PANEL_HEIGHT - 31);
         }
     }
+    private void drawOverlayBanner(Graphics2D g2d, String title, String subtitle) {
+        g2d.setColor(new Color(5, 8, 16, 185));
+        g2d.fillRect(0, 0, PANEL_WIDTH, PANEL_HEIGHT);
+        g2d.setColor(new Color(14, 22, 38, 240));
+        g2d.fillRoundRect(320, 260, 560, 160, 18, 18);
+        g2d.setColor(new Color(0, 255, 220));
+        g2d.drawRoundRect(320, 260, 560, 160, 18, 18);
+        g2d.setFont(new Font("Consolas", Font.BOLD, 30));
+        g2d.drawString(title, 415, 325);
+        g2d.setColor(Color.WHITE);
+        g2d.setFont(new Font("Consolas", Font.PLAIN, 16));
+        g2d.drawString(subtitle, 385, 370);
         }
+    }
 
