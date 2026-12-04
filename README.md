@@ -54,3 +54,4 @@ java Main
 
 ### Build & Run Instructions
 1. Compile all 5 source files using JDK: `javac Main.java Player.java NPC.java BuildingInfo.java GamePanel.java`
+2. Launch the Cyber City simulation window: `java Main`
