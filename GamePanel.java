@@ -18,4 +18,20 @@ public class GamePanel extends JPanel implements ActionListener {
     public static final int TARGET_FPS = 60;
     public static final int FRAME_DELAY_MS = 1000 / TARGET_FPS;
     private Timer gameTimer;
+    private Player player;
+    private List<BuildingInfo> buildings;
+    private List<NPC> npcs;
+    private boolean upPressed, downPressed, leftPressed, rightPressed;
+    private boolean sprintPressed;
+    private boolean paused = false;
+    private boolean missionComplete = false;
+    private String statusMessage = "Explore Cyber City! Press [E] near buildings or NPCs.";
+    private int statusTimer = 240;
+    private BuildingInfo nearbyBuilding;
+    private NPC nearbyNpc;
+    private int pulseTick = 0;
+    public GamePanel() {
+        setPreferredSize(new Dimension(PANEL_WIDTH, PANEL_HEIGHT));
+        setBackground(new Color(10, 14, 24))
+    }
 }
