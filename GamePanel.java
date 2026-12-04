@@ -8,3 +8,14 @@ import java.awt.RenderingHints;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
+import java.util.List;
+import javax.swing.JPanel;
+import javax.swing.Timer;
+public class GamePanel extends JPanel implements ActionListener {
+    public static final int PANEL_WIDTH = 1200;
+    public static final int PANEL_HEIGHT = 700;
+    public static final int TARGET_FPS = 60;
+    public static final int FRAME_DELAY_MS = 1000 / TARGET_FPS;
+    private Timer gameTimer;
+}
