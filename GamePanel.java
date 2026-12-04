@@ -129,5 +129,10 @@ public class GamePanel extends JPanel implements ActionListener {
             return;
         }
     }
+    if (nearbyNpc != null) {
+            String dialogue = nearbyNpc.talk(player);
+            setStatus(nearbyNpc.getName() + ": " + dialogue, 260);
+            return;
+        }
     }
 }
