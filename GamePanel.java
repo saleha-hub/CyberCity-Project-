@@ -67,10 +67,12 @@ public class GamePanel extends JPanel implements ActionListener {
         paused = false;
         setStatus("Cyber City online. Explore all 5 districts!", 240);
     }
+
     private void setStatus(String message, int durationFrames) {
         this.statusMessage = message;
         this.statusTimer = durationFrames;
     }
+
     @Override
     public void actionPerformed(ActionEvent e) {
         if (!paused && !missionComplete) {
@@ -78,13 +80,12 @@ public class GamePanel extends JPanel implements ActionListener {
         }
         repaint();
     }
+
     private void updateGame() {
         pulseTick++;
         if (statusTimer > 0) {
             statusTimer--;
         }
-       
-}
         player.setSprinting(sprintPressed);
         updatePlayerMovement();
         for (NPC npc : npcs) {
@@ -101,4 +102,76 @@ public class GamePanel extends JPanel implements ActionListener {
             setStatus("MISSION COMPLETE! All Cyber City sectors secured!", 600);
         }
     }
-}
+    private void updatePlayerMovement() {
+        int dx = 0;
+        int dy = 0;
+        if (upPressed) dy -= 1;
+        if (downPressed) dy += 1;
+        if (leftPressed) dx -= 1;
+        if (rightPressed) dx += 1;
+        if (dx == 0 && dy == 0) {
+            return;
+        }
+        int prevX = player.getX();
+        int prevY = player.getY();
+        player.move(dx, 0, PANEL_WIDTH, PANEL_HEIGHT);
+        if (BuildingInfo.collidesWithAny(buildings, player.getBounds())) {
+            player.setPosition(prevX, player.getY());
+        }
+        player.move(0, dy, PANEL_WIDTH, PANEL_HEIGHT);
+        if (BuildingInfo.collidesWithAny(buildings, player.getBounds())) {
+            player.setPosition(player.getX(), prevY);
+        }
+        private void handleInteraction() {
+        if (nearbyBuilding != null) {
+            String result = nearbyBuilding.interact(player);
+            setStatus(result, 240);
+            return;
+        }
+    }
+    if (nearbyNpc != null) {
+            String dialogue = nearbyNpc.talk(player);
+            setStatus(nearbyNpc.getName() + ": " + dialogue, 260);
+            return;
+        }
+        setStatus("Nothing in range to interact with.", 120);
+    }
+    private void handleKeyPressed(KeyEvent e) {
+        int keyCode = e.getKeyCode();
+        if (keyCode == KeyEvent.VK_W || keyCode == KeyEvent.VK_UP) {
+            upPressed = true;
+        }
+        if (keyCode == KeyEvent.VK_S || keyCode == KeyEvent.VK_DOWN) {
+            downPressed = true;
+        }
+        if (keyCode == KeyEvent.VK_A || keyCode == KeyEvent.VK_LEFT) {
+            leftPressed = true;
+        }
+        if (keyCode == KeyEvent.VK_D || keyCode == KeyEvent.VK_RIGHT) {
+            rightPressed = true;
+        }
+        if (keyCode == KeyEvent.VK_SHIFT) {
+            sprintPressed = true;
+        }
+        if (keyCode == KeyEvent.VK_E && !paused && !missionComplete) {
+            handleInteraction();
+        }
+        if (keyCode == KeyEvent.VK_P && !missionComplete) {
+            paused = !paused;
+            setStatus(paused ? "Simulation PAUSED. Press [P] to resume." : "Simulation resumed.", 180);
+        }
+        if (keyCode == KeyEvent.VK_R) {
+            initWorld();
+        }
+    }
+    private void handleKeyReleased(KeyEvent e) {
+        int keyCode = e.getKeyCode();
+        if (keyCode == KeyEvent.VK_W || keyCode == KeyEvent.VK_UP) {
+            upPressed = false;
+        }
+        if (keyCode == KeyEvent.VK_S || keyCode == KeyEvent.VK_DOWN) {
+            downPressed = false;
+        }
+    }
+
+
