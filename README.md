@@ -59,3 +59,4 @@ java Main
 ### Controls Reference
 - **Move Agent:** `W / A / S / D` or `Arrow Keys`
 - **Sprint Boost:** Hold `Shift` while moving (consumes energy)
+- **Interact with Building / NPC:** Press `E` when highlighted within proximity range
