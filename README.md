@@ -45,3 +45,4 @@ java Main
 - **Building Mechanics:** Added solid AABB collision detection, proximity interaction radius checks, score-gated unlocking for Nexus Citadel, and sector completion tracking.
 - **NPC.java:** Developed autonomous city inhabitants with waypoint patrol routines, building-aware obstacle avoidance, and directional movement vectors.
 - **NPC Interactions:** Implemented proximity detection and interactive cyber-intel dialogue exchanges that reward players with hints and bonus score points.
+- **GamePanel.java:** Built the double-buffered 60 FPS Swing `Timer` game loop orchestrating real-time physics updates, entity rendering, and state transitions.
