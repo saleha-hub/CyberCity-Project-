@@ -39,4 +39,8 @@ public class GamePanel extends JPanel implements ActionListener {
     initWorld();
     addKeyListener(new KeyAdapter() {
     }
+    @Override
+            public void keyPressed(KeyEvent e) {
+                handleKeyPressed(e);
+            }
 }
