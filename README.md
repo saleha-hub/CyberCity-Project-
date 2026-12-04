@@ -37,3 +37,12 @@ java Main
 - Implement GamePanel.java with Timer-driven game loop, double-buffered rendering, live HUD status bars, and win-condition verification.
 
 ## What We Have Done So Far
+- Designed and implemented the core 2D Cyber City Java Swing simulation architecture across 5 modular Java classes.
+- **Main.java:** Configured the primary `JFrame` application window (`1200x700`), custom title bar, centered screen placement, and thread-safe `SwingUtilities.invokeLater` launch pipeline.
+- **Player.java:** Built the controllable `Agent Nova` entity supporting 8-directional WASD/Arrow movement, Shift-activated sprint boost, and viewport boundary clamping.
+- **Player Telemetry:** Implemented player energy management, score progression tracking, rectangular hitboxes, and custom neon-visor vector rendering.
+- **BuildingInfo.java:** Created 5 distinct Cyber City districts (Cyber Bank, Neon Arcade, Med-Bay Clinic, Data Vault, and Nexus Citadel) with unique coordinates, colors, and reward profiles.
+- **Building Mechanics:** Added solid AABB collision detection, proximity interaction radius checks, score-gated unlocking for Nexus Citadel, and sector completion tracking.
+- **NPC.java:** Developed autonomous city inhabitants with waypoint patrol routines, building-aware obstacle avoidance, and directional movement vectors.
+- **NPC Interactions:** Implemented proximity detection and interactive cyber-intel dialogue exchanges that reward players with hints and bonus score points.
+- **GamePanel.java:** Built the double-buffered 60 FPS Swing `Timer` game loop orchestrating real-time physics updates, entity rendering, and state transitions.
