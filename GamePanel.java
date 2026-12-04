@@ -19,4 +19,5 @@ public class GamePanel extends JPanel implements ActionListener {
     public static final int FRAME_DELAY_MS = 1000 / TARGET_FPS;
     private Timer gameTimer;
     private Player player;
+    private List<BuildingInfo> buildings;
 }
