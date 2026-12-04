@@ -228,4 +228,10 @@ public class GamePanel extends JPanel implements ActionListener {
         }
     }
         }
+        private void drawHud(Graphics2D g2d) {
+        g2d.setColor(new Color(8, 12, 22, 215));
+        g2d.fillRect(0, 0, PANEL_WIDTH, 42);
+        g2d.setColor(new Color(0, 240, 255, 130));
+        g2d.drawLine(0, 42, PANEL_WIDTH, 42);
+        }
     }
