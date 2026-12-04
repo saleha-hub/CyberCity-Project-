@@ -20,4 +20,5 @@ public class GamePanel extends JPanel implements ActionListener {
     private Timer gameTimer;
     private Player player;
     private List<BuildingInfo> buildings;
+    private List<NPC> npcs;
 }
