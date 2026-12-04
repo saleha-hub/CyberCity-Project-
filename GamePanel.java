@@ -150,6 +150,9 @@ public class GamePanel extends JPanel implements ActionListener {
         if (keyCode == KeyEvent.VK_D || keyCode == KeyEvent.VK_RIGHT) {
             rightPressed = true;
         }
+        if (keyCode == KeyEvent.VK_SHIFT) {
+            sprintPressed = true;
+        }
     }
 }
 
