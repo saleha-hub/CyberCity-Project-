@@ -35,3 +35,5 @@ java Main
 
 ### Next Session Roadmap
 - Implement GamePanel.java with Timer-driven game loop, double-buffered rendering, live HUD status bars, and win-condition verification.
+
+## What We Have Done So Far
