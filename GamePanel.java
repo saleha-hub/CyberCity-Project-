@@ -102,6 +102,7 @@ public class GamePanel extends JPanel implements ActionListener {
             setStatus("MISSION COMPLETE! All Cyber City sectors secured!", 600);
         }
     }
+
     private void updatePlayerMovement() {
         int dx = 0;
         int dy = 0;
@@ -122,20 +123,22 @@ public class GamePanel extends JPanel implements ActionListener {
         if (BuildingInfo.collidesWithAny(buildings, player.getBounds())) {
             player.setPosition(player.getX(), prevY);
         }
-        private void handleInteraction() {
+    }
+
+    private void handleInteraction() {
         if (nearbyBuilding != null) {
             String result = nearbyBuilding.interact(player);
             setStatus(result, 240);
             return;
         }
-    }
-    if (nearbyNpc != null) {
+        if (nearbyNpc != null) {
             String dialogue = nearbyNpc.talk(player);
             setStatus(nearbyNpc.getName() + ": " + dialogue, 260);
             return;
         }
         setStatus("Nothing in range to interact with.", 120);
     }
+
     private void handleKeyPressed(KeyEvent e) {
         int keyCode = e.getKeyCode();
         if (keyCode == KeyEvent.VK_W || keyCode == KeyEvent.VK_UP) {
@@ -164,6 +167,7 @@ public class GamePanel extends JPanel implements ActionListener {
             initWorld();
         }
     }
+
     private void handleKeyReleased(KeyEvent e) {
         int keyCode = e.getKeyCode();
         if (keyCode == KeyEvent.VK_W || keyCode == KeyEvent.VK_UP) {
@@ -172,27 +176,25 @@ public class GamePanel extends JPanel implements ActionListener {
         if (keyCode == KeyEvent.VK_S || keyCode == KeyEvent.VK_DOWN) {
             downPressed = false;
         }
-    if (keyCode == KeyEvent.VK_A || keyCode == KeyEvent.VK_LEFT) {
+        if (keyCode == KeyEvent.VK_A || keyCode == KeyEvent.VK_LEFT) {
             leftPressed = false;
         }
         if (keyCode == KeyEvent.VK_D || keyCode == KeyEvent.VK_RIGHT) {
             rightPressed = false;
         }
-    }
-    if (keyCode == KeyEvent.VK_SHIFT) {
+        if (keyCode == KeyEvent.VK_SHIFT) {
             sprintPressed = false;
         }
-        @Override
+    }
+
+    @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
         Graphics2D g2d = (Graphics2D) g;
-        
-}
-    }
-    g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-    g2d.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
-     drawCityGrid(g2d);
-     for (BuildingInfo building : buildings) {
+        g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        g2d.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+        drawCityGrid(g2d);
+        for (BuildingInfo building : buildings) {
             building.draw(g2d, building == nearbyBuilding, pulseTick);
         }
         for (NPC npc : npcs) {
@@ -205,7 +207,5 @@ public class GamePanel extends JPanel implements ActionListener {
         } else if (missionComplete) {
             drawOverlayBanner(g2d, "CYBER CITY SECURED!", "Final Score: " + player.getScore() + " | Press [R] to play again");
         }
-    
-
-
-
+    }
+}
