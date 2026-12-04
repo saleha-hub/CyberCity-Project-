@@ -134,5 +134,7 @@ public class GamePanel extends JPanel implements ActionListener {
             setStatus(nearbyNpc.getName() + ": " + dialogue, 260);
             return;
         }
+        setStatus("Nothing in range to interact with.", 120);
     }
-}
+    }
+
