@@ -87,4 +87,7 @@ public class GamePanel extends JPanel implements ActionListener {
 }
         player.setSprinting(sprintPressed);
         updatePlayerMovement();
+        for (NPC npc : npcs) {
+            npc.update(PANEL_WIDTH, PANEL_HEIGHT, buildings);
+        }
 }
