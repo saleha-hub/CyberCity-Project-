@@ -172,6 +172,9 @@ public class GamePanel extends JPanel implements ActionListener {
         if (keyCode == KeyEvent.VK_S || keyCode == KeyEvent.VK_DOWN) {
             downPressed = false;
         }
+    if (keyCode == KeyEvent.VK_A || keyCode == KeyEvent.VK_LEFT) {
+            leftPressed = false;
+        }
     }
-
+}
 
