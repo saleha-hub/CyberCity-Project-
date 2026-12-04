@@ -57,3 +57,4 @@ java Main
 2. Launch the Cyber City simulation window: `java Main`
 
 ### Controls Reference
+- **Move Agent:** `W / A / S / D` or `Arrow Keys`
