@@ -44,3 +44,4 @@ java Main
 - **BuildingInfo.java:** Created 5 distinct Cyber City districts (Cyber Bank, Neon Arcade, Med-Bay Clinic, Data Vault, and Nexus Citadel) with unique coordinates, colors, and reward profiles.
 - **Building Mechanics:** Added solid AABB collision detection, proximity interaction radius checks, score-gated unlocking for Nexus Citadel, and sector completion tracking.
 - **NPC.java:** Developed autonomous city inhabitants with waypoint patrol routines, building-aware obstacle avoidance, and directional movement vectors.
+- **NPC Interactions:** Implemented proximity detection and interactive cyber-intel dialogue exchanges that reward players with hints and bonus score points.
