@@ -28,4 +28,5 @@ public class GamePanel extends JPanel implements ActionListener {
     private String statusMessage = "Explore Cyber City! Press [E] near buildings or NPCs.";
     private int statusTimer = 240;
     private BuildingInfo nearbyBuilding;
+    private NPC nearbyNpc;
 }
