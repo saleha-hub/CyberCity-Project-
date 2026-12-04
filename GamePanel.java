@@ -107,5 +107,7 @@ public class GamePanel extends JPanel implements ActionListener {
         int dy = 0;
         if (upPressed) dy -= 1;
         if (downPressed) dy += 1;
+        if (leftPressed) dx -= 1;
+        if (rightPressed) dx += 1;
     }
 }
