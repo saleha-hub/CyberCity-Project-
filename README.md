@@ -41,3 +41,4 @@ java Main
 - **Main.java:** Configured the primary `JFrame` application window (`1200x700`), custom title bar, centered screen placement, and thread-safe `SwingUtilities.invokeLater` launch pipeline.
 - **Player.java:** Built the controllable `Agent Nova` entity supporting 8-directional WASD/Arrow movement, Shift-activated sprint boost, and viewport boundary clamping.
 - **Player Telemetry:** Implemented player energy management, score progression tracking, rectangular hitboxes, and custom neon-visor vector rendering.
+- **BuildingInfo.java:** Created 5 distinct Cyber City districts (Cyber Bank, Neon Arcade, Med-Bay Clinic, Data Vault, and Nexus Citadel) with unique coordinates, colors, and reward profiles.
