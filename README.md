@@ -40,3 +40,4 @@ java Main
 - Designed and implemented the core 2D Cyber City Java Swing simulation architecture across 5 modular Java classes.
 - **Main.java:** Configured the primary `JFrame` application window (`1200x700`), custom title bar, centered screen placement, and thread-safe `SwingUtilities.invokeLater` launch pipeline.
 - **Player.java:** Built the controllable `Agent Nova` entity supporting 8-directional WASD/Arrow movement, Shift-activated sprint boost, and viewport boundary clamping.
+- **Player Telemetry:** Implemented player energy management, score progression tracking, rectangular hitboxes, and custom neon-visor vector rendering.
