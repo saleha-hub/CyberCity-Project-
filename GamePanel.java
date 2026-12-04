@@ -118,6 +118,9 @@ public class GamePanel extends JPanel implements ActionListener {
         if (BuildingInfo.collidesWithAny(buildings, player.getBounds())) {
             player.setPosition(prevX, player.getY());
         }
+        player.move(0, dy, PANEL_WIDTH, PANEL_HEIGHT);
+        if (BuildingInfo.collidesWithAny(buildings, player.getBounds())) {
+            player.setPosition(player.getX(), prevY);
+        }
     }
-    
-}
+    }
