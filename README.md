@@ -64,3 +64,4 @@ java Main
 - **Reset Cyber City World:** Press `R`
 
 ### Gameplay Objective
+- Explore Cyber City and interact with unlocked districts to earn score points and recharge energy.
