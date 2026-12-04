@@ -46,3 +46,4 @@ java Main
 - **NPC.java:** Developed autonomous city inhabitants with waypoint patrol routines, building-aware obstacle avoidance, and directional movement vectors.
 - **NPC Interactions:** Implemented proximity detection and interactive cyber-intel dialogue exchanges that reward players with hints and bonus score points.
 - **GamePanel.java:** Built the double-buffered 60 FPS Swing `Timer` game loop orchestrating real-time physics updates, entity rendering, and state transitions.
+- **Input System:** Integrated responsive `KeyAdapter` listeners supporting simultaneous multi-key movement (`WASD`/Arrows), `[SHIFT]` sprint, `[E]` interact, `[P]` pause, and `[R]` world reset.
