@@ -172,6 +172,40 @@ public class GamePanel extends JPanel implements ActionListener {
         if (keyCode == KeyEvent.VK_S || keyCode == KeyEvent.VK_DOWN) {
             downPressed = false;
         }
+    if (keyCode == KeyEvent.VK_A || keyCode == KeyEvent.VK_LEFT) {
+            leftPressed = false;
+        }
+        if (keyCode == KeyEvent.VK_D || keyCode == KeyEvent.VK_RIGHT) {
+            rightPressed = false;
+        }
     }
+    if (keyCode == KeyEvent.VK_SHIFT) {
+            sprintPressed = false;
+        }
+        @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+        Graphics2D g2d = (Graphics2D) g;
+        
+}
+    }
+    g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+    g2d.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+     drawCityGrid(g2d);
+     for (BuildingInfo building : buildings) {
+            building.draw(g2d, building == nearbyBuilding, pulseTick);
+        }
+        for (NPC npc : npcs) {
+            npc.draw(g2d, npc == nearbyNpc, pulseTick);
+        }
+        player.draw(g2d, pulseTick);
+        drawHud(g2d);
+        if (paused) {
+            drawOverlayBanner(g2d, "SIMULATION PAUSED", "Press [P] to resume or [R] to restart");
+        } else if (missionComplete) {
+            drawOverlayBanner(g2d, "CYBER CITY SECURED!", "Final Score: " + player.getScore() + " | Press [R] to play again");
+        }
+    
+
 
 
