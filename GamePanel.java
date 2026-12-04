@@ -14,4 +14,5 @@ import javax.swing.JPanel;
 import javax.swing.Timer;
 public class GamePanel extends JPanel implements ActionListener {
     public static final int PANEL_WIDTH = 1200;
+    public static final int PANEL_HEIGHT = 700;
 }
