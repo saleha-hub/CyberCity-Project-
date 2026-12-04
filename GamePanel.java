@@ -195,6 +195,9 @@ public class GamePanel extends JPanel implements ActionListener {
      for (BuildingInfo building : buildings) {
             building.draw(g2d, building == nearbyBuilding, pulseTick);
         }
+        for (NPC npc : npcs) {
+            npc.draw(g2d, npc == nearbyNpc, pulseTick);
+        }
 
 
 
