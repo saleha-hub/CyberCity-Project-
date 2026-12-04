@@ -50,3 +50,4 @@ java Main
 - **Collision Physics:** Implemented axis-separated horizontal and vertical movement rollback so the player slides smoothly along building walls without getting stuck.
 - **World Rendering:** Added anti-aliased `Graphics2D` rendering for the dark cyber grid, central asphalt avenues, and glowing cyan lane dividers.
 - **HUD & Alerts:** Designed a translucent top telemetry bar displaying Agent name, live score, energy percentage, visited district count, and timed bottom status banners.
+- **Modal Overlays:** Implemented `drawOverlayBanner` modal screens for simulation pause states and final victory summaries upon securing all 5 districts.
