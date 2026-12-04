@@ -94,4 +94,6 @@ public class GamePanel extends JPanel implements ActionListener {
         if (unlockedCount > 0) {
             setStatus("ALERT: Nexus Citadel mainframe unlocked!", 240);
         }
+        nearbyBuilding = BuildingInfo.findNearestBuilding(buildings, player);
+        nearbyNpc = NPC.findNearestNPC(npcs, player);
 }
