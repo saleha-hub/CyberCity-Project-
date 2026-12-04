@@ -30,4 +30,8 @@ public class GamePanel extends JPanel implements ActionListener {
     private BuildingInfo nearbyBuilding;
     private NPC nearbyNpc;
     private int pulseTick = 0;
+    public GamePanel() {
+        setPreferredSize(new Dimension(PANEL_WIDTH, PANEL_HEIGHT));
+        setBackground(new Color(10, 14, 24))
+    }
 }
