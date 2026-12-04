@@ -43,3 +43,4 @@ java Main
 - **Player Telemetry:** Implemented player energy management, score progression tracking, rectangular hitboxes, and custom neon-visor vector rendering.
 - **BuildingInfo.java:** Created 5 distinct Cyber City districts (Cyber Bank, Neon Arcade, Med-Bay Clinic, Data Vault, and Nexus Citadel) with unique coordinates, colors, and reward profiles.
 - **Building Mechanics:** Added solid AABB collision detection, proximity interaction radius checks, score-gated unlocking for Nexus Citadel, and sector completion tracking.
+- **NPC.java:** Developed autonomous city inhabitants with waypoint patrol routines, building-aware obstacle avoidance, and directional movement vectors.
