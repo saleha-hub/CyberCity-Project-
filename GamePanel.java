@@ -105,5 +105,7 @@ public class GamePanel extends JPanel implements ActionListener {
     private void updatePlayerMovement() {
         int dx = 0;
         int dy = 0;
+        if (upPressed) dy -= 1;
+        if (downPressed) dy += 1;
     }
 }
