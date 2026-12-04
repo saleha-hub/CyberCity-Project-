@@ -259,6 +259,7 @@ public class GamePanel extends JPanel implements ActionListener {
         g2d.setColor(new Color(14, 22, 38, 240));
         g2d.fillRoundRect(320, 260, 560, 160, 18, 18);
         g2d.setColor(new Color(0, 255, 220));
+        g2d.drawRoundRect(320, 260, 560, 160, 18, 18);
         }
     }
 
