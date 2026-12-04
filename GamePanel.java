@@ -200,6 +200,12 @@ public class GamePanel extends JPanel implements ActionListener {
         }
         player.draw(g2d, pulseTick);
         drawHud(g2d);
+        if (paused) {
+            drawOverlayBanner(g2d, "SIMULATION PAUSED", "Press [P] to resume or [R] to restart");
+        } else if (missionComplete) {
+            drawOverlayBanner(g2d, "CYBER CITY SECURED!", "Final Score: " + player.getScore() + " | Press [R] to play again");
+        }
+    
 
 
 
