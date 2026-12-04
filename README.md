@@ -69,3 +69,4 @@ java Main
 - Accumulate enough score points to unlock the high-security **Nexus Citadel** mainframe.
 - Visit and secure all 5 Cyber City districts to complete the mission.
 - **Project Status:** Core 5-file Java Swing simulation complete, verified, and documented.
+- **Project Status:** Core 5-file Java Swing simulation complete, verified, and documented.
