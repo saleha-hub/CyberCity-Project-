@@ -60,3 +60,13 @@ java Main
 - **Move Agent:** `W / A / S / D` or `Arrow Keys`
 - **Sprint Boost:** Hold `Shift` while moving (consumes energy)
 - **Interact with Building / NPC:** Press `E` when highlighted within proximity range
+- **Pause / Resume Simulation:** Press `P`
+- **Reset Cyber City World:** Press `R`
+
+### Gameplay Objective
+- Explore Cyber City and interact with unlocked districts to earn score points and recharge energy.
+- Speak with patrolling cyber-citizens to uncover district clues and earn extra intel bonuses.
+- Accumulate enough score points to unlock the high-security **Nexus Citadel** mainframe.
+- Visit and secure all 5 Cyber City districts to complete the mission.
+- **Project Status:** Core 5-file Java Swing simulation complete, verified, and documented.
+- **Project Status:** Core 5-file Java Swing simulation complete, verified, and documented.
