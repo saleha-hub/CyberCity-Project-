@@ -71,4 +71,9 @@ public class GamePanel extends JPanel implements ActionListener {
         this.statusMessage = message;
         this.statusTimer = durationFrames;
     }
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        if (!paused && !missionComplete) {
+            updateGame();
+        }
 }
