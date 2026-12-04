@@ -58,3 +58,4 @@ java Main
 
 ### Controls Reference
 - **Move Agent:** `W / A / S / D` or `Arrow Keys`
+- **Sprint Boost:** Hold `Shift` while moving (consumes energy)
