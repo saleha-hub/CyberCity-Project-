@@ -53,3 +53,4 @@ java Main
 - **Modal Overlays:** Implemented `drawOverlayBanner` modal screens for simulation pause states and final victory summaries upon securing all 5 districts.
 
 ### Build & Run Instructions
+1. Compile all 5 source files using JDK: `javac Main.java Player.java NPC.java BuildingInfo.java GamePanel.java`
