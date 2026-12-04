@@ -16,4 +16,5 @@ public class GamePanel extends JPanel implements ActionListener {
     public static final int PANEL_WIDTH = 1200;
     public static final int PANEL_HEIGHT = 700;
     public static final int TARGET_FPS = 60;
+    public static final int FRAME_DELAY_MS = 1000 / TARGET_FPS;
 }
