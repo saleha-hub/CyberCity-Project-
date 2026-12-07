@@ -40,10 +40,8 @@ public class AttackManager {
             attackRemaining -= dt;
 
             if (attackRemaining <= 0) {
-                attackRemaining = 0;
-                panel.gameOver = true;
-                panel.status = MSG_TIME_EXPIRED;
-            }
+                triggerGameOver(panel);
+}
             } else {
             nextAttackIn -= dt;
             if (nextAttackIn <= 0) {
