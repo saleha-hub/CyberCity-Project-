@@ -32,6 +32,9 @@ public class AttackManager {
         List<BuildingInfo> available = new ArrayList<>(panel.buildings);
         Collections.shuffle(available);
 
+        activeAttack = available.get(0);
+
+
 
 
 
