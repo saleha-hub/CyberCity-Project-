@@ -53,6 +53,9 @@ public class AttackManager {
             activeAttack.completed++;
 
             if (activeAttack.completed == 3) {
+                panel.status = "SUCCESS! " + activeAttack.name + " HAS BEEN MITIGATED!";
+                
+
 
 
 
