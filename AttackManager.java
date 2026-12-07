@@ -78,6 +78,7 @@ public class AttackManager {
         if (activeAttack != null) return;
 
         List<BuildingInfo> available = new ArrayList<>(panel.buildings);
+        if (available.size() > 1 && lastAttackedBuilding != null) { available.remove(lastAttackedBuilding); }
         Collections.shuffle(available);
 
         activeAttack = available.get(0);
