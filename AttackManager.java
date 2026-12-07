@@ -22,9 +22,10 @@ public class AttackManager {
     }
     public void update(double dt, GamePanel panel) {
         if (panel == null || panel.gameOver) return;
-        
+
         if (activeAttack != null) {
             attackRemaining -= dt;
+            
             if (attackRemaining <= 0) {
                 attackRemaining = 0;
                 panel.gameOver = true;
