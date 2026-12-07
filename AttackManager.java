@@ -116,6 +116,10 @@ public class AttackManager {
         public double getNextAttackIn() {
     return nextAttackIn;
 }
+
+        public double getScaledAttackDuration() {
+    return Math.max(MIN_ATTACK_DURATION, DEFAULT_ATTACK_DURATION - (totalMitigated * DURATION_STEP_REDUCTION));
+}
         if (activeAttack.questions == null) return;
         if (activeAttack.completed < 0 || activeAttack.completed >= activeAttack.questions.length) return;
 
