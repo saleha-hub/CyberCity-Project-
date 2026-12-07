@@ -10,3 +10,5 @@ public class AttackManager {
 
     public void reset() {
         attackRemaining = 0;
+        nextAttackIn = 4;
+        
