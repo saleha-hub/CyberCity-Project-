@@ -86,6 +86,9 @@ public class AttackManager {
         public double getAttackRemaining() {
     return attackRemaining;
 }
+        public double getNextAttackIn() {
+    return nextAttackIn;
+}
         if (activeAttack.questions == null) return;
         if (activeAttack.completed < 0 || activeAttack.completed >= activeAttack.questions.length) return;
 
