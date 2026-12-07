@@ -92,8 +92,12 @@ public class AttackManager {
         activeAttack.completed = 0;
 
         attackRemaining = getScaledAttackDuration();
+
         public int getCurrentStreak() {
     return currentStreak;
+}
+        public int getBestStreak() {
+    return bestStreak;
 }
         panel.status = activeAttack.name + SUFFIX_UNDER_ATTACK;
     }
