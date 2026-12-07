@@ -123,7 +123,7 @@ public class AttackManager {
     return Math.max(0, QUESTIONS_TO_MITIGATE - activeAttack.completed);
 }
         panel.status = activeAttack.name + SUFFIX_UNDER_ATTACK;
-    }
+}
 
     public void chooseOption(int selected, GamePanel panel) {
 
