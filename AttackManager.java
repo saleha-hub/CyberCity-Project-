@@ -96,6 +96,7 @@ public class AttackManager {
 
         attackRemaining = getScaledAttackDuration();
 
+/** Returns the current consecutive correct answer streak. */
         public int getCurrentStreak() {
     return currentStreak;
 }
