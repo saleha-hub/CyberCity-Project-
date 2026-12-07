@@ -49,7 +49,8 @@ public class AttackManager {
         Question current = activeAttack.questions[activeAttack.completed];
 
         if (selected == current.correct) {
-            
+            panel.score += 100;
+            activeAttack.completed++;
 
 
 
