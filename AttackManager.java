@@ -29,6 +29,7 @@ public class AttackManager {
     public BuildingInfo activeAttack = null;
 
     public void reset() {
+        if (activeAttack != null) { activeAttack.attacked = false; }
         attackRemaining = 0;
         nextAttackIn = INITIAL_ATTACK_DELAY;
         activeAttack = null;
