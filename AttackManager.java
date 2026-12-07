@@ -36,6 +36,9 @@ public class AttackManager {
         activeAttack.attacked = true;
         activeAttack.completed = 0;
 
+        attackRemaining = 30;
+
+
 
 
 
