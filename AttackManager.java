@@ -40,6 +40,8 @@ public class AttackManager {
         nextAttackIn = INITIAL_ATTACK_DELAY;
         activeAttack = null;
     }
+
+/** Updates active attack timer or cooldown between attacks. */
     public void update(double dt, GamePanel panel) {
         if (dt <= 0) return;
 
