@@ -108,6 +108,10 @@ public class AttackManager {
        public BuildingInfo getActiveAttack() {
     return activeAttack;
 }
+       public double getAttackProgressRatio() {
+    if (activeAttack == null) return 0.0;
+    return Math.max(0.0, Math.min(1.0, attackRemaining / getScaledAttackDuration()));
+}
         panel.status = activeAttack.name + SUFFIX_UNDER_ATTACK;
     }
 
