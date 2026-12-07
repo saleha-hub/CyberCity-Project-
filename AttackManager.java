@@ -115,6 +115,7 @@ public class AttackManager {
        public boolean isCriticalTime() {
     return activeAttack != null && attackRemaining <= WRONG_ANSWER_PENALTY;
 }
+       
         panel.status = activeAttack.name + SUFFIX_UNDER_ATTACK;
     }
 
