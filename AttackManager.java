@@ -110,6 +110,8 @@ public class AttackManager {
         public int getTotalMitigated() {
     return totalMitigated;
 }
+
+/** Returns total number of city breaches caused by expired attacks. */
         public int getTotalBreaches() {
     return totalBreaches;
 }
