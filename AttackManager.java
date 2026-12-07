@@ -20,6 +20,8 @@ public class AttackManager {
     private static final String MSG_NEXT_QUESTION = "CORRECT! +100 POINTS. NEXT QUESTION!";
     private static final String MSG_WRONG_ANSWER = "WRONG ANSWER! 5 SECONDS PENALTY.";
 
+    private static final String SUFFIX_UNDER_ATTACK = " IS UNDER ATTACK!";
+    
     public double attackRemaining = 0;
     public double nextAttackIn = INITIAL_ATTACK_DELAY;
     public BuildingInfo activeAttack = null;
