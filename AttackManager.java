@@ -111,6 +111,8 @@ public class AttackManager {
 
             currentStreak++;
 
+            if (currentStreak > bestStreak) { bestStreak = currentStreak; }
+
             if (activeAttack.completed == QUESTIONS_TO_MITIGATE){
                 panel.status = PREFIX_SUCCESS + activeAttack.name + SUFFIX_MITIGATED;
                 activeAttack.attacked = false;
