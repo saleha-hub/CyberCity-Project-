@@ -123,7 +123,8 @@ public class AttackManager {
             if (currentStreak > bestStreak) { bestStreak = currentStreak; }
             if (currentStreak >= STREAK_THRESHOLD) { panel.score += STREAK_BONUS_POINTS; }
             if (activeAttack.completed == QUESTIONS_TO_MITIGATE){
-
+                
+                totalMitigated++;
                 panel.status = PREFIX_SUCCESS + activeAttack.name + SUFFIX_MITIGATED;
                 activeAttack.attacked = false;
                 activeAttack = null;
