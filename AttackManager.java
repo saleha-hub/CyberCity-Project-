@@ -18,6 +18,7 @@ public class AttackManager {
 
     private static final String MSG_REACH_BUILDING = "Reach the attacked building first!";
     private static final String MSG_NEXT_QUESTION = "CORRECT! +100 POINTS. NEXT QUESTION!";
+    private static final String MSG_WRONG_ANSWER = "WRONG ANSWER! 5 SECONDS PENALTY.";
 
     public double attackRemaining = 0;
     public double nextAttackIn = INITIAL_ATTACK_DELAY;
