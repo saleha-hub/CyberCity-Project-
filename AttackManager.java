@@ -9,6 +9,7 @@ public class AttackManager {
     private static final double WRONG_ANSWER_PENALTY = 5.0;
     private static final double POST_MITIGATION_DELAY = 7.0;
     private static final int POINTS_PER_QUESTION = 100;
+    private static final int QUESTIONS_TO_MITIGATE = 3;
 
     public double attackRemaining = 0;
     public double nextAttackIn = INITIAL_ATTACK_DELAY;
