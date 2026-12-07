@@ -57,6 +57,9 @@ public class AttackManager {
                 activeAttack.attacked = false;
                 activeAttack = null;
 
+                nextAttackIn = 7;
+                attackRemaining = 0;
+
 
 
 
