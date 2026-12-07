@@ -71,7 +71,7 @@ public class AttackManager {
             panel.status = MSG_REACH_BUILDING;
             return;
         }
-        if (selected < MIN_OPTION_INDEX || selected > MAX_OPTION_INDEX) return;
+        if (!isValidOption(selected)) return;
         Question current = activeAttack.questions[activeAttack.completed];
 
         if (selected == current.correct) {
