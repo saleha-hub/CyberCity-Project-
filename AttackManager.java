@@ -61,6 +61,7 @@ public class AttackManager {
             }
         }
     }
+    
     public void launchAttack(GamePanel panel) {
 
         if (activeAttack != null) return;
@@ -75,6 +76,7 @@ public class AttackManager {
         attackRemaining = DEFAULT_ATTACK_DURATION;
         panel.status = activeAttack.name + SUFFIX_UNDER_ATTACK;
     }
+
     public void chooseOption(int selected, GamePanel panel) {
 
         if (panel == null || panel.gameOver || activeAttack == null) return;
