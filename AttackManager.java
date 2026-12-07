@@ -11,6 +11,7 @@ public class AttackManager {
     private static final int POINTS_PER_QUESTION = 100;
     private static final int QUESTIONS_TO_MITIGATE = 3;
     private static final int MIN_OPTION_INDEX = 0;
+    private static final int MAX_OPTION_INDEX = 2;
 
     public double attackRemaining = 0;
     public double nextAttackIn = INITIAL_ATTACK_DELAY;
