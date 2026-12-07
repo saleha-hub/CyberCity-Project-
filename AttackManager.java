@@ -102,7 +102,10 @@ public class AttackManager {
     attackRemaining = 0;
     panel.gameOver = true;
     panel.status = MSG_TIME_EXPIRED;
-}
+    }
+    private boolean isValidOption(int selected) {
+    return selected >= MIN_OPTION_INDEX && selected <= MAX_OPTION_INDEX;
+    }
 }
 
 
