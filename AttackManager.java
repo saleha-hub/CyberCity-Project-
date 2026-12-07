@@ -21,7 +21,7 @@ public class AttackManager {
     private static final String MSG_WRONG_ANSWER = "WRONG ANSWER! 5 SECONDS PENALTY.";
 
     private static final String SUFFIX_UNDER_ATTACK = " IS UNDER ATTACK!";
-    
+
     public double attackRemaining = 0;
     public double nextAttackIn = INITIAL_ATTACK_DELAY;
     public BuildingInfo activeAttack = null;
@@ -60,7 +60,7 @@ public class AttackManager {
         activeAttack.completed = 0;
 
         attackRemaining = DEFAULT_ATTACK_DURATION;
-        panel.status = activeAttack.name + " IS UNDER ATTACK!";
+        panel.status = activeAttack.name + SUFFIX_UNDER_ATTACK;
     }
     public void chooseOption(int selected, GamePanel panel) {
 
