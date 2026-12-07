@@ -7,3 +7,6 @@ public class AttackManager {
     public double attackRemaining = 0;
     public double nextAttackIn = 4;
     public BuildingInfo activeAttack = null;
+
+    public void reset() {
+        attackRemaining = 0;
