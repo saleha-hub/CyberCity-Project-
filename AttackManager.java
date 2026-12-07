@@ -91,7 +91,7 @@ public class AttackManager {
         activeAttack.attacked = true;
         activeAttack.completed = 0;
 
-        attackRemaining = DEFAULT_ATTACK_DURATION;
+        attackRemaining = getScaledAttackDuration();
         panel.status = activeAttack.name + SUFFIX_UNDER_ATTACK;
     }
 
