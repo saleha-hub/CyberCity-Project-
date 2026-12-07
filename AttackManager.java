@@ -50,7 +50,7 @@ public class AttackManager {
         }
     }
     public void launchAttack(GamePanel panel) {
-        
+
         if (activeAttack != null) return;
 
         List<BuildingInfo> available = new ArrayList<>(panel.buildings);
@@ -65,7 +65,7 @@ public class AttackManager {
     }
     public void chooseOption(int selected, GamePanel panel) {
 
-        if (panel.gameOver || activeAttack == null) return;
+        if (panel == null || panel.gameOver || activeAttack == null) return;
 
         if (!panel.nearAttackedBuilding) {
 
