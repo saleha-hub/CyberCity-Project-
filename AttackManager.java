@@ -15,5 +15,6 @@ public class AttackManager {
     }
     public void update(double dt, GamePanel panel) {
         if (activeAttack != null) {
+            attackRemaining -= dt;
 
 
