@@ -50,7 +50,8 @@ public class AttackManager {
         }
     }
     public void launchAttack(GamePanel panel) {
-        if (panel == null || panel.buildings == null || panel.buildings.isEmpty()) return;
+        
+        if (activeAttack != null) return;
 
         List<BuildingInfo> available = new ArrayList<>(panel.buildings);
         Collections.shuffle(available);
