@@ -36,6 +36,8 @@ public class AttackManager {
     public int bestStreak = 0;
     public int totalMitigated = 0;
 
+    public int totalBreaches = 0;
+
 /** Resets all timers and clears active building attack state. */
     public void reset() {
 
