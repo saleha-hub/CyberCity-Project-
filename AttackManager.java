@@ -124,6 +124,7 @@ public class AttackManager {
 }
         panel.status = activeAttack.name + SUFFIX_UNDER_ATTACK;
 }
+
 /** Evaluates the player's selected answer and updates score or penalty. */
     public void chooseOption(int selected, GamePanel panel) {
 
