@@ -12,6 +12,7 @@ public class AttackManager {
     private static final int QUESTIONS_TO_MITIGATE = 3;
     private static final int MIN_OPTION_INDEX = 0;
     private static final int MAX_OPTION_INDEX = 2;
+    private static final String MSG_TIME_EXPIRED = "TIME EXPIRED! CYBER CITY WAS BREACHED.";
 
     public double attackRemaining = 0;
     public double nextAttackIn = INITIAL_ATTACK_DELAY;
