@@ -29,6 +29,7 @@ public class AttackManager {
     public double nextAttackIn = INITIAL_ATTACK_DELAY;
     public BuildingInfo activeAttack = null;
 
+/** Resets all timers and clears active building attack state. */
     public void reset() {
 
         if (activeAttack != null) { activeAttack.attacked = false; }
