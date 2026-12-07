@@ -34,7 +34,7 @@ public class AttackManager {
         activeAttack = null;
     }
     public void update(double dt, GamePanel panel) {
-        if (panel == null || panel.gameOver) return;
+        if (dt <= 0) return;
 
         if (activeAttack != null) {
             attackRemaining -= dt;
