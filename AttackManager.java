@@ -82,6 +82,7 @@ public class AttackManager {
         Collections.shuffle(available);
 
         activeAttack = available.get(0);
+        lastAttackedBuilding = activeAttack;
         activeAttack.attacked = true;
         activeAttack.completed = 0;
 
