@@ -127,7 +127,9 @@ public class AttackManager {
     public void chooseOption(int selected, GamePanel panel) {
 
         if (panel == null || panel.gameOver || activeAttack == null) return;
-
+        
+        if (activeAttack.completed >= QUESTIONS_TO_MITIGATE) return;
+        
         if (!panel.nearAttackedBuilding) {
 
             panel.status = MSG_REACH_BUILDING;
