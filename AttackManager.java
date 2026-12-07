@@ -5,6 +5,7 @@ import java.util.List;
 public class AttackManager {
 
     private static final double INITIAL_ATTACK_DELAY = 4.0;
+    private static final double DEFAULT_ATTACK_DURATION = 30.0;
     public double attackRemaining = 0;
     public double nextAttackIn = INITIAL_ATTACK_DELAY;
     public BuildingInfo activeAttack = null;
