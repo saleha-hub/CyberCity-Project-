@@ -52,6 +52,8 @@ public class AttackManager {
             panel.score += 100;
             activeAttack.completed++;
 
+            if (activeAttack.completed == 3) {
+
 
 
 
