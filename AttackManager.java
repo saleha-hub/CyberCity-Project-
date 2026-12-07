@@ -67,7 +67,7 @@ public class AttackManager {
                     panel.status = "CORRECT! +100 POINTS. NEXT QUESTION!";
             }
             } else {
-                attackRemaining -= 5;
+                attackRemaining -= WRONG_ANSWER_PENALTY;
                 panel.status = "WRONG ANSWER! 5 SECONDS PENALTY.";
 
                 if (attackRemaining <= 0) {
