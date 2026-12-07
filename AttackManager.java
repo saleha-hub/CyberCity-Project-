@@ -2,6 +2,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+/** Manages cyber attack lifecycles, timers, and player responses. */
 public class AttackManager {
 
     private static final double INITIAL_ATTACK_DELAY = 4.0;
