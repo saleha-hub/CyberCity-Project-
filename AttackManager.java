@@ -155,6 +155,7 @@ public class AttackManager {
     return nextAttackIn;
 }
 
+/** Calculates attack duration scaled by total mitigated attacks. */
         public double getScaledAttackDuration() {
     return Math.max(MIN_ATTACK_DURATION, DEFAULT_ATTACK_DURATION - (totalMitigated * DURATION_STEP_REDUCTION));
 }
