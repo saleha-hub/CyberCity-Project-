@@ -100,6 +100,8 @@ public class AttackManager {
         public int getCurrentStreak() {
     return currentStreak;
 }
+
+/** Returns the highest consecutive correct answer streak achieved. */
         public int getBestStreak() {
     return bestStreak;
 }
