@@ -61,7 +61,7 @@ public class AttackManager {
     public void chooseOption(int selected, GamePanel panel) {
         if (panel.gameOver || activeAttack == null) return;
         if (!panel.nearAttackedBuilding) {
-            panel.status = "Reach the attacked building first!";
+            panel.status = MSG_REACH_BUILDING;
             return;
         }
         if (selected < MIN_OPTION_INDEX || selected > MAX_OPTION_INDEX) return;
