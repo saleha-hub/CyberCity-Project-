@@ -124,6 +124,8 @@ public class AttackManager {
     if (activeAttack == null) return 0.0;
     return Math.max(0.0, Math.min(1.0, attackRemaining / getScaledAttackDuration()));
 }
+
+/** Returns true when remaining attack time is critically low. */
        public boolean isCriticalTime() {
     return activeAttack != null && attackRemaining <= WRONG_ANSWER_PENALTY;
 }
