@@ -1,0 +1,83 @@
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+public class AttackManager {
+
+    public double attackRemaining = 0;
+    public double nextAttackIn = 4;
+    public BuildingInfo activeAttack = null;
+
+    public void reset() {
+        attackRemaining = 0;
+        nextAttackIn = 4;
+        activeAttack = null;
+    }
+
+    public void update(double dt, GamePanel panel) {
+        if (activeAttack != null) {
+            attackRemaining -= dt;
+            if (attackRemaining <= 0) {
+                attackRemaining = 0;
+                panel.gameOver = true;
+                panel.status = "TIME EXPIRED! CYBER CITY WAS BREACHED.";
+            }
+        } else {
+            nextAttackIn -= dt;
+            if (nextAttackIn <= 0) {
+                launchAttack(panel);
+            }
+        }
+    }
+
+    public void launchAttack(GamePanel panel) {
+        List<BuildingInfo> available = new ArrayList<>(panel.buildings);
+        Collections.shuffle(available);
+
+        activeAttack = available.get(0);
+        activeAttack.attacked = true;
+        activeAttack.completed = 0;
+
+        attackRemaining = 30;
+        panel.status = activeAttack.name + " IS UNDER ATTACK!";
+    }
+
+    public void chooseOption(int selected, GamePanel panel) {
+        if (panel.gameOver || activeAttack == null) return;
+
+        if (!panel.nearAttackedBuilding) {
+            panel.status = "Reach the attacked building first!";
+            return;
+        }
+
+        if (selected < 0 || selected > 2) return;
+
+        Question current = activeAttack.questions[activeAttack.completed];
+
+        if (selected == current.correct) {
+            panel.score += 100;
+            activeAttack.completed++;
+
+            if (activeAttack.completed == 3) {
+                panel.status = "SUCCESS! " + activeAttack.name + " HAS BEEN MITIGATED!";
+                activeAttack.attacked = false;
+                activeAttack = null;
+
+                nextAttackIn = 7;
+                attackRemaining = 0;
+                panel.nearAttackedBuilding = false;
+            } else {
+                panel.status = "CORRECT! +100 POINTS. NEXT QUESTION!";
+            }
+        } else {
+            attackRemaining -= 5;
+            panel.status = "WRONG ANSWER! 5 SECONDS PENALTY.";
+
+            if (attackRemaining <= 0) {
+                attackRemaining = 0;
+                panel.gameOver = true;
+                panel.status = "TIME EXPIRED! CYBER CITY WAS BREACHED.";
+            }
+        }
+    }
+}
