@@ -34,6 +34,7 @@ public class AttackManager {
 
     public int currentStreak = 0;
     public int bestStreak = 0;
+    public int totalMitigated = 0;
 
 /** Resets all timers and clears active building attack state. */
     public void reset() {
@@ -120,7 +121,7 @@ public class AttackManager {
             if (currentStreak > bestStreak) { bestStreak = currentStreak; }
             if (currentStreak >= STREAK_THRESHOLD) { panel.score += STREAK_BONUS_POINTS; }
             if (activeAttack.completed == QUESTIONS_TO_MITIGATE){
-                
+
                 panel.status = PREFIX_SUCCESS + activeAttack.name + SUFFIX_MITIGATED;
                 activeAttack.attacked = false;
                 activeAttack = null;
