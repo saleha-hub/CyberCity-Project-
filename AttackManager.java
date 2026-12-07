@@ -11,7 +11,7 @@ public class AttackManager {
 
     public void reset() {
         attackRemaining = 0;
-        nextAttackIn = 4;
+        nextAttackIn = INITIAL_ATTACK_DELAY;
         activeAttack = null;
     }
     public void update(double dt, GamePanel panel) {
