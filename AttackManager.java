@@ -78,6 +78,7 @@ public class AttackManager {
         }
     }
 
+/** Selects a target building and initiates a new cyber attack. */
     public void launchAttack(GamePanel panel) {
 
         if (activeAttack != null) return;
@@ -191,7 +192,7 @@ public class AttackManager {
         }
     }
     private void triggerGameOver(GamePanel panel) {
-        
+
     if (panel == null) return;
 
     attackRemaining = 0;
