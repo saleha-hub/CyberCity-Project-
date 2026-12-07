@@ -37,6 +37,9 @@ public class AttackManager {
         activeAttack.completed = 0;
 
         attackRemaining = 30;
+        panel.status = activeAttack.name + " IS UNDER ATTACK!";
+    }
+
 
 
 
