@@ -81,7 +81,7 @@ public class AttackManager {
             activeAttack.completed++;
 
             if (activeAttack.completed == QUESTIONS_TO_MITIGATE){
-                panel.status = "SUCCESS! " + activeAttack.name + " HAS BEEN MITIGATED!";
+                panel.status = PREFIX_SUCCESS + activeAttack.name + SUFFIX_MITIGATED;
                 activeAttack.attacked = false;
                 activeAttack = null;
 
