@@ -13,5 +13,5 @@ public class AttackManager {
         nextAttackIn = 4;
         activeAttack = null;
     }
-    
+    public void update(double dt, GamePanel panel) {
 
