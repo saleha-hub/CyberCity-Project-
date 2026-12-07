@@ -7,9 +7,11 @@ public class AttackManager {
     private static final double INITIAL_ATTACK_DELAY = 4.0;
     private static final double DEFAULT_ATTACK_DURATION = 30.0;
     private static final double WRONG_ANSWER_PENALTY = 5.0;
+
     private static final double POST_MITIGATION_DELAY = 7.0;
     private static final int POINTS_PER_QUESTION = 100;
     private static final int QUESTIONS_TO_MITIGATE = 3;
+    
     private static final int MIN_OPTION_INDEX = 0;
     private static final int MAX_OPTION_INDEX = 2;
     private static final String MSG_TIME_EXPIRED = "TIME EXPIRED! CYBER CITY WAS BREACHED.";
