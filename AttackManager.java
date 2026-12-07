@@ -59,6 +59,7 @@ public class AttackManager {
 
                 nextAttackIn = 7;
                 attackRemaining = 0;
+                panel.nearAttackedBuilding = false;
 
 
 
