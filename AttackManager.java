@@ -144,6 +144,8 @@ public class AttackManager {
         public boolean isAttackActive() {
     return activeAttack != null;
 }
+
+/** Returns remaining seconds for the current active attack. */
         public double getAttackRemaining() {
     return attackRemaining;
 }
