@@ -16,6 +16,8 @@ public class AttackManager {
     private static final int MAX_OPTION_INDEX = 2;
     private static final String MSG_TIME_EXPIRED = "TIME EXPIRED! CYBER CITY WAS BREACHED.";
 
+    private static final String MSG_REACH_BUILDING = "Reach the attacked building first!";
+
     public double attackRemaining = 0;
     public double nextAttackIn = INITIAL_ATTACK_DELAY;
     public BuildingInfo activeAttack = null;
