@@ -21,6 +21,8 @@ public class AttackManager {
     private static final String MSG_WRONG_ANSWER = "WRONG ANSWER! 5 SECONDS PENALTY.";
 
     private static final String SUFFIX_UNDER_ATTACK = " IS UNDER ATTACK!";
+    private static final String PREFIX_SUCCESS = "SUCCESS! ";
+    private static final String SUFFIX_MITIGATED = " HAS BEEN MITIGATED!";
 
     public double attackRemaining = 0;
     public double nextAttackIn = INITIAL_ATTACK_DELAY;
