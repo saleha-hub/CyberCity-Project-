@@ -64,7 +64,9 @@ public class AttackManager {
                     panel.status = "CORRECT! +100 POINTS. NEXT QUESTION!";
             }
             } else {
+                attackRemaining -= 5;
                 
+
 
 
 
