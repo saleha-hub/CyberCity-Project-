@@ -46,6 +46,7 @@ public class AttackManager {
             return;
         }
         if (selected < 0 || selected > 2) return;
+        Question current = activeAttack.questions[activeAttack.completed];
 
 
 
