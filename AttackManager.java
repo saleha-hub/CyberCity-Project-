@@ -13,4 +13,5 @@ public class AttackManager {
         nextAttackIn = 4;
         activeAttack = null;
     }
+    
 
