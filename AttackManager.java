@@ -192,6 +192,8 @@ public class AttackManager {
 }
         }
     }
+
+/** Triggers game over state when attack timer expires. */
     private void triggerGameOver(GamePanel panel) {
 
     if (panel == null) return;
