@@ -149,6 +149,7 @@ public class AttackManager {
     private void triggerGameOver(GamePanel panel) {
     attackRemaining = 0;
     panel.gameOver = true;
+    totalBreaches++;
     panel.status = MSG_TIME_EXPIRED;
     }
     private boolean isValidOption(int selected) {
