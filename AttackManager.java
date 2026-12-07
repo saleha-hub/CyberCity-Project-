@@ -72,10 +72,11 @@ public class AttackManager {
             panel.status = MSG_REACH_BUILDING;
             return;
         }
-        if (!isValidOption(selected)) return;
 
+        if (!isValidOption(selected)) return;
         if (activeAttack.questions == null) return;
-        
+        if (activeAttack.completed < 0 || activeAttack.completed >= activeAttack.questions.length) return;
+
         Question current = activeAttack.questions[activeAttack.completed];
 
         if (selected == current.correct) {
