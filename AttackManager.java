@@ -10,6 +10,7 @@ public class AttackManager {
     private static final double POST_MITIGATION_DELAY = 7.0;
     private static final int POINTS_PER_QUESTION = 100;
     private static final int QUESTIONS_TO_MITIGATE = 3;
+    private static final int MIN_OPTION_INDEX = 0;
 
     public double attackRemaining = 0;
     public double nextAttackIn = INITIAL_ATTACK_DELAY;
@@ -40,7 +41,7 @@ public class AttackManager {
     }
     public void launchAttack(GamePanel panel) {
         if (panel == null || panel.buildings == null || panel.buildings.isEmpty()) return;
-        
+
         List<BuildingInfo> available = new ArrayList<>(panel.buildings);
         Collections.shuffle(available);
 
