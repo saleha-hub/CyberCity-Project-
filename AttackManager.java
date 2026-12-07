@@ -27,7 +27,7 @@ public class AttackManager {
 
     private static final int STREAK_BONUS_POINTS = 50;
     private static final int STREAK_THRESHOLD = 3;
-    
+    private static final double MIN_ATTACK_DURATION = 15.0;
 
     public double attackRemaining = 0;
     public double nextAttackIn = INITIAL_ATTACK_DELAY;
