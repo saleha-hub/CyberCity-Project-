@@ -42,7 +42,10 @@ public class AttackManager {
     public void chooseOption(int selected, GamePanel panel) {
         if (panel.gameOver || activeAttack == null) return;
         if (!panel.nearAttackedBuilding) {
-            
+            panel.status = "Reach the attacked building first!";
+            return;
+        }
+
 
 
 
