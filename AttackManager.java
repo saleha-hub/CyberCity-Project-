@@ -11,7 +11,7 @@ public class AttackManager {
     private static final double POST_MITIGATION_DELAY = 7.0;
     private static final int POINTS_PER_QUESTION = 100;
     private static final int QUESTIONS_TO_MITIGATE = 3;
-    
+
     private static final int MIN_OPTION_INDEX = 0;
     private static final int MAX_OPTION_INDEX = 2;
     private static final String MSG_TIME_EXPIRED = "TIME EXPIRED! CYBER CITY WAS BREACHED.";
@@ -34,7 +34,7 @@ public class AttackManager {
             if (attackRemaining <= 0) {
                 attackRemaining = 0;
                 panel.gameOver = true;
-                panel.status = "TIME EXPIRED! CYBER CITY WAS BREACHED.";
+                panel.status = MSG_TIME_EXPIRED;
             }
             } else {
             nextAttackIn -= dt;
