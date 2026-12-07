@@ -25,6 +25,8 @@ public class AttackManager {
     private static final String PREFIX_SUCCESS = "SUCCESS! ";
     private static final String SUFFIX_MITIGATED = " HAS BEEN MITIGATED!";
 
+    private static final int STREAK_BONUS_POINTS = 50;
+
     public double attackRemaining = 0;
     public double nextAttackIn = INITIAL_ATTACK_DELAY;
     public BuildingInfo activeAttack = null;
