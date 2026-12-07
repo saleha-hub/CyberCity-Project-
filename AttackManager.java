@@ -39,6 +39,9 @@ public class AttackManager {
         attackRemaining = 30;
         panel.status = activeAttack.name + " IS UNDER ATTACK!";
     }
+    public void chooseOption(int selected, GamePanel panel) {
+        if (panel.gameOver || activeAttack == null) return;
+
 
 
 
