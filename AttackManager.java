@@ -105,6 +105,9 @@ public class AttackManager {
         public int getTotalBreaches() {
     return totalBreaches;
 }
+       public BuildingInfo getActiveAttack() {
+    return activeAttack;
+}
         panel.status = activeAttack.name + SUFFIX_UNDER_ATTACK;
     }
 
