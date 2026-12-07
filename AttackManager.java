@@ -25,7 +25,7 @@ public class AttackManager {
 
         if (activeAttack != null) {
             attackRemaining -= dt;
-            
+
             if (attackRemaining <= 0) {
                 attackRemaining = 0;
                 panel.gameOver = true;
