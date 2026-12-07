@@ -19,5 +19,8 @@ public class AttackManager {
             if (attackRemaining <= 0) {
                 attackRemaining = 0;
                 panel.gameOver = true;
+                panel.status = "TIME EXPIRED! CYBER CITY WAS BREACHED.";
+            }
+
 
 
