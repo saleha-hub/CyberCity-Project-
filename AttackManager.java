@@ -44,6 +44,7 @@ public class AttackManager {
         activeAttack = null;
 
         currentStreak = 0;
+        bestStreak = 0;
     }
 
 /** Updates active attack timer or cooldown between attacks. */
