@@ -115,7 +115,10 @@ public class AttackManager {
        public boolean isCriticalTime() {
     return activeAttack != null && attackRemaining <= WRONG_ANSWER_PENALTY;
 }
-       
+       public int getRemainingQuestionsCount() {
+    if (activeAttack == null) return 0;
+    return Math.max(0, QUESTIONS_TO_MITIGATE - activeAttack.completed);
+}
         panel.status = activeAttack.name + SUFFIX_UNDER_ATTACK;
     }
 
