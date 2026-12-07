@@ -29,7 +29,7 @@ public class AttackManager {
     public BuildingInfo activeAttack = null;
 
     public void reset() {
-        
+
         if (activeAttack != null) { activeAttack.attacked = false; }
 
         if (activeAttack != null) { activeAttack.completed = 0; }
@@ -79,6 +79,9 @@ public class AttackManager {
         }
 
         if (!isValidOption(selected)) return;
+        public boolean isAttackActive() {
+    return activeAttack != null;
+}
         if (activeAttack.questions == null) return;
         if (activeAttack.completed < 0 || activeAttack.completed >= activeAttack.questions.length) return;
 
