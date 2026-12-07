@@ -59,7 +59,7 @@ public class AttackManager {
             panel.status = "Reach the attacked building first!";
             return;
         }
-        if (selected < 0 || selected > 2) return;
+        if (selected < MIN_OPTION_INDEX || selected > MAX_OPTION_INDEX) return;
         Question current = activeAttack.questions[activeAttack.completed];
 
         if (selected == current.correct) {
