@@ -140,6 +140,7 @@ public class AttackManager {
 
         if (!isValidOption(selected)) return;
 
+/** Returns true if a cyber attack is currently in progress. */
         public boolean isAttackActive() {
     return activeAttack != null;
 }
