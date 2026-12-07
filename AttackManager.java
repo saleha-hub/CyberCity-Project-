@@ -25,6 +25,10 @@ public class AttackManager {
             nextAttackIn -= dt;
             if (nextAttackIn <= 0) {
                 launchAttack(panel);
+            }
+        }
+    }
+
 
 
 
