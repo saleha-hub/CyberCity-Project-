@@ -29,6 +29,7 @@ public class AttackManager {
         }
     }
     public void launchAttack(GamePanel panel) {
+        List<BuildingInfo> available = new ArrayList<>(panel.buildings);
 
 
 
