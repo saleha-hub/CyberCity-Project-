@@ -149,6 +149,8 @@ public class AttackManager {
         public double getAttackRemaining() {
     return attackRemaining;
 }
+
+/** Returns cooldown seconds remaining before the next attack begins. */
         public double getNextAttackIn() {
     return nextAttackIn;
 }
