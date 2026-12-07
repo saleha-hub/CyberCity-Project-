@@ -129,7 +129,7 @@ public class AttackManager {
         if (panel == null || panel.gameOver || activeAttack == null) return;
         
         if (activeAttack.completed >= QUESTIONS_TO_MITIGATE) return;
-        
+
         if (!panel.nearAttackedBuilding) {
 
             panel.status = MSG_REACH_BUILDING;
@@ -191,6 +191,9 @@ public class AttackManager {
         }
     }
     private void triggerGameOver(GamePanel panel) {
+        
+    if (panel == null) return;
+
     attackRemaining = 0;
     panel.gameOver = true;
     totalBreaches++;
