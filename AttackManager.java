@@ -28,6 +28,8 @@ public class AttackManager {
             }
         }
     }
+    public void launchAttack(GamePanel panel) {
+
 
 
 
