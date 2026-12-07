@@ -128,6 +128,8 @@ public class AttackManager {
                 attackRemaining -= WRONG_ANSWER_PENALTY;
                 panel.status = MSG_WRONG_ANSWER;
 
+            currentStreak = 0;
+
                 if (attackRemaining <= 0) {
                 triggerGameOver(panel);
 }
