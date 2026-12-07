@@ -65,6 +65,8 @@ public class AttackManager {
             }
             } else {
                 attackRemaining -= 5;
+                panel.status = "WRONG ANSWER! 5 SECONDS PENALTY.";
+
                 
 
 
