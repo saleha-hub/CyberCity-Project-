@@ -118,6 +118,8 @@ public class AttackManager {
        public BuildingInfo getActiveAttack() {
     return activeAttack;
 }
+
+/** Returns normalized ratio (0.0 to 1.0) of remaining attack time. */
        public double getAttackProgressRatio() {
     if (activeAttack == null) return 0.0;
     return Math.max(0.0, Math.min(1.0, attackRemaining / getScaledAttackDuration()));
