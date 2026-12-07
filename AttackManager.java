@@ -79,8 +79,12 @@ public class AttackManager {
         }
 
         if (!isValidOption(selected)) return;
+
         public boolean isAttackActive() {
     return activeAttack != null;
+}
+        public double getAttackRemaining() {
+    return attackRemaining;
 }
         if (activeAttack.questions == null) return;
         if (activeAttack.completed < 0 || activeAttack.completed >= activeAttack.questions.length) return;
