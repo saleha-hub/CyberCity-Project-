@@ -9,7 +9,7 @@ public class AttackManager {
     private static final double WRONG_ANSWER_PENALTY = 5.0;
     private static final double POST_MITIGATION_DELAY = 7.0;
     private static final int POINTS_PER_QUESTION = 100;
-    
+
     public double attackRemaining = 0;
     public double nextAttackIn = INITIAL_ATTACK_DELAY;
     public BuildingInfo activeAttack = null;
@@ -55,7 +55,7 @@ public class AttackManager {
         Question current = activeAttack.questions[activeAttack.completed];
 
         if (selected == current.correct) {
-            panel.score += 100;
+            panel.score += POINTS_PER_QUESTION;
             activeAttack.completed++;
 
             if (activeAttack.completed == 3) {
