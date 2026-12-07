@@ -89,7 +89,7 @@ public class AttackManager {
             }
             } else {
                 attackRemaining -= WRONG_ANSWER_PENALTY;
-                panel.status = "WRONG ANSWER! 5 SECONDS PENALTY.";
+                panel.status = MSG_WRONG_ANSWER;
 
                 if (attackRemaining <= 0) {
                 attackRemaining = 0;
