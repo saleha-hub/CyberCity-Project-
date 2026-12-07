@@ -17,6 +17,7 @@ public class AttackManager {
     private static final String MSG_TIME_EXPIRED = "TIME EXPIRED! CYBER CITY WAS BREACHED.";
 
     private static final String MSG_REACH_BUILDING = "Reach the attacked building first!";
+    private static final String MSG_NEXT_QUESTION = "CORRECT! +100 POINTS. NEXT QUESTION!";
 
     public double attackRemaining = 0;
     public double nextAttackIn = INITIAL_ATTACK_DELAY;
@@ -63,7 +64,7 @@ public class AttackManager {
         if (panel.gameOver || activeAttack == null) return;
 
         if (!panel.nearAttackedBuilding) {
-            
+
             panel.status = MSG_REACH_BUILDING;
             return;
         }
