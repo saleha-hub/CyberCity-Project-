@@ -61,7 +61,7 @@ public class AttackManager {
                 activeAttack.attacked = false;
                 activeAttack = null;
 
-                nextAttackIn = 7;
+                nextAttackIn = POST_MITIGATION_DELAY;
                 attackRemaining = 0;
                 panel.nearAttackedBuilding = false;
                 } else {
