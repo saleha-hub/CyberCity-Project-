@@ -129,6 +129,8 @@ public class AttackManager {
        public boolean isCriticalTime() {
     return activeAttack != null && attackRemaining <= WRONG_ANSWER_PENALTY;
 }
+
+/** Returns number of questions left to mitigate the active attack. */
        public int getRemainingQuestionsCount() {
     if (activeAttack == null) return 0;
     return Math.max(0, QUESTIONS_TO_MITIGATE - activeAttack.completed);
