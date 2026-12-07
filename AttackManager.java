@@ -37,6 +37,7 @@ public class AttackManager {
     public int totalMitigated = 0;
 
     public int totalBreaches = 0;
+    private BuildingInfo lastAttackedBuilding = null;
 
 /** Resets all timers and clears active building attack state. */
     public void reset() {
