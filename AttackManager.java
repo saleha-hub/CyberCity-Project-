@@ -41,6 +41,8 @@ public class AttackManager {
     }
     public void chooseOption(int selected, GamePanel panel) {
         if (panel.gameOver || activeAttack == null) return;
+        if (!panel.nearAttackedBuilding) {
+            
 
 
 
