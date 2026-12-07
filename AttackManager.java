@@ -8,6 +8,8 @@ public class AttackManager {
     private static final double DEFAULT_ATTACK_DURATION = 30.0;
     private static final double WRONG_ANSWER_PENALTY = 5.0;
     private static final double POST_MITIGATION_DELAY = 7.0;
+    private static final int POINTS_PER_QUESTION = 100;
+    
     public double attackRemaining = 0;
     public double nextAttackIn = INITIAL_ATTACK_DELAY;
     public BuildingInfo activeAttack = null;
