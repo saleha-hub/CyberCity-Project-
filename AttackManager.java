@@ -203,6 +203,8 @@ public class AttackManager {
     totalBreaches++;
     panel.status = MSG_TIME_EXPIRED;
     }
+
+/** Checks whether the selected answer index is within valid bounds. */
     private boolean isValidOption(int selected) {
     return selected >= MIN_OPTION_INDEX && selected <= MAX_OPTION_INDEX;
     }
