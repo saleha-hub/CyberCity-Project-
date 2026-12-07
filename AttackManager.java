@@ -14,4 +14,6 @@ public class AttackManager {
         activeAttack = null;
     }
     public void update(double dt, GamePanel panel) {
+        if (activeAttack != null) {
+
 
