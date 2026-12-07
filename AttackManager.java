@@ -102,6 +102,9 @@ public class AttackManager {
         public int getTotalMitigated() {
     return totalMitigated;
 }
+        public int getTotalBreaches() {
+    return totalBreaches;
+}
         panel.status = activeAttack.name + SUFFIX_UNDER_ATTACK;
     }
 
