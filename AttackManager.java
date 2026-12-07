@@ -45,6 +45,8 @@ public class AttackManager {
             panel.status = "Reach the attacked building first!";
             return;
         }
+        if (selected < 0 || selected > 2) return;
+
 
 
 
