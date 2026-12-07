@@ -102,6 +102,11 @@ public class AttackManager {
             }
         }
     }
+    private void triggerGameOver(GamePanel panel) {
+    attackRemaining = 0;
+    panel.gameOver = true;
+    panel.status = MSG_TIME_EXPIRED;
+}
 }
 
 
