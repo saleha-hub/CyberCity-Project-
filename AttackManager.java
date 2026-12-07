@@ -42,6 +42,8 @@ public class AttackManager {
         attackRemaining = 0;
         nextAttackIn = INITIAL_ATTACK_DELAY;
         activeAttack = null;
+
+        currentStreak = 0;
     }
 
 /** Updates active attack timer or cooldown between attacks. */
