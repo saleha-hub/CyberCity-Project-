@@ -99,6 +99,9 @@ public class AttackManager {
         public int getBestStreak() {
     return bestStreak;
 }
+        public int getTotalMitigated() {
+    return totalMitigated;
+}
         panel.status = activeAttack.name + SUFFIX_UNDER_ATTACK;
     }
 
