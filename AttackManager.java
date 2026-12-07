@@ -94,10 +94,8 @@ public class AttackManager {
                 panel.status = MSG_WRONG_ANSWER;
 
                 if (attackRemaining <= 0) {
-                attackRemaining = 0;
-                panel.gameOver = true;
-                panel.status = MSG_TIME_EXPIRED;
-            }
+                triggerGameOver(panel);
+}
         }
     }
     private void triggerGameOver(GamePanel panel) {
