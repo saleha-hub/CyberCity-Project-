@@ -59,7 +59,7 @@ public class AttackManager {
             panel.score += POINTS_PER_QUESTION;
             activeAttack.completed++;
 
-            if (if (activeAttack.completed == QUESTIONS_TO_MITIGATE) {) {
+            if (activeAttack.completed == QUESTIONS_TO_MITIGATE){
                 panel.status = "SUCCESS! " + activeAttack.name + " HAS BEEN MITIGATED!";
                 activeAttack.attacked = false;
                 activeAttack = null;
