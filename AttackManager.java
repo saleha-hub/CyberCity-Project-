@@ -73,6 +73,9 @@ public class AttackManager {
             return;
         }
         if (!isValidOption(selected)) return;
+
+        if (activeAttack.questions == null) return;
+        
         Question current = activeAttack.questions[activeAttack.completed];
 
         if (selected == current.correct) {
