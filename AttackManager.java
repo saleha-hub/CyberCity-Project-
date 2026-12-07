@@ -30,6 +30,7 @@ public class AttackManager {
     public BuildingInfo activeAttack = null;
 
     public int currentStreak = 0;
+    public int bestStreak = 0;
 
 /** Resets all timers and clears active building attack state. */
     public void reset() {
