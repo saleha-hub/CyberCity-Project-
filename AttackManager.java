@@ -53,6 +53,8 @@ public class AttackManager {
         currentStreak = 0;
         bestStreak = 0;
         totalMitigated = 0;
+
+        lastAttackedBuilding = null;
     }
 
 /** Updates active attack timer or cooldown between attacks. */
