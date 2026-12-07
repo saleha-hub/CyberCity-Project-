@@ -61,7 +61,7 @@ public class AttackManager {
             }
         }
     }
-    
+
     public void launchAttack(GamePanel panel) {
 
         if (activeAttack != null) return;
@@ -108,6 +108,8 @@ public class AttackManager {
         if (selected == current.correct) {
             panel.score += POINTS_PER_QUESTION;
             activeAttack.completed++;
+
+            currentStreak++;
 
             if (activeAttack.completed == QUESTIONS_TO_MITIGATE){
                 panel.status = PREFIX_SUCCESS + activeAttack.name + SUFFIX_MITIGATED;
