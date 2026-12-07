@@ -61,7 +61,10 @@ public class AttackManager {
                 attackRemaining = 0;
                 panel.nearAttackedBuilding = false;
                 } else {
-                    
+                    panel.status = "CORRECT! +100 POINTS. NEXT QUESTION!";
+            }
+
+
 
 
 
