@@ -105,6 +105,8 @@ public class AttackManager {
         public int getBestStreak() {
     return bestStreak;
 }
+
+/** Returns total number of cyber attacks successfully mitigated. */
         public int getTotalMitigated() {
     return totalMitigated;
 }
