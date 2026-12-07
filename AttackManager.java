@@ -6,12 +6,12 @@ public class AttackManager {
 
     private static final double INITIAL_ATTACK_DELAY = 4.0;
     public double attackRemaining = 0;
-    public double nextAttackIn = 4;
+    public double nextAttackIn = INITIAL_ATTACK_DELAY;
     public BuildingInfo activeAttack = null;
 
     public void reset() {
         attackRemaining = 0;
-        nextAttackIn = INITIAL_ATTACK_DELAY;
+        nextAttackIn = 4;
         activeAttack = null;
     }
     public void update(double dt, GamePanel panel) {
