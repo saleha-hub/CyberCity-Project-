@@ -59,8 +59,11 @@ public class AttackManager {
         panel.status = activeAttack.name + " IS UNDER ATTACK!";
     }
     public void chooseOption(int selected, GamePanel panel) {
+
         if (panel.gameOver || activeAttack == null) return;
+
         if (!panel.nearAttackedBuilding) {
+            
             panel.status = MSG_REACH_BUILDING;
             return;
         }
