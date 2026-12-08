@@ -15,3 +15,5 @@ import javax.swing.Timer;
 
 // Main game canvas managing game loop, input, collisions, and HUD rendering
 public class GamePanel extends JPanel implements ActionListener {
+    public static final int PANEL_WIDTH = 1200;
+    public static final int PANEL_HEIGHT = 700;
