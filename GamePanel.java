@@ -74,6 +74,13 @@ public class GamePanel extends JPanel implements ActionListener {
         if (!paused && !missionComplete) {
             updateGame();
         }
+        repaint();
+    }
+
+    private void updateGame() {
+        pulseTick++;
+        
+        
 
 
 
