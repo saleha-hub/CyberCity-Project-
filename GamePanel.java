@@ -289,7 +289,13 @@ setStatus("MISSION COMPLETE! All Cyber City sectors secured!", MISSION_COMPLETE_
         g2d.setColor(Color.WHITE);
         g2d.setFont(new Font("Consolas", Font.PLAIN, 16));
         g2d.drawString(subtitle, 385, 370);
-        
+        private void resetMovementFlags() {
+    upPressed = false;
+    downPressed = false;
+    leftPressed = false;
+    rightPressed = false;
+    sprintPressed = false;
+}
         }
     }
 
