@@ -94,12 +94,17 @@ public class GamePanel extends JPanel implements ActionListener {
         }
         nearbyBuilding = BuildingInfo.findNearestBuilding(buildings, player);
         nearbyNpc = NPC.findNearestNPC(npcs, player);
-        
+
         if (BuildingInfo.areAllVisited(buildings)) {
             missionComplete = true;
             setStatus("MISSION COMPLETE! All Cyber City sectors secured!", 600);
         }
     }
+    private void updatePlayerMovement() {
+        int dx = 0;
+        int dy = 0;
+        if (upPressed) dy -= 1;
+
 
 
 
