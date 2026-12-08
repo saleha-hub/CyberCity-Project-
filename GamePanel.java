@@ -121,7 +121,13 @@ public class GamePanel extends JPanel implements ActionListener {
             player.setPosition(player.getX(), prevY);
         }
     }
-    
+    private void handleInteraction() {
+        if (nearbyBuilding != null) {
+            String result = nearbyBuilding.interact(player);
+            setStatus(result, 240);
+            return;
+        }
+
 
 
 
