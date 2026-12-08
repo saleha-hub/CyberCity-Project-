@@ -26,3 +26,4 @@ public class GamePanel extends JPanel implements ActionListener {
     private List<NPC> npcs;
 
     private boolean upPressed, downPressed, leftPressed, rightPressed;
+    private boolean sprintPressed;
