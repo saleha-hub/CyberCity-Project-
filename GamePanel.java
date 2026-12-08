@@ -210,6 +210,10 @@ public class GamePanel extends JPanel implements ActionListener {
         for (int x = 0; x < PANEL_WIDTH; x += 50) {
             g2d.drawLine(x, 0, x, PANEL_HEIGHT);
         }
+        for (int y = 0; y < PANEL_HEIGHT; y += 50) {
+            g2d.drawLine(0, y, PANEL_WIDTH, y);
+            g2d.setColor(new Color(26, 34, 48));
+
 
 
 
