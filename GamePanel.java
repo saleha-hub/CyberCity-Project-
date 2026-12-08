@@ -88,6 +88,7 @@ public class GamePanel extends JPanel implements ActionListener {
             npc.update(PANEL_WIDTH, PANEL_HEIGHT, buildings);
         }
 
+        int unlockedCount = BuildingInfo.unlockEligibleBuildings(buildings, player.getScore());
 
         
 
