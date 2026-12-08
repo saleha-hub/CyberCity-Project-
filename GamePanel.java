@@ -28,6 +28,7 @@ public class GamePanel extends JPanel implements ActionListener {
     private static final int GRID_CELL_SIZE = 50;
     private static final int HUD_BAR_HEIGHT = 42;
 
+    private static final String FONT_FAMILY = "Consolas";
     private Timer gameTimer;
     private Player player;
     private List<BuildingInfo> buildings;
