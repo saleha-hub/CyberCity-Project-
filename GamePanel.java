@@ -110,6 +110,8 @@ public class GamePanel extends JPanel implements ActionListener {
         if (dx == 0 && dy == 0) {
             return;
         }
+        int prevX = player.getX();
+        int prevY = player.getY();
 
 
 
