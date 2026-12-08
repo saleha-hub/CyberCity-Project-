@@ -73,6 +73,7 @@ public class GamePanel extends JPanel implements ActionListener {
         npcs = NPC.createDefaultCityNPCs();
         missionComplete = false;
         paused = false;
+        resetMovementFlags();
         setStatus("Cyber City online. Explore all 5 districts!", 240);
     }
     private void setStatus(String message, int durationFrames) {
