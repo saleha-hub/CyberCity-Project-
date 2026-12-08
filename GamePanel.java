@@ -59,6 +59,8 @@ public class GamePanel extends JPanel implements ActionListener {
     }
     private void initWorld() {
         player = new Player("Agent Nova", PANEL_WIDTH / 2 - 16, PANEL_HEIGHT / 2 - 16);
+        buildings = BuildingInfo.createDefaultCityBuildings();
+        npcs = NPC.createDefaultCityNPCs();
 
 
 
