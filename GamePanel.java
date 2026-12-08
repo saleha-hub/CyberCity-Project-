@@ -167,6 +167,7 @@ public class GamePanel extends JPanel implements ActionListener {
         if (keyCode == KeyEvent.VK_W || keyCode == KeyEvent.VK_UP) {
             upPressed = false;
         }
+        
 
 
 
