@@ -25,6 +25,9 @@ public class GamePanel extends JPanel implements ActionListener {
     private static final int SHORT_STATUS_DURATION = 120;
     private static final int PAUSE_STATUS_DURATION = 180;
 
+    private static final int GRID_CELL_SIZE = 50;
+    private static final int HUD_BAR_HEIGHT = 42;
+
     private Timer gameTimer;
     private Player player;
     private List<BuildingInfo> buildings;
