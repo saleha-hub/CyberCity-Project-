@@ -12,3 +12,6 @@ import java.awt.event.KeyEvent;
 import java.util.List;
 import javax.swing.JPanel;
 import javax.swing.Timer;
+
+// Main game canvas managing game loop, input, collisions, and HUD rendering
+public class GamePanel extends JPanel implements ActionListener {
