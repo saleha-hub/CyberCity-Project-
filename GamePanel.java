@@ -70,10 +70,12 @@ public class GamePanel extends JPanel implements ActionListener {
     private void initWorld() {
         player = new Player("Agent Nova", PANEL_WIDTH / 2 - 16, PANEL_HEIGHT / 2 - 16);
         buildings = BuildingInfo.createDefaultCityBuildings();
+        
         npcs = NPC.createDefaultCityNPCs();
         missionComplete = false;
         paused = false;
         resetMovementFlags();
+
         setStatus("Cyber City online. Explore all 5 districts!", 240);
     }
     private void setStatus(String message, int durationFrames) {
