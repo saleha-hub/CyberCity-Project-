@@ -151,6 +151,7 @@ public class GamePanel extends JPanel implements ActionListener {
         if (keyCode == KeyEvent.VK_SHIFT) {
             sprintPressed = true;
         }
+        
 
 
 
