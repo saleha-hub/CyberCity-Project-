@@ -247,6 +247,10 @@ public class GamePanel extends JPanel implements ActionListener {
         g2d.setColor(new Color(170, 195, 220));
         g2d.setFont(new Font("Consolas", Font.PLAIN, 13));
 
+        g2d.drawString("[WASD] Move  [SHIFT] Sprint  [E] Interact  [P] Pause  [R] Reset", 760, 26);
+        if (statusTimer > 0 && statusMessage != null) {
+            g2d.setColor(new Color(10, 16, 28, 225));
+
 
 
 
