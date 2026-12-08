@@ -240,7 +240,8 @@ public class GamePanel extends JPanel implements ActionListener {
         g2d.setColor(Color.WHITE);
         g2d.drawString("SCORE: " + player.getScore() + "   |   ENERGY: " + player.getEnergy() + "%", 230, 26);
 
-        
+        int visited = BuildingInfo.countVisited(buildings);
+        g2d.setColor(new Color(255, 210, 90));
 
 
 
