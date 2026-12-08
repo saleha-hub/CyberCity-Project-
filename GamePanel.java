@@ -267,6 +267,7 @@ public class GamePanel extends JPanel implements ActionListener {
             g2d.fillRoundRect(220, PANEL_HEIGHT - 54, 760, 36, 12, 12);
             g2d.setColor(new Color(0, 240, 255));
             g2d.drawRoundRect(220, PANEL_HEIGHT - 54, 760, 36, 12, 12);
+setStatus("MISSION COMPLETE! All Cyber City sectors secured!", MISSION_COMPLETE_DURATION);
 
     private void drawOverlayBanner(Graphics2D g2d, String title, String subtitle) {
         g2d.setColor(new Color(5, 8, 16, 185));
