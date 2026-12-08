@@ -237,6 +237,11 @@ public class GamePanel extends JPanel implements ActionListener {
         g2d.setColor(new Color(0, 255, 220));
         g2d.drawString("AGENT: " + player.getName(), 18, 26);
 
+        g2d.setColor(Color.WHITE);
+        g2d.drawString("SCORE: " + player.getScore() + "   |   ENERGY: " + player.getEnergy() + "%", 230, 26);
+
+        
+
 
 
 
