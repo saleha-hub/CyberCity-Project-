@@ -154,6 +154,10 @@ public class GamePanel extends JPanel implements ActionListener {
         if (keyCode == KeyEvent.VK_E && !paused && !missionComplete) {
             handleInteraction();
         }
+        if (keyCode == KeyEvent.VK_P && !missionComplete) {
+            paused = !paused;
+            setStatus(paused ? "Simulation PAUSED. Press [P] to resume." : "Simulation resumed.", 180);
+        }
 
 
 
