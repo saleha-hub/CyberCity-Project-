@@ -57,6 +57,10 @@ public class GamePanel extends JPanel implements ActionListener {
         gameTimer = new Timer(FRAME_DELAY_MS, this);
         gameTimer.start();
     }
+    private void initWorld() {
+        player = new Player("Agent Nova", PANEL_WIDTH / 2 - 16, PANEL_HEIGHT / 2 - 16);
+
+
 
 
 
