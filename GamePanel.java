@@ -195,6 +195,12 @@ public class GamePanel extends JPanel implements ActionListener {
         for (NPC npc : npcs) {
             npc.draw(g2d, npc == nearbyNpc, pulseTick);
         }
+        player.draw(g2d, pulseTick);
+        drawHud(g2d);
+        if (paused) {
+            drawOverlayBanner(g2d, "SIMULATION PAUSED", "Press [P] to resume or [R] to restart");
+        }
+
 
 
 
