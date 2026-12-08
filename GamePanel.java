@@ -29,7 +29,7 @@ public class GamePanel extends JPanel implements ActionListener {
     private static final int HUD_BAR_HEIGHT = 42;
 
     private static final String FONT_FAMILY = "Consolas";
-    
+
     private Timer gameTimer;
     private Player player;
     private List<BuildingInfo> buildings;
@@ -289,6 +289,7 @@ setStatus("MISSION COMPLETE! All Cyber City sectors secured!", MISSION_COMPLETE_
         g2d.setColor(Color.WHITE);
         g2d.setFont(new Font("Consolas", Font.PLAIN, 16));
         g2d.drawString(subtitle, 385, 370);
+        
         }
     }
 
