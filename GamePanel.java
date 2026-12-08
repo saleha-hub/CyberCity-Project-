@@ -243,6 +243,10 @@ public class GamePanel extends JPanel implements ActionListener {
         int visited = BuildingInfo.countVisited(buildings);
         g2d.setColor(new Color(255, 210, 90));
 
+        g2d.drawString("DISTRICTS: " + visited + "/" + buildings.size(), 560, 26);
+        g2d.setColor(new Color(170, 195, 220));
+        g2d.setFont(new Font("Consolas", Font.PLAIN, 13));
+
 
 
 
