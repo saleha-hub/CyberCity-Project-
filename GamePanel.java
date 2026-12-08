@@ -31,7 +31,7 @@ public class GamePanel extends JPanel implements ActionListener {
     private boolean missionComplete = false;
 
     private String statusMessage = "Explore Cyber City! Press [E] near buildings or NPCs.";
-    private int statusTimer = 240;
+    private int statusTimer = DEFAULT_STATUS_DURATION;
     private BuildingInfo nearbyBuilding;
     private NPC nearbyNpc;
     private int pulseTick = 0;
@@ -213,7 +213,7 @@ public class GamePanel extends JPanel implements ActionListener {
 
         public static final int FRAME_DELAY_MS = 1000 / TARGET_FPS;
         private static final int DEFAULT_STATUS_DURATION = 240;
-        
+
         g2d.setColor(new Color(20, 32, 52));
         for (int x = 0; x < PANEL_WIDTH; x += 50) {
             g2d.drawLine(x, 0, x, PANEL_HEIGHT);
