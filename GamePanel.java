@@ -21,6 +21,10 @@ public class GamePanel extends JPanel implements ActionListener {
     public static final int FRAME_DELAY_MS = 1000 / TARGET_FPS;
     private static final int DEFAULT_STATUS_DURATION = 240;
 
+    private static final int MISSION_COMPLETE_DURATION = 600;
+    private static final int SHORT_STATUS_DURATION = 120;
+    private static final int PAUSE_STATUS_DURATION = 180;
+
     private Timer gameTimer;
     private Player player;
     private List<BuildingInfo> buildings;
