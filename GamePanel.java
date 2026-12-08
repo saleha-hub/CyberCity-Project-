@@ -112,6 +112,10 @@ public class GamePanel extends JPanel implements ActionListener {
         }
         int prevX = player.getX();
         int prevY = player.getY();
+        player.move(dx, 0, PANEL_WIDTH, PANEL_HEIGHT);
+        if (BuildingInfo.collidesWithAny(buildings, player.getBounds())) {
+            
+
 
 
 
