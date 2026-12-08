@@ -121,6 +121,7 @@ public class GamePanel extends JPanel implements ActionListener {
             player.setPosition(player.getX(), prevY);
         }
     }
+    
 
 
 
