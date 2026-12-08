@@ -89,6 +89,10 @@ public class GamePanel extends JPanel implements ActionListener {
         }
 
         int unlockedCount = BuildingInfo.unlockEligibleBuildings(buildings, player.getScore());
+        if (unlockedCount > 0) {
+            setStatus("ALERT: Nexus Citadel mainframe unlocked!", 240);
+        }
+
 
         
 
