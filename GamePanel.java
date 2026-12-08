@@ -189,7 +189,9 @@ public class GamePanel extends JPanel implements ActionListener {
         g2d.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
         drawCityGrid(g2d);
 
-        
+        for (BuildingInfo building : buildings) {
+            building.draw(g2d, building == nearbyBuilding, pulseTick);
+        }
 
 
 
