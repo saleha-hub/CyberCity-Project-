@@ -79,7 +79,10 @@ public class GamePanel extends JPanel implements ActionListener {
 
     private void updateGame() {
         pulseTick++;
-        
+        if (statusTimer > 0) {
+            statusTimer--;
+        }
+
         
 
 
