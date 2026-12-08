@@ -39,5 +39,9 @@ public class GamePanel extends JPanel implements ActionListener {
     public GamePanel() {
         setPreferredSize(new Dimension(PANEL_WIDTH, PANEL_HEIGHT));
         setBackground(new Color(10, 14, 24));
+        setDoubleBuffered(true);
+        setFocusable(true);
+        initWorld();
+
 
 
