@@ -255,6 +255,9 @@ public class GamePanel extends JPanel implements ActionListener {
             g2d.setColor(new Color(0, 240, 255));
             g2d.drawRoundRect(220, PANEL_HEIGHT - 54, 760, 36, 12, 12);
 
+    private void drawOverlayBanner(Graphics2D g2d, String title, String subtitle) {
+            
+
 
 
 
