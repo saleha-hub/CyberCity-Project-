@@ -70,7 +70,7 @@ public class GamePanel extends JPanel implements ActionListener {
     private void initWorld() {
         player = new Player("Agent Nova", PANEL_WIDTH / 2 - 16, PANEL_HEIGHT / 2 - 16);
         buildings = BuildingInfo.createDefaultCityBuildings();
-        
+
         npcs = NPC.createDefaultCityNPCs();
         missionComplete = false;
         paused = false;
@@ -298,6 +298,15 @@ setStatus("MISSION COMPLETE! All Cyber City sectors secured!", MISSION_COMPLETE_
     leftPressed = false;
     rightPressed = false;
     sprintPressed = false;
+    private void drawRoadMarkings(Graphics2D g2d) {
+    g2d.setColor(new Color(0, 210, 230, 95));
+    for (int x = 15; x < PANEL_WIDTH; x += 40) {
+        g2d.fillRect(x, 348, 20, 4);
+    }
+    for (int y = 15; y < PANEL_HEIGHT; y += 40) {
+        g2d.fillRect(598, y, 4, 20);
+    }
+}
 }
         }
     }
