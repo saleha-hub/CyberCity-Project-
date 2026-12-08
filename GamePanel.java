@@ -29,4 +29,6 @@ public class GamePanel extends JPanel implements ActionListener {
     private boolean sprintPressed;
     private boolean paused = false;
     private boolean missionComplete = false;
+
+    private String statusMessage = "Explore Cyber City! Press [E] near buildings or NPCs.";
     
