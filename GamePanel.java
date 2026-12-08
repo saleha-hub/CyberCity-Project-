@@ -54,6 +54,11 @@ public class GamePanel extends JPanel implements ActionListener {
                 handleKeyReleased(e);
             }
         });
+        gameTimer = new Timer(FRAME_DELAY_MS, this);
+        gameTimer.start();
+    }
+
+
 
 
 
