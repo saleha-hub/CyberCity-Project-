@@ -9,4 +9,5 @@ public class InputHandler {
             KeyEvent.VK_S, KeyEvent.VK_D,
             KeyEvent.VK_UP, KeyEvent.VK_DOWN,
             KeyEvent.VK_LEFT, KeyEvent.VK_RIGHT,
-            
+            KeyEvent.VK_1, KeyEvent.VK_2, KeyEvent.VK_3,
+            KeyEvent.VK_R
