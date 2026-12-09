@@ -51,6 +51,9 @@ public class InputHandler {
                 if (panel.gameOver || panel.attackManager.activeAttack == null
                         || !panel.nearAttackedBuilding) return;
 
+                        double sx = panel.getWidth() / 1280.0;
+
+
 
 
 
