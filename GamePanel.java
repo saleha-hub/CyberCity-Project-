@@ -46,6 +46,13 @@ public class GamePanel extends JPanel implements ActionListener {
         timer.start();
     }
 
+    public GamePanel(String name) {
+        this();
+        if (name != null && !name.trim().isEmpty()) {
+            this.playerName = name.trim();
+        }
+    }
+
     public void chooseOption(int index) {
         attackManager.chooseOption(index, this);
     }
