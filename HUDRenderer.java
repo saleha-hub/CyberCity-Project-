@@ -98,6 +98,9 @@ public class HUDRenderer {
 
         int panelX = activeAttack.x > 640 ? 20 : 900;
 
+        Graphics2D p = (Graphics2D) g.create();
+        p.translate(panelX - 900, 0);
+
 
 
 
