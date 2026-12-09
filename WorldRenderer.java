@@ -123,6 +123,8 @@ public class WorldRenderer {
         g.fillOval((int) panel.car1X - 15, 545, 10, 10);
         g.fillOval((int) panel.car1X + 7, 545, 10, 10);
 
+        // Moving vehicle 2
+        int carY = (int) (235 + (panel.car2X - 280) * (35.0 / 700.0));
         
 
 
