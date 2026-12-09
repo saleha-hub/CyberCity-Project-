@@ -25,6 +25,9 @@ public class WorldRenderer {
         for (BuildingInfo b : panel.buildings) {
             drawBuilding(g, b);
         }
+        drawPlayer(g, panel.player);
+    }
+
 
 
 
