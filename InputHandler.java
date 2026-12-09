@@ -21,6 +21,7 @@ public class InputHandler {
             panel.getActionMap().put("press" + code, new AbstractAction() {
                 @Override
                 public void actionPerformed(ActionEvent e) {
-                    
+                    panel.keys.add(code);
+
 
 
