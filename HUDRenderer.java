@@ -132,6 +132,7 @@ public class HUDRenderer {
         p.fillRoundRect(920, 252, 320, 11, 6, 6);
 
         p.setColor(new Color(65, 220, 150));
+        
 
 
 
