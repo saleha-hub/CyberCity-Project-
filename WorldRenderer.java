@@ -1,132 +1,69 @@
 import java.awt.*;
-import java.awt.geom.Line2D;
 
 public class WorldRenderer {
 
     public static void drawWorld(Graphics2D g, GamePanel panel) {
-        g.setPaint(new GradientPaint(
-                0, 0, new Color(11, 34, 49),
-                0, 720, new Color(12, 49, 47)
-        ));
-        g.fillRect(0, 0, 1280, 720);
+        // City background & grid
+        g.setColor(new Color(8, 15, 30));
+        g.fillRect(0, 0, GamePanel.WIDTH, GamePanel.HEIGHT);
 
-        g.setColor(new Color(28, 75, 69, 100));
-        for (int x = 0; x < 1280; x += 48) {
-            g.drawLine(x, 0, x, 720);
+        g.setColor(new Color(16, 30, 56));
+        for (int x = 0; x < GamePanel.WIDTH; x += 40) {
+            g.drawLine(x, 0, x, GamePanel.HEIGHT);
         }
-        for (int y = 0; y < 720; y += 48) {
-            g.drawLine(0, y, 1280, y);
+        for (int y = 0; y < GamePanel.HEIGHT; y += 40) {
+            g.drawLine(0, y, GamePanel.WIDTH, y);
         }
 
-        drawEnvironment(g);
-        drawRoads(g, panel);
-        drawObstacles(g, panel);
+        // Cyber City Roads (Horizontal & Vertical)
+        g.setColor(new Color(22, 32, 48));
+        g.fillRect(0, 225, GamePanel.WIDTH, 60);  // Upper avenue
+        g.fillRect(0, 450, GamePanel.WIDTH, 60);  // Lower avenue
+        g.fillRect(360, 100, 60, 520);            // Left avenue
+        g.fillRect(860, 100, 60, 520);            // Right avenue
 
+        // Neon road lane dividers
+        g.setColor(new Color(0, 210, 240, 110));
+        for (int x = 15; x < GamePanel.WIDTH; x += 40) {
+            g.fillRect(x, 253, 20, 3);
+            g.fillRect(x, 478, 20, 3);
+        }
+        for (int y = 115; y < 610; y += 40) {
+            g.fillRect(388, y, 3, 20);
+            g.fillRect(888, y, 3, 20);
+        }
+
+        // Draw Buildings
         for (BuildingInfo b : panel.buildings) {
             drawBuilding(g, b);
         }
+
+        // Draw Traffic Cars & Road Cones
+        drawTrafficAndObstacles(g, panel);
+
+        // Draw Player
         drawPlayer(g, panel.player);
     }
 
-    private static void drawEnvironment(Graphics2D g) {
-        int[][] trees = {
-            {100, 180}, {470, 120}, {800, 120},
-            {1160, 160}, {110, 420}, {510, 650},
-            {850, 650}, {1160, 610}, {80, 630},
-            {850, 360}, {1120, 480}, {140, 265}
-        };
-        for (int[] t : trees) {
-            g.setColor(new Color(4, 25, 30, 90));
-            g.fillOval(t[0] - 17, t[1] + 10, 38, 13);
+    private static void drawTrafficAndObstacles(Graphics2D g, GamePanel panel) {
+        // Car 1 (Upper road)
+        int car1Y = 255;
+        g.setColor(new Color(0, 0, 0, 90));
+        g.fillOval((int) panel.car1X - 23, car1Y + 9, 48, 13);
 
-            g.setColor(new Color(93, 65, 43));
-            g.fillRect(t[0] - 3, t[1] + 3, 7, 19);
+        g.setColor(new Color(225, 65, 85));
+        g.fillRoundRect((int) panel.car1X - 24, car1Y - 15, 48, 25, 8, 8);
 
-            g.setColor(new Color(20, 116, 82));
-            g.fillOval(t[0] - 17, t[1] - 17, 34, 32);
-
-            g.setColor(new Color(37, 165, 111));
-            g.fillOval(t[0] - 11, t[1] - 22, 22, 23);
-        }
-
-        int[][] lamps = {
-            {430, 250}, {820, 280}, {470, 545},
-            {850, 470}, {170, 370}, {1100, 430}
-        };
-
-        for (int[] p : lamps) {
-            g.setColor(new Color(65, 80, 100));
-            g.setStroke(new BasicStroke(4));
-
-            g.drawLine(p[0], p[1], p[0], p[1] - 34);
-            g.drawLine(p[0], p[1] - 34, p[0] + 12, p[1] - 34);
-
-            g.setColor(new Color(95, 220, 255, 80));
-            g.fillOval(p[0] + 5, p[1] - 42, 20, 20);
-
-            g.setColor(new Color(120, 235, 255));
-            g.fillOval(p[0] + 11, p[1] - 36, 8, 8);
-        }
-    }
-    private static void drawRoads(Graphics2D g, GamePanel panel) {
-        g.setStroke(new BasicStroke(38, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-        g.setColor(new Color(12, 17, 29));
-        for (Line2D l : panel.roads) g.draw(l);
-
-        g.setStroke(new BasicStroke(32, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-        g.setColor(new Color(64, 75, 86));
-        for (Line2D l : panel.roads) g.draw(l);
-
-        g.setStroke(new BasicStroke(
-            2.5f, BasicStroke.CAP_BUTT, BasicStroke.JOIN_ROUND,
-            10, new float[]{13, 13}, 0
-        ));
-        g.setColor(new Color(224, 197, 89, 190));
-        for (Line2D l : panel.roads) g.draw(l);
-    }
-
-    private static void drawCone(Graphics2D g, int x, int y) {
-        Polygon p = new Polygon(
-                new int[]{x, x - 9, x + 9},
-                new int[]{y - 15, y + 5, y + 5}, 3
-        );
-
-        g.setColor(new Color(245, 128, 40));
-        g.fillPolygon(p);
-
-        g.setColor(Color.WHITE);
-        g.fillRect(x - 6, y - 1, 12, 4);
-    }
-    private static void drawObstacles(Graphics2D g, GamePanel panel) {
-        g.setColor(new Color(10, 12, 20, 150));
-        g.fillRoundRect(592, 246, 38, 22, 5, 5);
-
-        g.setColor(new Color(238, 145, 48));
-        g.fillRoundRect(592, 238, 38, 18, 5, 5);
-
-        g.setColor(Color.WHITE);
-        g.setStroke(new BasicStroke(3));
-        g.drawLine(600, 240, 608, 254);
-        g.drawLine(614, 240, 622, 254);
-
-        // Moving vehicle 1
-        g.setColor(new Color(0, 0, 0, 100));
-        g.fillOval((int) panel.car1X - 22, 552, 48, 15);
-
-        g.setColor(new Color(190, 45, 55));
-        g.fillRoundRect((int) panel.car1X - 23, 526, 46, 24, 8, 8);
-
-        g.setColor(new Color(255, 180, 95));
-        g.fillRoundRect((int) panel.car1X - 12, 529, 24, 9, 4, 4);
+        g.setColor(new Color(255, 200, 210));
+        g.fillRoundRect((int) panel.car1X - 12, car1Y - 12, 24, 10, 4, 4);
 
         g.setColor(new Color(22, 25, 34));
-        g.fillOval((int) panel.car1X - 15, 545, 10, 10);
-        g.fillOval((int) panel.car1X + 7, 545, 10, 10);
+        g.fillOval((int) panel.car1X - 16, car1Y + 5, 10, 10);
+        g.fillOval((int) panel.car1X + 8, car1Y + 5, 10, 10);
 
-        // Moving vehicle 2
-        int carY = (int) (235 + (panel.car2X - 280) * (35.0 / 700.0));
-
-        g.setColor(new Color(0, 0, 0, 100));
+        // Car 2 (Lower road)
+        int carY = 480;
+        g.setColor(new Color(0, 0, 0, 90));
         g.fillOval((int) panel.car2X - 23, carY + 9, 48, 13);
 
         g.setColor(new Color(30, 115, 210));
@@ -139,13 +76,27 @@ public class WorldRenderer {
         g.fillOval((int) panel.car2X - 16, carY + 5, 10, 10);
         g.fillOval((int) panel.car2X + 8, carY + 5, 10, 10);
 
+        // Traffic Cones
         drawCone(g, 520, 255);
         drawCone(g, 560, 255);
     }
+
+    private static void drawCone(Graphics2D g, int x, int y) {
+        g.setColor(new Color(255, 130, 20));
+        Polygon cone = new Polygon(
+                new int[]{x, x - 8, x + 8},
+                new int[]{y - 10, y + 8, y + 8}, 3
+        );
+        g.fillPolygon(cone);
+        g.setColor(Color.WHITE);
+        g.fillRect(x - 4, y - 2, 8, 3);
+    }
+
     private static void drawBuilding(Graphics2D g, BuildingInfo b) {
         int x = b.x;
         int y = b.y;
 
+        if (b.attacked) {
             g.setColor(new Color(255, 60, 75));
             g.setStroke(new BasicStroke(3));
             g.drawOval(x - 76, y - 74, 152, 136);
@@ -163,6 +114,7 @@ public class WorldRenderer {
                 new int[]{x - 45, x - 8, x + 78, x + 35},
                 new int[]{y - 65, y - 91, y - 68, y - 45}, 4
         );
+
         g.setColor(new Color(6, 13, 30));
         g.fillPolygon(side);
 
@@ -174,18 +126,17 @@ public class WorldRenderer {
 
         g.setColor(b.glow);
         g.setStroke(new BasicStroke(2.5f));
-
         g.drawPolygon(side);
         g.drawPolygon(front);
         g.drawPolygon(roof);
 
         g.setColor(new Color(38, 190, 220, 180));
-
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 3; col++) {
                 g.fillRoundRect(x - 35 + col * 23, y - 48 + row * 23, 12, 13, 3, 3);
             }
         }
+
         g.setColor(new Color(8, 16, 34));
         g.fillRect(x - 9, y - 8, 22, 21);
 
@@ -203,6 +154,7 @@ public class WorldRenderer {
             g.drawString("UNDER ATTACK", x - 46, y - 102);
         }
     }
+
     private static void drawPlayer(Graphics2D g, Player player) {
         g.setColor(new Color(0, 0, 0, 100));
         g.fillOval((int) player.px - 13, (int) player.py + 10, 27, 10);
@@ -221,70 +173,3 @@ public class WorldRenderer {
         g.drawRoundRect((int) player.px - 10, (int) player.py - 4, 20, 22, 8, 8);
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    

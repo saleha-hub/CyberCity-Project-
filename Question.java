@@ -1,5 +1,4 @@
 public class Question {
-
     public String prompt;
     public String[] options;
     public int correct;

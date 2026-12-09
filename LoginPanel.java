@@ -100,9 +100,11 @@ public class LoginPanel extends JPanel {
     private void startGame() {
         String name = getSanitizedPlayerName();
         System.out.println("Agent logged in: " + name);
-        frame.setContentPane(new GamePanel(frame, name));
+        GamePanel gamePanel = new GamePanel(frame, name);
+        frame.setContentPane(gamePanel);
         frame.revalidate();
         frame.repaint();
+        gamePanel.requestFocusInWindow();
     }
 
     @Override

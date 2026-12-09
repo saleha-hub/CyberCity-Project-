@@ -163,68 +163,33 @@ public class AttackManager {
         panel.status = MSG_TIME_EXPIRED;
     }
 
-    /** Checks whether the selected answer index is within valid bounds. */
     private boolean isValidOption(int selected) {
         return selected >= MIN_OPTION_INDEX && selected <= MAX_OPTION_INDEX;
     }
 
-    /** Returns true if a cyber attack is currently in progress. */
-    public boolean isAttackActive() {
-        return activeAttack != null;
-    }
+    public boolean isAttackActive() { return activeAttack != null; }
+    public double getAttackRemaining() { return attackRemaining; }
+    public double getNextAttackIn() { return nextAttackIn; }
 
-    /** Returns remaining seconds for the current active attack. */
-    public double getAttackRemaining() {
-        return attackRemaining;
-    }
-
-    /** Returns cooldown seconds remaining before the next attack begins. */
-    public double getNextAttackIn() {
-        return nextAttackIn;
-    }
-
-    /** Calculates attack duration scaled by total mitigated attacks. */
     public double getScaledAttackDuration() {
         return Math.max(MIN_ATTACK_DURATION, DEFAULT_ATTACK_DURATION - (totalMitigated * DURATION_STEP_REDUCTION));
     }
 
-    /** Returns the current consecutive correct answer streak. */
-    public int getCurrentStreak() {
-        return currentStreak;
-    }
+    public int getCurrentStreak() { return currentStreak; }
+    public int getBestStreak() { return bestStreak; }
+    public int getTotalMitigated() { return totalMitigated; }
+    public int getTotalBreaches() { return totalBreaches; }
+    public BuildingInfo getActiveAttack() { return activeAttack; }
 
-    /** Returns the highest consecutive correct answer streak achieved. */
-    public int getBestStreak() {
-        return bestStreak;
-    }
-
-    /** Returns total number of cyber attacks successfully mitigated. */
-    public int getTotalMitigated() {
-        return totalMitigated;
-    }
-
-    /** Returns total number of city breaches caused by expired attacks. */
-    public int getTotalBreaches() {
-        return totalBreaches;
-    }
-
-    /** Returns the currently attacked building, or null if none is active. */
-    public BuildingInfo getActiveAttack() {
-        return activeAttack;
-    }
-
-    /** Returns normalized ratio (0.0 to 1.0) of remaining attack time. */
     public double getAttackProgressRatio() {
         if (activeAttack == null) return 0.0;
         return Math.max(0.0, Math.min(1.0, attackRemaining / getScaledAttackDuration()));
     }
 
-    /** Returns true when remaining attack time is critically low. */
     public boolean isCriticalTime() {
         return activeAttack != null && attackRemaining <= WRONG_ANSWER_PENALTY;
     }
 
-    /** Returns number of questions left to mitigate the active attack. */
     public int getRemainingQuestionsCount() {
         if (activeAttack == null) return 0;
         return Math.max(0, QUESTIONS_TO_MITIGATE - activeAttack.completed);
