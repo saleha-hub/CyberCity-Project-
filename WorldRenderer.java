@@ -142,7 +142,9 @@ public class WorldRenderer {
         drawCone(g, 520, 255);
         drawCone(g, 560, 255);
     }
-    
+    private static void drawBuilding(Graphics2D g, BuildingInfo b) {
+        int x = b.x;
+        int y = b.y;
 
 
 
