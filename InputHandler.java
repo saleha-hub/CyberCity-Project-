@@ -48,6 +48,9 @@ public class InputHandler {
         panel.addMouseListener(new MouseAdapter() {
             @Override
             public void mousePressed(MouseEvent e) {
+                if (panel.gameOver || panel.attackManager.activeAttack == null
+                    
+
 
 
 
