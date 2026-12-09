@@ -74,6 +74,10 @@ public class HUDRenderer {
             g.setStroke(new BasicStroke(3));
             g.drawRoundRect(340, 235, 600, 245, 20, 20);
 
+            g.setColor(Color.WHITE);
+            g.setFont(new Font("Arial", Font.BOLD, 38));
+            g.drawString("MISSION FAILED", 470, 300);
+
 
 
 
