@@ -91,6 +91,8 @@ public class HUDRenderer {
             g.drawString("PRESS R TO RESTART", 465, 430);
         }
     }
+    private static void drawMitigationPanel(Graphics2D g, GamePanel panel) {
+        panel.optionRects.clear();
 
 
 
