@@ -97,6 +97,9 @@ public class WorldRenderer {
         g.setColor(Color.WHITE);
         g.fillRect(x - 6, y - 1, 12, 4);
     }
+    private static void drawObstacles(Graphics2D g, GamePanel panel) {
+
+
 
 
 
