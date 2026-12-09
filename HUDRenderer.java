@@ -36,6 +36,10 @@ public class HUDRenderer {
                 ? "CITY STATUS: MONITORING"
                 : "ALERT: " + activeAttack.name + " - " + activeAttack.attack;
 
+        g.drawString(alert, 426, 47);
+
+        g.setColor(new Color(165, 200, 220));
+
 
 
 
