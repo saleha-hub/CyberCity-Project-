@@ -68,6 +68,7 @@ public class WorldRenderer {
             g.fillOval(p[0] + 11, p[1] - 36, 8, 8);
         }
     }
+    
 
 
 
