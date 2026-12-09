@@ -81,6 +81,7 @@ public class WorldRenderer {
             2.5f, BasicStroke.CAP_BUTT, BasicStroke.JOIN_ROUND,
             10, new float[]{13, 13}, 0
         ));
+        g.setColor(new Color(224, 197, 89, 190));
 
 
 
