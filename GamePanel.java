@@ -53,6 +53,10 @@ public class GamePanel extends JPanel implements ActionListener {
         }
     }
 
+    public GamePanel(JFrame frame, String name) {
+        this(name);
+    }
+
     public void chooseOption(int index) {
         attackManager.chooseOption(index, this);
     }
