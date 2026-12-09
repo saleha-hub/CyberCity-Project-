@@ -29,7 +29,9 @@ public class WorldRenderer {
     }
 
     private static void drawEnvironment(Graphics2D g) {
-        
+        int[][] trees = {
+
+
 
 
 
