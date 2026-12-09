@@ -95,6 +95,7 @@ public class HUDRenderer {
         panel.optionRects.clear();
         BuildingInfo activeAttack = panel.attackManager.activeAttack;
         double attackRemaining = panel.attackManager.attackRemaining;
+        
 
 
 
