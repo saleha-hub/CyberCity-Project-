@@ -154,10 +154,15 @@ public class HUDRenderer {
             int oy = 382 + i * 58;
             Rectangle rect = new Rectangle(panelX + 20, oy, 320, 48);
             panel.optionRects.add(rect);
-            
+
             p.setColor(new Color(0, 195, 255));
             p.setStroke(new BasicStroke(1.5f));
             p.drawRoundRect(920, oy, 320, 48, 9, 9);
+
+            p.setColor(Color.WHITE);
+            p.setFont(new Font("Arial", Font.BOLD, 14));
+            p.drawString((i + 1) + ".", 932, oy + 28);
+
 
 
 
