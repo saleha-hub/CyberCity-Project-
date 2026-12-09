@@ -138,6 +138,7 @@ public class HUDRenderer {
         Question question = activeAttack.questions[activeAttack.completed];
 
         p.setColor(new Color(80, 240, 160));
+        
 
 
 
