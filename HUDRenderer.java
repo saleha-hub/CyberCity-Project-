@@ -6,4 +6,7 @@ public class HUDRenderer {
         // Top information panel
         g.setColor(new Color(4, 10, 25, 235));
         g.fillRoundRect(18, 15, 1244, 83, 18, 18);
+        g.setColor(Color.CYAN);
+        g.setStroke(new BasicStroke(2));
+        g.drawRoundRect(18, 15, 1244, 83, 18, 18);
    
