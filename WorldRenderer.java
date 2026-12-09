@@ -70,6 +70,7 @@ public class WorldRenderer {
     }
     private static void drawRoads(Graphics2D g, GamePanel panel) {
         g.setStroke(new BasicStroke(38, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+        g.setColor(new Color(12, 17, 29));
 
 
 
