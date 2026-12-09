@@ -207,7 +207,10 @@ public class WorldRenderer {
         g.setColor(new Color(0, 0, 0, 100));
         g.fillOval((int) player.px - 13, (int) player.py + 10, 27, 10);
 
-        
+        g.setColor(new Color(50, 220, 255));
+        g.fillOval((int) player.px - 9, (int) player.py - 20, 18, 18);
+
+
 
 
 
