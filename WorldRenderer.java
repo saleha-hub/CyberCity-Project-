@@ -92,7 +92,11 @@ public class WorldRenderer {
         );
 
         g.setColor(new Color(245, 128, 40));
-        
+        g.fillPolygon(p);
+
+        g.setColor(Color.WHITE);
+
+
 
 
 
