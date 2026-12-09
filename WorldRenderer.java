@@ -10,6 +10,11 @@ public class WorldRenderer {
         ));
         g.fillRect(0, 0, 1280, 720);
 
+        g.setColor(new Color(28, 75, 69, 100));
+        for (int x = 0; x < 1280; x += 48) {
+
+
+
 
 
 
