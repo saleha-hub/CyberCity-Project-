@@ -180,12 +180,14 @@ public class WorldRenderer {
         g.drawPolygon(roof);
 
         g.setColor(new Color(38, 190, 220, 180));
-        
+
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 3; col++) {
                 g.fillRoundRect(x - 35 + col * 23, y - 48 + row * 23, 12, 13, 3, 3);
             }
         }
+        g.setColor(new Color(8, 16, 34));
+        g.fillRect(x - 9, y - 8, 22, 21);
 
 
 
