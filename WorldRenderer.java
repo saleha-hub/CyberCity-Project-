@@ -101,6 +101,8 @@ public class WorldRenderer {
         g.setColor(new Color(10, 12, 20, 150));
         g.fillRoundRect(592, 246, 38, 22, 5, 5);
 
+        g.setColor(new Color(238, 145, 48));
+
 
 
 
