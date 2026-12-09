@@ -176,6 +176,13 @@ public class HUDRenderer {
     private static void drawWrapped(Graphics2D g, String text, int x, int y, int width) {
         FontMetrics fm = g.getFontMetrics();
         StringBuilder line = new StringBuilder();
+        for (String word : text.split(" ")) {
+            String test = line.length() == 0 ? word : line + " " + word;
+            if (fm.stringWidth(test) > width) {
+                g.drawString(line.toString(), x, y);
+                y += 19;
+                line = new StringBuilder(word);
+            } 
 
 
 
