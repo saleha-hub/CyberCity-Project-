@@ -7,3 +7,4 @@ public class InputHandler {
         int[] codes = {
             KeyEvent.VK_W, KeyEvent.VK_A,
             KeyEvent.VK_S, KeyEvent.VK_D,
+            KeyEvent.VK_UP, KeyEvent.VK_DOWN,
