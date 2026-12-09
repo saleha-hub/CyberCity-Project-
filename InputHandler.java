@@ -24,7 +24,8 @@ public class InputHandler {
                     panel.keys.add(code);
 
                     if (code == KeyEvent.VK_1) panel.chooseOption(0);
-                    
+                    if (code == KeyEvent.VK_2) panel.chooseOption(1);
+
 
 
 
