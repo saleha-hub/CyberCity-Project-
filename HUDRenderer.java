@@ -182,7 +182,8 @@ public class HUDRenderer {
                 g.drawString(line.toString(), x, y);
                 y += 19;
                 line = new StringBuilder(word);
-            } 
+            }
+             
 
 
 
