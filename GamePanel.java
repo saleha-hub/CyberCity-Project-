@@ -1,267 +1,161 @@
-import java.awt.Color;
-import java.awt.Dimension;
-import java.awt.Font;
-import java.awt.Graphics;
-import java.awt.Graphics2D;
-import java.awt.Rectangle;
-import java.awt.RenderingHints;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.awt.event.KeyAdapter;
-import java.awt.event.KeyEvent;
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+import java.util.*;
 import java.util.List;
-import javax.swing.JPanel;
-import javax.swing.Timer;
 
-// Main game canvas managing game loop, input, collisions, and HUD rendering
 public class GamePanel extends JPanel implements ActionListener {
-    public static final int PANEL_WIDTH = 1200;
-    public static final int PANEL_HEIGHT = 700;
-    public static final int TARGET_FPS = 60;
-    public static final int FRAME_DELAY_MS = 1000 / TARGET_FPS;
 
-    private Timer gameTimer;
-    private Player player;
-    private List<BuildingInfo> buildings;
-    private List<NPC> npcs;
+    public static final int WIDTH = 1280;
+    public static final int HEIGHT = 720;
 
-    private boolean upPressed, downPressed, leftPressed, rightPressed;
-    private boolean sprintPressed;
+    public String playerName = "Agent Nova";
+    public int score = 0;
+    public String status = "Patrol Cyber City roads and respond to alerts!";
+    public boolean gameOver = false;
+    public boolean nearAttackedBuilding = false;
 
-    private boolean paused = false;
-    private boolean missionComplete = false;
+    public Player player;
+    public List<BuildingInfo> buildings;
+    public AttackManager attackManager;
+    public Set<Integer> keys = new HashSet<>();
+    public List<Rectangle> optionRects = new ArrayList<>();
 
-    private String statusMessage = "Explore Cyber City! Press [E] near buildings or NPCs.";
-    private int statusTimer = 240;
+    // Moving traffic cars & obstacle hit cooldown
+    public double car1X = 180;
+    public double car2X = 950;
+    private double hitCooldown = 0;
 
-    private BuildingInfo nearbyBuilding;
-    private NPC nearbyNpc;
-    private int pulseTick = 0;
+    private javax.swing.Timer timer;
+    private long lastTime;
 
     public GamePanel() {
-        setPreferredSize(new Dimension(PANEL_WIDTH, PANEL_HEIGHT));
-        setBackground(new Color(10, 14, 24));
-        setDoubleBuffered(true);
+        setPreferredSize(new Dimension(WIDTH, HEIGHT));
+        setBackground(new Color(8, 15, 30));
         setFocusable(true);
-        initWorld();
-        addKeyListener(new KeyAdapter() {
-            @Override
-            public void keyPressed(KeyEvent e) {
-                handleKeyPressed(e);
-            }
 
-            @Override
-            public void keyReleased(KeyEvent e) {
-                handleKeyReleased(e);
-            }
-        });
-        gameTimer = new Timer(FRAME_DELAY_MS, this);
-        gameTimer.start();
+        player = new Player(640, 360);
+        buildings = BuildingInfo.createDefaultBuildings();
+        attackManager = new AttackManager();
+
+        InputHandler.setupControls(this);
+        InputHandler.setupMouse(this);
+
+        lastTime = System.nanoTime();
+        timer = new javax.swing.Timer(16, this); // ~60 FPS
+        timer.start();
     }
 
-    private void initWorld() {
-        player = new Player("Agent Nova", PANEL_WIDTH / 2 - 16, PANEL_HEIGHT / 2 - 16);
-        buildings = BuildingInfo.createDefaultCityBuildings();
-        npcs = NPC.createDefaultCityNPCs();
-        missionComplete = false;
-        paused = false;
-        setStatus("Cyber City online. Explore all 5 districts!", 240);
+    public void chooseOption(int index) {
+        attackManager.chooseOption(index, this);
     }
 
-    private void setStatus(String message, int durationFrames) {
-        this.statusMessage = message;
-        this.statusTimer = durationFrames;
+    public void restart() {
+        score = 0;
+        gameOver = false;
+        nearAttackedBuilding = false;
+        status = "System rebooted. Patrol Cyber City!";
+        keys.clear();
+        optionRects.clear();
+
+        player.reset(640, 360);
+        for (BuildingInfo b : buildings) {
+            b.attacked = false;
+            b.completed = 0;
+        }
+        attackManager.reset();
+        car1X = 180;
+        car2X = 950;
+        hitCooldown = 0;
     }
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        if (!paused && !missionComplete) {
-            updateGame();
+        long now = System.nanoTime();
+        double dt = (now - lastTime) / 1_000_000_000.0;
+        lastTime = now;
+
+        if (!gameOver) {
+            update(dt);
         }
         repaint();
     }
 
-    private void updateGame() {
-        pulseTick++;
-        if (statusTimer > 0) {
-            statusTimer--;
+    private void update(double dt) {
+        if (hitCooldown > 0) {
+            hitCooldown -= dt;
         }
-        player.setSprinting(sprintPressed);
-        updatePlayerMovement();
-        for (NPC npc : npcs) {
-            npc.update(PANEL_WIDTH, PANEL_HEIGHT, buildings);
-        }
-        int unlockedCount = BuildingInfo.unlockEligibleBuildings(buildings, player.getScore());
-        if (unlockedCount > 0) {
-            setStatus("ALERT: Nexus Citadel mainframe unlocked!", 240);
-        }
-        nearbyBuilding = BuildingInfo.findNearestBuilding(buildings, player);
-        nearbyNpc = NPC.findNearestNPC(npcs, player);
-        if (BuildingInfo.areAllVisited(buildings)) {
-            missionComplete = true;
-            setStatus("MISSION COMPLETE! All Cyber City sectors secured!", 600);
-        }
-    }
 
-    private void updatePlayerMovement() {
-        int dx = 0;
-        int dy = 0;
-        if (upPressed) dy -= 1;
-        if (downPressed) dy += 1;
-        if (leftPressed) dx -= 1;
-        if (rightPressed) dx += 1;
-        if (dx == 0 && dy == 0) {
-            return;
-        }
-        int prevX = player.getX();
-        int prevY = player.getY();
-        player.move(dx, 0, PANEL_WIDTH, PANEL_HEIGHT);
-        if (BuildingInfo.collidesWithAny(buildings, player.getBounds())) {
-            player.setPosition(prevX, player.getY());
-        }
-        player.move(0, dy, PANEL_WIDTH, PANEL_HEIGHT);
-        if (BuildingInfo.collidesWithAny(buildings, player.getBounds())) {
-            player.setPosition(player.getX(), prevY);
-        }
-    }
+        // Player movement
+        double speed = 240.0;
+        double dx = 0, dy = 0;
+        if (keys.contains(KeyEvent.VK_W) || keys.contains(KeyEvent.VK_UP)) dy -= 1;
+        if (keys.contains(KeyEvent.VK_S) || keys.contains(KeyEvent.VK_DOWN)) dy += 1;
+        if (keys.contains(KeyEvent.VK_A) || keys.contains(KeyEvent.VK_LEFT)) dx -= 1;
+        if (keys.contains(KeyEvent.VK_D) || keys.contains(KeyEvent.VK_RIGHT)) dx += 1;
 
-    private void handleInteraction() {
-        if (nearbyBuilding != null) {
-            String result = nearbyBuilding.interact(player);
-            setStatus(result, 240);
-            return;
+        if (dx != 0 || dy != 0) {
+            double len = Math.hypot(dx, dy);
+            dx /= len;
+            dy /= len;
+            player.px = Math.max(40, Math.min(WIDTH - 40, player.px + dx * speed * dt));
+            player.py = Math.max(115, Math.min(HEIGHT - 115, player.py + dy * speed * dt));
         }
-        if (nearbyNpc != null) {
-            String dialogue = nearbyNpc.talk(player);
-            setStatus(nearbyNpc.getName() + ": " + dialogue, 260);
-            return;
-        }
-        setStatus("Nothing in range to interact with.", 120);
-    }
 
-    private void handleKeyPressed(KeyEvent e) {
-        int keyCode = e.getKeyCode();
-        if (keyCode == KeyEvent.VK_W || keyCode == KeyEvent.VK_UP) {
-            upPressed = true;
-        }
-        if (keyCode == KeyEvent.VK_S || keyCode == KeyEvent.VK_DOWN) {
-            downPressed = true;
-        }
-        if (keyCode == KeyEvent.VK_A || keyCode == KeyEvent.VK_LEFT) {
-            leftPressed = true;
-        }
-        if (keyCode == KeyEvent.VK_D || keyCode == KeyEvent.VK_RIGHT) {
-            rightPressed = true;
-        }
-        if (keyCode == KeyEvent.VK_SHIFT) {
-            sprintPressed = true;
-        }
-        if (keyCode == KeyEvent.VK_E && !paused && !missionComplete) {
-            handleInteraction();
-        }
-        if (keyCode == KeyEvent.VK_P && !missionComplete) {
-            paused = !paused;
-            setStatus(paused ? "Simulation PAUSED. Press [P] to resume." : "Simulation resumed.", 180);
-        }
-        if (keyCode == KeyEvent.VK_R) {
-            initWorld();
-        }
-    }
+        // Update traffic cars on horizontal roads
+        car1X += 190 * dt;
+        if (car1X > WIDTH + 50) car1X = -50;
 
-    private void handleKeyReleased(KeyEvent e) {
-        int keyCode = e.getKeyCode();
-        if (keyCode == KeyEvent.VK_W || keyCode == KeyEvent.VK_UP) {
-            upPressed = false;
+        car2X -= 220 * dt;
+        if (car2X < -50) car2X = WIDTH + 50;
+
+        // Check obstacle collisions (Cars & Cones)
+        if (hitCooldown <= 0) {
+            Rectangle pRect = new Rectangle((int) player.px - 10, (int) player.py - 12, 20, 26);
+            Rectangle c1Rect = new Rectangle((int) car1X - 24, 240, 48, 25);
+            Rectangle c2Rect = new Rectangle((int) car2X - 24, 465, 48, 25);
+            Rectangle cone1 = new Rectangle(512, 247, 16, 16);
+            Rectangle cone2 = new Rectangle(552, 247, 16, 16);
+
+            if (pRect.intersects(c1Rect) || pRect.intersects(c2Rect)
+                    || pRect.intersects(cone1) || pRect.intersects(cone2)) {
+                player.lives--;
+                hitCooldown = 1.5;
+                status = "WARNING! Hit road obstacle! Lives left: " + player.lives;
+                if (player.lives <= 0) {
+                    player.lives = 0;
+                    gameOver = true;
+                    status = "MISSION FAILED! Out of lives.";
+                }
+            }
         }
-        if (keyCode == KeyEvent.VK_S || keyCode == KeyEvent.VK_DOWN) {
-            downPressed = false;
-        }
-        if (keyCode == KeyEvent.VK_A || keyCode == KeyEvent.VK_LEFT) {
-            leftPressed = false;
-        }
-        if (keyCode == KeyEvent.VK_D || keyCode == KeyEvent.VK_RIGHT) {
-            rightPressed = false;
-        }
-        if (keyCode == KeyEvent.VK_SHIFT) {
-            sprintPressed = false;
+
+        // Update cyber attack manager
+        attackManager.update(dt, this);
+
+        // Check if player reached attacked building
+        if (attackManager.activeAttack != null) {
+            BuildingInfo target = attackManager.activeAttack;
+            double dist = Math.hypot(player.px - target.x, player.py - target.y);
+            nearAttackedBuilding = dist <= 115.0;
+        } else {
+            nearAttackedBuilding = false;
         }
     }
 
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
-        Graphics2D g2d = (Graphics2D) g;
-        g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-        g2d.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
-        drawCityGrid(g2d);
-        for (BuildingInfo building : buildings) {
-            building.draw(g2d, building == nearbyBuilding, pulseTick);
-        }
-        for (NPC npc : npcs) {
-            npc.draw(g2d, npc == nearbyNpc, pulseTick);
-        }
-        player.draw(g2d, pulseTick);
-        drawHud(g2d);
-        if (paused) {
-            drawOverlayBanner(g2d, "SIMULATION PAUSED", "Press [P] to resume or [R] to restart");
-        } else if (missionComplete) {
-            drawOverlayBanner(g2d, "CYBER CITY SECURED!", "Final Score: " + player.getScore() + " | Press [R] to play again");
-        }
-        
-    }
-    private void drawCityGrid(Graphics2D g2d) {
-        g2d.setColor(new Color(20, 32, 52));
-        for (int x = 0; x < PANEL_WIDTH; x += 50) {
-            g2d.drawLine(x, 0, x, PANEL_HEIGHT);
-        }
-        for (int y = 0; y < PANEL_HEIGHT; y += 50) {
-            g2d.drawLine(0, y, PANEL_WIDTH, y);
-            g2d.setColor(new Color(26, 34, 48));
-        g2d.fillRect(0, 315, PANEL_WIDTH, 70);
-        g2d.fillRect(565, 0, 70, PANEL_HEIGHT);
-        g2d.setColor(new Color(0, 210, 230, 95));
-        for (int x = 15; x < PANEL_WIDTH; x += 40) {
-            g2d.fillRect(x, 348, 20, 4);
-        }
-        for (int y = 15; y < PANEL_HEIGHT; y += 40) {
-            g2d.fillRect(598, y, 4, 20);
-        }
-    }
-        }
-        private void drawHud(Graphics2D g2d) {
-        g2d.setColor(new Color(8, 12, 22, 215));
-        g2d.fillRect(0, 0, PANEL_WIDTH, 42);
-        g2d.setColor(new Color(0, 240, 255, 130));
-        g2d.drawLine(0, 42, PANEL_WIDTH, 42);
-        g2d.setFont(new Font("Consolas", Font.BOLD, 15));
-        g2d.setColor(new Color(0, 255, 220));
-        g2d.drawString("AGENT: " + player.getName(), 18, 26);
-        g2d.setColor(Color.WHITE);
-        g2d.drawString("SCORE: " + player.getScore() + "   |   ENERGY: " + player.getEnergy() + "%", 230, 26);
-        int visited = BuildingInfo.countVisited(buildings);
-        g2d.setColor(new Color(255, 210, 90));
-        g2d.drawString("DISTRICTS: " + visited + "/" + buildings.size(), 560, 26);
-        g2d.setColor(new Color(170, 195, 220));
-        g2d.setFont(new Font("Consolas", Font.PLAIN, 13));
-        g2d.drawString("[WASD] Move  [SHIFT] Sprint  [E] Interact  [P] Pause  [R] Reset", 760, 26);
-        if (statusTimer > 0 && statusMessage != null) {
-            g2d.setColor(new Color(10, 16, 28, 225));
-            g2d.fillRoundRect(220, PANEL_HEIGHT - 54, 760, 36, 12, 12);
-            g2d.setColor(new Color(0, 240, 255));
-            g2d.drawRoundRect(220, PANEL_HEIGHT - 54, 760, 36, 12, 12);
-           
-    private void drawOverlayBanner(Graphics2D g2d, String title, String subtitle) {
-        g2d.setColor(new Color(5, 8, 16, 185));
-        g2d.fillRect(0, 0, PANEL_WIDTH, PANEL_HEIGHT);
-        g2d.setColor(new Color(14, 22, 38, 240));
-        g2d.fillRoundRect(320, 260, 560, 160, 18, 18);
-        g2d.setColor(new Color(0, 255, 220));
-        g2d.drawRoundRect(320, 260, 560, 160, 18, 18);
-        g2d.setFont(new Font("Consolas", Font.BOLD, 30));
-        g2d.drawString(title, 415, 325);
-        g2d.setColor(Color.WHITE);
-        g2d.setFont(new Font("Consolas", Font.PLAIN, 16));
-        g2d.drawString(subtitle, 385, 370);
-        }
-    }
+        Graphics2D g2 = (Graphics2D) g;
+        g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        g2.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
 
+        // Scale to window size dynamically
+        double sx = getWidth() / (double) WIDTH;
+        double sy = getHeight() / (double) HEIGHT;
+        g2.scale(sx, sy);
+
+        WorldRenderer.drawWorld(g2, this);
+        HUDRenderer.drawHUD(g2, this);
+    }
+}
