@@ -106,8 +106,12 @@ public class WorldRenderer {
 
         g.setColor(Color.WHITE);
         g.setStroke(new BasicStroke(3));
+        g.drawLine(600, 240, 608, 254);
+        g.drawLine(614, 240, 622, 254);
 
         
+
+
 
 
 
