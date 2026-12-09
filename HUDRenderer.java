@@ -13,4 +13,8 @@ public class HUDRenderer {
         g.setColor(Color.WHITE);
         g.setFont(new Font("Arial", Font.BOLD, 22));
         g.drawString("CYBER CITY", 38, 47);
+
+        g.setFont(new Font("Arial", Font.PLAIN, 15));
+        g.setColor(new Color(165, 205, 225));
+
    
