@@ -51,6 +51,9 @@ public class HUDRenderer {
         g.setColor(new Color(3, 10, 24, 225));
         g.fillRoundRect(18, 620, 620, 80, 12, 12);
 
+        g.setColor(Color.CYAN);
+        g.drawRoundRect(18, 620, 620, 80, 12, 12);
+
 
 
 
