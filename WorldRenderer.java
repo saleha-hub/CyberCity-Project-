@@ -166,7 +166,8 @@ public class WorldRenderer {
         g.setColor(new Color(6, 13, 30));
         g.fillPolygon(side);
 
-        
+        g.setColor(new Color(16, 36, 65));
+        g.fillPolygon(front);
 
 
 
