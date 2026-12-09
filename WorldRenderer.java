@@ -78,7 +78,9 @@ public class WorldRenderer {
         for (Line2D l : panel.roads) g.draw(l);
 
         g.setStroke(new BasicStroke(
+            2.5f, BasicStroke.CAP_BUTT, BasicStroke.JOIN_ROUND,
             
+
 
 
 
