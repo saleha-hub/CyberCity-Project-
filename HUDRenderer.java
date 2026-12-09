@@ -30,7 +30,9 @@ public class HUDRenderer {
 
         g.setColor(Color.WHITE);
         g.setFont(new Font("Arial", Font.BOLD, 14));
-        
+
+        BuildingInfo activeAttack = panel.attackManager.activeAttack;
+        String alert = activeAttack == null
 
 
 
