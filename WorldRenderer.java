@@ -99,6 +99,7 @@ public class WorldRenderer {
     }
     private static void drawObstacles(Graphics2D g, GamePanel panel) {
         g.setColor(new Color(10, 12, 20, 150));
+        g.fillRoundRect(592, 246, 38, 22, 5, 5);
 
 
 
