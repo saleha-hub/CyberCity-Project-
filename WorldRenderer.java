@@ -8,6 +8,7 @@ public class WorldRenderer {
                 0, 0, new Color(11, 34, 49),
                 0, 720, new Color(12, 49, 47)
         ));
+        g.fillRect(0, 0, 1280, 720);
 
 
 
