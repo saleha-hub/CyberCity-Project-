@@ -30,6 +30,8 @@ public class InputHandler {
                     if (code == KeyEvent.VK_R && panel.gameOver) {
                         panel.restart();
                     }
+                }
+            });
 
 
 
