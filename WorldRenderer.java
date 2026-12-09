@@ -58,6 +58,7 @@ public class WorldRenderer {
             g.setColor(new Color(65, 80, 100));
             g.setStroke(new BasicStroke(4));
 
+            g.drawLine(p[0], p[1], p[0], p[1] - 34);
             
 
 
