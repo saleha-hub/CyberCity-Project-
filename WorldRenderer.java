@@ -155,6 +155,10 @@ public class WorldRenderer {
                 new int[]{x + 35, x + 78, x + 78, x + 35},
                 new int[]{y - 45, y - 68, y + 10, y + 35}, 4
         );
+        Polygon front = new Polygon(
+                new int[]{x - 45, x + 35, x + 35, x - 45},
+                new int[]{y - 65, y - 45, y + 35, y + 13}, 4
+        );
 
 
 
