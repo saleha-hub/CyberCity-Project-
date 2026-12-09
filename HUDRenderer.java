@@ -139,6 +139,7 @@ public class HUDRenderer {
 
         p.setColor(new Color(80, 240, 160));
         p.setFont(new Font("Arial", Font.BOLD, 16));
+        
 
 
 
