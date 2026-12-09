@@ -91,6 +91,9 @@ public class WorldRenderer {
                 new int[]{y - 15, y + 5, y + 5}, 3
         );
 
+        g.setColor(new Color(245, 128, 40));
+        
+
 
 
 
