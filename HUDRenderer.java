@@ -93,6 +93,8 @@ public class HUDRenderer {
     }
     private static void drawMitigationPanel(Graphics2D g, GamePanel panel) {
         panel.optionRects.clear();
+        BuildingInfo activeAttack = panel.attackManager.activeAttack;
+        double attackRemaining = panel.attackManager.attackRemaining;
 
 
 
