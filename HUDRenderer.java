@@ -117,6 +117,7 @@ public class HUDRenderer {
 
         p.setColor(activeAttack.glow);
         p.setFont(new Font("Arial", Font.BOLD, 15));
+        
 
 
 
