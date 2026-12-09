@@ -187,6 +187,12 @@ public class HUDRenderer {
                 line = new StringBuilder(test);
             }
         }
+        if (line.length() > 0) {
+            g.drawString(line.toString(), x, y);
+        }
+    }
+}
+
 
 
 
