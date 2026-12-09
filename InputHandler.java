@@ -36,6 +36,8 @@ public class InputHandler {
                 KeyStroke.getKeyStroke(code, 0, true),
                     "release" + code
             );
+            panel.getActionMap().put("release" + code, new AbstractAction() {
+                
 
 
 
