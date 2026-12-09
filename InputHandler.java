@@ -49,7 +49,8 @@ public class InputHandler {
             @Override
             public void mousePressed(MouseEvent e) {
                 if (panel.gameOver || panel.attackManager.activeAttack == null
-                    
+                        || !panel.nearAttackedBuilding) return;
+
 
 
 
