@@ -59,6 +59,10 @@ public class HUDRenderer {
         g.drawString("CONTROLS", 34, 643);
 
         g.setFont(new Font("Arial", Font.PLAIN, 13));
+        g.drawString("WASD / ARROWS: Move on roads", 34, 663);
+        g.drawString("1, 2, 3 / Mouse: Select mitigation option", 34, 683);
+
+        
 
 
 
