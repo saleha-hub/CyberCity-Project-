@@ -125,7 +125,10 @@ public class WorldRenderer {
 
         // Moving vehicle 2
         int carY = (int) (235 + (panel.car2X - 280) * (35.0 / 700.0));
-        
+
+        g.setColor(new Color(0, 0, 0, 100));
+        g.fillOval((int) panel.car2X - 23, carY + 9, 48, 13);
+
 
 
 
