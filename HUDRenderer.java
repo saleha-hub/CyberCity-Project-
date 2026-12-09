@@ -125,7 +125,10 @@ public class HUDRenderer {
 
         p.setColor(Color.WHITE);
         p.setFont(new Font("Arial", Font.BOLD, 16));
-        
+        p.drawString("TIME LEFT: " + (int) Math.ceil(attackRemaining) + " SEC", 920, 239);
+
+
+
         
         
 
