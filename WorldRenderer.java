@@ -145,7 +145,12 @@ public class WorldRenderer {
     private static void drawBuilding(Graphics2D g, BuildingInfo b) {
         int x = b.x;
         int y = b.y;
-        
+
+            g.setColor(new Color(255, 60, 75));
+            g.setStroke(new BasicStroke(3));
+            g.drawOval(x - 76, y - 74, 152, 136);
+        }
+
 
 
 
