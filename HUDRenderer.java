@@ -1,14 +1,11 @@
 import java.awt.*;
 
 public class HUDRenderer {
-
     public static void drawHUD(Graphics2D g, GamePanel panel) {
         panel.optionRects.clear();
-
         // Top information panel
         g.setColor(new Color(4, 10, 25, 235));
         g.fillRoundRect(18, 15, 1244, 83, 18, 18);
-
         g.setColor(Color.CYAN);
         g.setStroke(new BasicStroke(2));
         g.drawRoundRect(18, 15, 1244, 83, 18, 18);
@@ -25,11 +22,9 @@ public class HUDRenderer {
                 "   |   Lives: " + panel.player.lives + "/3",
                 39, 73
         );
-
         // Top alert panel
         g.setColor(new Color(12, 24, 45));
         g.fillRoundRect(410, 27, 480, 48, 10, 10);
-
         g.setColor(Color.CYAN);
         g.drawRoundRect(410, 27, 480, 48, 10, 10);
 
@@ -96,13 +91,15 @@ public class HUDRenderer {
             g.drawString("PRESS R TO RESTART", 465, 430);
         }
     }
-
     private static void drawMitigationPanel(Graphics2D g, GamePanel panel) {
         panel.optionRects.clear();
         BuildingInfo activeAttack = panel.attackManager.activeAttack;
         double attackRemaining = panel.attackManager.attackRemaining;
 
         int panelX = activeAttack.x > 640 ? 20 : 900;
+
+        Graphics2D p = (Graphics2D) g.create();
+        p.translate(panelX - 900, 0);
 
         Graphics2D p = (Graphics2D) g.create();
         p.translate(panelX - 900, 0);
@@ -158,9 +155,6 @@ public class HUDRenderer {
             Rectangle rect = new Rectangle(panelX + 20, oy, 320, 48);
             panel.optionRects.add(rect);
 
-            p.setColor(new Color(12, 35, 65));
-            p.fillRoundRect(920, oy, 320, 48, 9, 9);
-
             p.setColor(new Color(0, 195, 255));
             p.setStroke(new BasicStroke(1.5f));
             p.drawRoundRect(920, oy, 320, 48, 9, 9);
@@ -179,24 +173,68 @@ public class HUDRenderer {
 
         p.dispose();
     }
-
     private static void drawWrapped(Graphics2D g, String text, int x, int y, int width) {
         FontMetrics fm = g.getFontMetrics();
         StringBuilder line = new StringBuilder();
-
         for (String word : text.split(" ")) {
             String test = line.length() == 0 ? word : line + " " + word;
             if (fm.stringWidth(test) > width) {
                 g.drawString(line.toString(), x, y);
                 y += 19;
                 line = new StringBuilder(word);
-            } else {
+            }
+            else {
                 line = new StringBuilder(test);
             }
         }
-
         if (line.length() > 0) {
             g.drawString(line.toString(), x, y);
         }
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   
