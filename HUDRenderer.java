@@ -135,6 +135,8 @@ public class HUDRenderer {
         int barWidth = (int) (320 * Math.max(0, attackRemaining / 30.0));
         p.fillRoundRect(920, 252, barWidth, 11, 6, 6);
 
+        
+
 
 
 
