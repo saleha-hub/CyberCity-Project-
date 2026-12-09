@@ -86,6 +86,13 @@ public class HUDRenderer {
             g.drawString(reason, 390, 345);
             g.drawString("Final Score: " + panel.score, 500, 385);
 
+            g.setColor(Color.CYAN);
+            g.setFont(new Font("Arial", Font.BOLD, 20));
+            g.drawString("PRESS R TO RESTART", 465, 430);
+        }
+    }
+
+
 
 
 
