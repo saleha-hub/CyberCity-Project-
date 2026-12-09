@@ -32,6 +32,8 @@ public class InputHandler {
                     }
                 }
             });
+            panel.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(
+
 
 
 
