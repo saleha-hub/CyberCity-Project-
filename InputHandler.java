@@ -47,6 +47,7 @@ public class InputHandler {
     public static void setupMouse(GamePanel panel) {
         panel.addMouseListener(new MouseAdapter() {
             @Override
+            public void mousePressed(MouseEvent e) {
 
 
 
