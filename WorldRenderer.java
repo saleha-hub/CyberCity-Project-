@@ -172,6 +172,10 @@ public class WorldRenderer {
         g.setColor(b.glow.darker());
         g.fillPolygon(roof);
 
+        g.setColor(b.glow);
+        g.setStroke(new BasicStroke(2.5f));
+
+
 
 
 
