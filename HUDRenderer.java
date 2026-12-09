@@ -129,6 +129,7 @@ public class HUDRenderer {
 
         // Timer bar
         p.setColor(new Color(255, 65, 75));
+        
 
 
 
