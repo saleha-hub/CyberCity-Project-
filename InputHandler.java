@@ -18,4 +18,9 @@ public class InputHandler {
                     KeyStroke.getKeyStroke(code, 0, false),
                     "press" + code
             );
+            panel.getActionMap().put("press" + code, new AbstractAction() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    
+
 
