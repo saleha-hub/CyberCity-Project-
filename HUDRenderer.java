@@ -116,6 +116,7 @@ public class HUDRenderer {
         p.drawString("THREAT DETECTED", 920, 145);
 
         p.setColor(activeAttack.glow);
+        
 
 
 
