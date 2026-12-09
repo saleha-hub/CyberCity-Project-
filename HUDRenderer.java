@@ -16,6 +16,12 @@ public class HUDRenderer {
 
         g.setFont(new Font("Arial", Font.PLAIN, 15));
         g.setColor(new Color(165, 205, 225));
-        
+        g.drawString(
+                "Player: " + panel.playerName +
+                "   |   Score: " + panel.score +
+                "   |   Lives: " + panel.player.lives + "/3",
+                39, 73
+        );
+
 
    
