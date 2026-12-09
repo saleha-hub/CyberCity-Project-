@@ -78,6 +78,8 @@ public class HUDRenderer {
             g.setFont(new Font("Arial", Font.BOLD, 38));
             g.drawString("MISSION FAILED", 470, 300);
 
+            
+
 
 
 
