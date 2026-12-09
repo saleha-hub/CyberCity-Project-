@@ -43,6 +43,7 @@ public class WorldRenderer {
             g.fillRect(t[0] - 3, t[1] + 3, 7, 19);
 
             g.setColor(new Color(20, 116, 82));
+            
 
 
 
