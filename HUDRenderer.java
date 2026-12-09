@@ -142,6 +142,7 @@ public class HUDRenderer {
         p.drawString("BUILDING REACHED!", 920, 295);
 
         p.setColor(Color.WHITE);
+        p.setFont(new Font("Arial", Font.BOLD, 14));
 
 
 
