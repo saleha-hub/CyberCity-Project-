@@ -57,6 +57,9 @@ public class InputHandler {
                 int mx = (int) (e.getX() / sx);
                 int my = (int) (e.getY() / sy);
 
+                for (int i = 0; i < panel.optionRects.size(); i++) {
+                    
+
 
 
 
