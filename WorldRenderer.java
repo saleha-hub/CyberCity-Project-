@@ -54,6 +54,9 @@ public class WorldRenderer {
             {850, 470}, {170, 370}, {1100, 430}
         };
 
+        for (int[] p : lamps) {
+
+
 
 
 
