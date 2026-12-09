@@ -18,7 +18,6 @@ public class InputHandler {
                     KeyStroke.getKeyStroke(code, 0, false),
                     "press" + code
             );
-
             panel.getActionMap().put("press" + code, new AbstractAction() {
                 @Override
                 public void actionPerformed(ActionEvent e) {
@@ -33,21 +32,18 @@ public class InputHandler {
                     }
                 }
             });
-
             panel.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(
-                    KeyStroke.getKeyStroke(code, 0, true),
+                KeyStroke.getKeyStroke(code, 0, true),
                     "release" + code
             );
-
             panel.getActionMap().put("release" + code, new AbstractAction() {
-                @Override
+               @Override
                 public void actionPerformed(ActionEvent e) {
                     panel.keys.remove(code);
                 }
             });
         }
     }
-
     public static void setupMouse(GamePanel panel) {
         panel.addMouseListener(new MouseAdapter() {
             @Override
@@ -71,3 +67,22 @@ public class InputHandler {
         });
     }
 }
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
