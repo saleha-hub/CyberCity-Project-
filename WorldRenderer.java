@@ -37,6 +37,8 @@ public class WorldRenderer {
         };
         for (int[] t : trees) {
             g.setColor(new Color(4, 25, 30, 90));
+            
+
 
 
 
