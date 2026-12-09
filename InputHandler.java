@@ -52,6 +52,7 @@ public class InputHandler {
                         || !panel.nearAttackedBuilding) return;
 
                         double sx = panel.getWidth() / 1280.0;
+                        double sy = panel.getHeight() / 720.0;
 
 
 
