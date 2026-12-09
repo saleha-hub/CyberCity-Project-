@@ -112,6 +112,7 @@ public class HUDRenderer {
         p.drawRoundRect(900, 110, 362, 485, 14, 14);
 
         p.setColor(Color.WHITE);
+        p.setFont(new Font("Arial", Font.BOLD, 23));
 
 
 
