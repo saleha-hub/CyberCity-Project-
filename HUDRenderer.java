@@ -28,5 +28,9 @@ public class HUDRenderer {
         g.setColor(Color.CYAN);
         g.drawRoundRect(410, 27, 480, 48, 10, 10);
 
+        g.setColor(Color.WHITE);
+        g.setFont(new Font("Arial", Font.BOLD, 14));
+
+
 
    
