@@ -25,7 +25,8 @@ public class HUDRenderer {
         // Top alert panel
         g.setColor(new Color(12, 24, 45));
         g.fillRoundRect(410, 27, 480, 48, 10, 10);
-        
+        g.setColor(Color.CYAN);
+        g.drawRoundRect(410, 27, 480, 48, 10, 10);
 
 
    
