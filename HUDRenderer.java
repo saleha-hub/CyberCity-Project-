@@ -33,6 +33,7 @@ public class HUDRenderer {
 
         BuildingInfo activeAttack = panel.attackManager.activeAttack;
         String alert = activeAttack == null
+        
 
 
 
