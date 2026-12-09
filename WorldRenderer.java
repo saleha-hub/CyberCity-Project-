@@ -30,6 +30,9 @@ public class WorldRenderer {
 
     private static void drawEnvironment(Graphics2D g) {
         int[][] trees = {
+            {100, 180}, {470, 120}, {800, 120},
+            
+
 
 
 
