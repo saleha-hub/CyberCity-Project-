@@ -62,7 +62,11 @@ public class HUDRenderer {
         g.drawString("WASD / ARROWS: Move on roads", 34, 663);
         g.drawString("1, 2, 3 / Mouse: Select mitigation option", 34, 683);
 
-        
+        // Game Over screen
+        if (panel.gameOver) {
+            g.setColor(new Color(0, 0, 0, 200));
+            g.fillRect(0, 0, 1280, 720);
+
 
 
 
