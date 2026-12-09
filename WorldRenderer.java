@@ -12,6 +12,9 @@ public class WorldRenderer {
 
         g.setColor(new Color(28, 75, 69, 100));
         for (int x = 0; x < 1280; x += 48) {
+            g.drawLine(x, 0, x, 720);
+        }
+
 
 
 
