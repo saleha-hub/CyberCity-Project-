@@ -39,7 +39,13 @@ public class InputHandler {
             panel.getActionMap().put("release" + code, new AbstractAction() {
                @Override
                 public void actionPerformed(ActionEvent e) {
-                    
+                    panel.keys.remove(code);
+                }
+            });
+        }
+    }
+
+
  
 
 
