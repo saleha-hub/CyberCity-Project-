@@ -73,6 +73,9 @@ public class WorldRenderer {
         g.setColor(new Color(12, 17, 29));
         for (Line2D l : panel.roads) g.draw(l);
 
+        g.setStroke(new BasicStroke(32, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+        
+
 
 
 
