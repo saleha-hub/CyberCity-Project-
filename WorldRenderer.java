@@ -95,6 +95,10 @@ public class WorldRenderer {
         g.fillPolygon(p);
 
         g.setColor(Color.WHITE);
+        g.fillRect(x - 6, y - 1, 12, 4);
+    }
+
+
 
 
 
