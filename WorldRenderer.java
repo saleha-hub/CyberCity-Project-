@@ -109,7 +109,8 @@ public class WorldRenderer {
         g.drawLine(600, 240, 608, 254);
         g.drawLine(614, 240, 622, 254);
 
-        
+        // Moving vehicle 1
+        g.setColor(new Color(0, 0, 0, 100));
 
 
 
