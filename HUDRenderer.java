@@ -155,6 +155,11 @@ public class HUDRenderer {
             Rectangle rect = new Rectangle(panelX + 20, oy, 320, 48);
             panel.optionRects.add(rect);
             
+            p.setColor(new Color(0, 195, 255));
+            p.setStroke(new BasicStroke(1.5f));
+            p.drawRoundRect(920, oy, 320, 48, 9, 9);
+
+
 
 
 
