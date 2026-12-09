@@ -151,6 +151,12 @@ public class WorldRenderer {
             g.drawOval(x - 76, y - 74, 152, 136);
         }
 
+        Polygon side = new Polygon(
+                new int[]{x + 35, x + 78, x + 78, x + 35},
+                new int[]{y - 45, y - 68, y + 10, y + 35}, 4
+        );
+
+
 
 
 
