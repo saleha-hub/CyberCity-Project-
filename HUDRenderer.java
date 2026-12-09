@@ -42,7 +42,10 @@ public class HUDRenderer {
         g.setFont(new Font("Arial", Font.PLAIN, 12));
         g.drawString(panel.status, 426, 65);
 
-        
+        // Show mitigation panel only near attacked building
+        if (activeAttack != null && panel.nearAttackedBuilding) {
+            drawMitigationPanel(g, panel);
+        }
 
 
 
