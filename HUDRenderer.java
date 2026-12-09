@@ -120,7 +120,7 @@ public class HUDRenderer {
         p.drawString(activeAttack.name + " / " + activeAttack.attack, 920, 177);
 
         p.setColor(Color.WHITE);
-        
+        p.setFont(new Font("Arial", Font.PLAIN, 15));
         
         
 
