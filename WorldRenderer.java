@@ -5,7 +5,11 @@ public class WorldRenderer {
 
     public static void drawWorld(Graphics2D g, GamePanel panel) {
         g.setPaint(new GradientPaint(
-            
+                0, 0, new Color(11, 34, 49),
+                0, 720, new Color(12, 49, 47)
+        ));
+
+
 
 
 
