@@ -18,6 +18,9 @@ public class WorldRenderer {
             g.drawLine(0, y, 1280, y);
         }
 
+        drawEnvironment(g);
+        drawRoads(g, panel);
+
 
 
 
