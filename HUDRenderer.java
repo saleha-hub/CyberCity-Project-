@@ -58,6 +58,9 @@ public class HUDRenderer {
         g.setFont(new Font("Arial", Font.BOLD, 14));
         g.drawString("CONTROLS", 34, 643);
 
+        g.setFont(new Font("Arial", Font.PLAIN, 13));
+
+
 
 
 
