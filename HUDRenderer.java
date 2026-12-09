@@ -80,6 +80,8 @@ public class HUDRenderer {
 
             g.setFont(new Font("Arial", Font.PLAIN, 17));
             String reason = panel.player.lives <= 0
+                    ? "You lost all 3 lives by hitting obstacles."
+                    : "Attack timer expired. Cyber City was breached.";
 
 
 
