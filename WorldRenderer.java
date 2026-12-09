@@ -82,6 +82,10 @@ public class WorldRenderer {
             10, new float[]{13, 13}, 0
         ));
         g.setColor(new Color(224, 197, 89, 190));
+        for (Line2D l : panel.roads) g.draw(l);
+    }
+
+
 
 
 
