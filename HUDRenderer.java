@@ -83,7 +83,7 @@ public class HUDRenderer {
                     ? "You lost all 3 lives by hitting obstacles."
                     : "Attack timer expired. Cyber City was breached.";
 
-                    g.drawString(reason, 390, 345);
+            g.drawString(reason, 390, 345);
             g.drawString("Final Score: " + panel.score, 500, 385);
 
 
