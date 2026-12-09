@@ -68,7 +68,12 @@ public class WorldRenderer {
             g.fillOval(p[0] + 11, p[1] - 36, 8, 8);
         }
     }
-    
+    private static void drawRoads(Graphics2D g, GamePanel panel) {
+        g.setStroke(new BasicStroke(38, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+
+
+
+
 
 
 
