@@ -175,6 +175,10 @@ public class WorldRenderer {
         g.setColor(b.glow);
         g.setStroke(new BasicStroke(2.5f));
 
+        g.drawPolygon(side);
+        g.drawPolygon(front);
+        g.drawPolygon(roof);
+
 
 
 
