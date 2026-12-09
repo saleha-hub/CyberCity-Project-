@@ -58,7 +58,17 @@ public class InputHandler {
                 int my = (int) (e.getY() / sy);
 
                 for (int i = 0; i < panel.optionRects.size(); i++) {
-                    
+                    if (panel.optionRects.get(i).contains(mx, my)) {
+                        panel.chooseOption(i);
+                        break;
+                    }
+                }
+            }
+        });
+    }
+}
+
+
 
 
 
