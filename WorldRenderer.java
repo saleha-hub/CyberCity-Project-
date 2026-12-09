@@ -85,6 +85,10 @@ public class WorldRenderer {
         for (Line2D l : panel.roads) g.draw(l);
     }
 
+    private static void drawCone(Graphics2D g, int x, int y) {
+        
+
+
 
 
 
