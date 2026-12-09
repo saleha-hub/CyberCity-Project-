@@ -128,6 +128,7 @@ public class HUDRenderer {
         p.drawString("TIME LEFT: " + (int) Math.ceil(attackRemaining) + " SEC", 920, 239);
 
         // Timer bar
+        p.setColor(new Color(255, 65, 75));
 
 
 
