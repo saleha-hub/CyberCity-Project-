@@ -189,6 +189,11 @@ public class WorldRenderer {
         g.setColor(new Color(8, 16, 34));
         g.fillRect(x - 9, y - 8, 22, 21);
 
+        g.setColor(new Color(190, 225, 245));
+        g.setFont(new Font("Arial", Font.BOLD, 15));
+        FontMetrics fm = g.getFontMetrics();
+
+
 
 
 
