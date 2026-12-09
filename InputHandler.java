@@ -44,7 +44,9 @@ public class InputHandler {
             });
         }
     }
-    
+    public static void setupMouse(GamePanel panel) {
+        
+
 
 
  
