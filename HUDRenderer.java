@@ -183,7 +183,12 @@ public class HUDRenderer {
                 y += 19;
                 line = new StringBuilder(word);
             }
-             
+            else {
+                line = new StringBuilder(test);
+            }
+        }
+
+
 
 
 
