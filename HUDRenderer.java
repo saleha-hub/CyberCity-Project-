@@ -39,6 +39,10 @@ public class HUDRenderer {
         g.drawString(alert, 426, 47);
 
         g.setColor(new Color(165, 200, 220));
+        g.setFont(new Font("Arial", Font.PLAIN, 12));
+        g.drawString(panel.status, 426, 65);
+
+        
 
 
 
