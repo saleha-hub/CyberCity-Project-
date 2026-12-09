@@ -16,5 +16,6 @@ public class HUDRenderer {
 
         g.setFont(new Font("Arial", Font.PLAIN, 15));
         g.setColor(new Color(165, 205, 225));
+        
 
    
