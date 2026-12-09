@@ -54,7 +54,9 @@ public class HUDRenderer {
         g.setColor(Color.CYAN);
         g.drawRoundRect(18, 620, 620, 80, 12, 12);
 
-        
+        g.setColor(Color.WHITE);
+        g.setFont(new Font("Arial", Font.BOLD, 14));
+        g.drawString("CONTROLS", 34, 643);
 
 
 
