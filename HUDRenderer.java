@@ -137,6 +137,8 @@ public class HUDRenderer {
 
         Question question = activeAttack.questions[activeAttack.completed];
 
+        
+
 
 
 
