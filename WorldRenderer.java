@@ -203,6 +203,11 @@ public class WorldRenderer {
             g.drawString("UNDER ATTACK", x - 46, y - 102);
         }
     }
+    private static void drawPlayer(Graphics2D g, Player player) {
+        g.setColor(new Color(0, 0, 0, 100));
+        g.fillOval((int) player.px - 13, (int) player.py + 10, 27, 10);
+
+        
 
 
 
