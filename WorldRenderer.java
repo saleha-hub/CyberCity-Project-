@@ -194,7 +194,11 @@ public class WorldRenderer {
         FontMetrics fm = g.getFontMetrics();
         g.drawString(b.name, x - fm.stringWidth(b.name) / 2, y + 62);
 
-        
+        if (b.attacked) {
+            g.setColor(new Color(255, 60, 70));
+            g.fillRoundRect(x - 54, y - 119, 108, 25, 8, 8);
+            
+
 
 
 
