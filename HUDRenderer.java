@@ -124,7 +124,7 @@ public class HUDRenderer {
         p.drawString("Severity: " + activeAttack.severity, 920, 205);
 
         p.setColor(Color.WHITE);
-        
+        p.setFont(new Font("Arial", Font.BOLD, 16));
         
         
 
