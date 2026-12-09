@@ -65,6 +65,11 @@ public class WorldRenderer {
             g.fillOval(p[0] + 5, p[1] - 42, 20, 20);
 
             g.setColor(new Color(120, 235, 255));
+            g.fillOval(p[0] + 11, p[1] - 36, 8, 8);
+        }
+    }
+
+
 
 
 
