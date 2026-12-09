@@ -23,6 +23,9 @@ public class WorldRenderer {
         drawObstacles(g, panel);
 
         for (BuildingInfo b : panel.buildings) {
+            drawBuilding(g, b);
+        }
+
 
 
 
