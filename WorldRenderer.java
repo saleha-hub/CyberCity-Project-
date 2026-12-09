@@ -59,7 +59,7 @@ public class WorldRenderer {
             g.setStroke(new BasicStroke(4));
 
             g.drawLine(p[0], p[1], p[0], p[1] - 34);
-            
+            g.drawLine(p[0], p[1] - 34, p[0] + 12, p[1] - 34);
 
 
 
