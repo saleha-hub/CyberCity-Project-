@@ -154,6 +154,7 @@ public class HUDRenderer {
             int oy = 382 + i * 58;
             Rectangle rect = new Rectangle(panelX + 20, oy, 320, 48);
             panel.optionRects.add(rect);
+            
 
 
 
