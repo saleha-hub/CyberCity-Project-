@@ -137,6 +137,11 @@ public class WorldRenderer {
 
         g.setColor(new Color(22, 25, 34));
         g.fillOval((int) panel.car2X - 16, carY + 5, 10, 10);
+        g.fillOval((int) panel.car2X + 8, carY + 5, 10, 10);
+
+        drawCone(g, 520, 255);
+        drawCone(g, 560, 255);
+    }
 
 
 
