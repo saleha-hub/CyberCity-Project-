@@ -50,7 +50,8 @@ public class WorldRenderer {
         }
 
         int[][] lamps = {
-            
+            {430, 250}, {820, 280}, {470, 545},
+
 
 
 
