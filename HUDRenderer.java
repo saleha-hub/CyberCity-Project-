@@ -47,6 +47,10 @@ public class HUDRenderer {
             drawMitigationPanel(g, panel);
         }
 
+        // Controls panel
+        g.setColor(new Color(3, 10, 24, 225));
+        g.fillRoundRect(18, 620, 620, 80, 12, 12);
+
 
 
 
