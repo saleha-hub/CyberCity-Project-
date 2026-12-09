@@ -213,6 +213,12 @@ public class WorldRenderer {
         g.setColor(new Color(18, 95, 150));
         g.fillRoundRect((int) player.px - 10, (int) player.py - 4, 20, 22, 8, 8);
 
+        g.setColor(Color.WHITE);
+        g.setStroke(new BasicStroke(2));
+        g.drawOval((int) player.px - 9, (int) player.py - 20, 18, 18);
+
+
+
 
 
 
