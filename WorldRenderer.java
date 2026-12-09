@@ -14,6 +14,10 @@ public class WorldRenderer {
         for (int x = 0; x < 1280; x += 48) {
             g.drawLine(x, 0, x, 720);
         }
+        for (int y = 0; y < 720; y += 48) {
+            g.drawLine(0, y, 1280, y);
+        }
+
 
 
 
