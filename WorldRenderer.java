@@ -28,6 +28,8 @@ public class WorldRenderer {
         drawPlayer(g, panel.player);
     }
 
+    private static void drawEnvironment(Graphics2D g) {
+
 
 
 
