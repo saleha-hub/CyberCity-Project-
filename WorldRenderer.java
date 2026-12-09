@@ -49,6 +49,9 @@ public class WorldRenderer {
             g.fillOval(t[0] - 11, t[1] - 22, 22, 23);
         }
 
+        int[][] lamps = {
+            
+
 
 
 
