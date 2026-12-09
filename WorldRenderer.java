@@ -145,6 +145,7 @@ public class WorldRenderer {
     private static void drawBuilding(Graphics2D g, BuildingInfo b) {
         int x = b.x;
         int y = b.y;
+        
 
 
 
