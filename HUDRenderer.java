@@ -67,6 +67,10 @@ public class HUDRenderer {
             g.setColor(new Color(0, 0, 0, 200));
             g.fillRect(0, 0, 1280, 720);
 
+            g.setColor(new Color(9, 20, 43));
+            g.fillRoundRect(340, 235, 600, 245, 20, 20);
+
+
 
 
 
