@@ -169,6 +169,9 @@ public class WorldRenderer {
         g.setColor(new Color(16, 36, 65));
         g.fillPolygon(front);
 
+        g.setColor(b.glow.darker());
+        g.fillPolygon(roof);
+
 
 
 
