@@ -55,6 +55,7 @@ public class WorldRenderer {
         };
 
         for (int[] p : lamps) {
+            g.setColor(new Color(65, 80, 100));
 
 
 
