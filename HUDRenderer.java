@@ -167,6 +167,15 @@ public class HUDRenderer {
             drawWrapped(p, question.options[i], 957, oy + 19, 270);
         }
 
+        p.setColor(new Color(100, 220, 255));
+        p.setFont(new Font("Arial", Font.BOLD, 13));
+        p.drawString("CLICK OPTION OR PRESS 1, 2, 3", 920, 570);
+
+        p.dispose();
+    }
+
+
+
 
 
 
