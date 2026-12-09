@@ -149,7 +149,10 @@ public class HUDRenderer {
         p.setFont(new Font("Arial", Font.PLAIN, 14));
         drawWrapped(p, question.prompt, 920, 354, 315);
 
-        
+        // Three selectable options
+        for (int i = 0; i < 3; i++) {
+            int oy = 382 + i * 58;
+
 
 
 
