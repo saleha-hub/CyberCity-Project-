@@ -197,7 +197,13 @@ public class WorldRenderer {
         if (b.attacked) {
             g.setColor(new Color(255, 60, 70));
             g.fillRoundRect(x - 54, y - 119, 108, 25, 8, 8);
-            
+
+            g.setColor(Color.WHITE);
+            g.setFont(new Font("Arial", Font.BOLD, 12));
+            g.drawString("UNDER ATTACK", x - 46, y - 102);
+        }
+    }
+
 
 
 
