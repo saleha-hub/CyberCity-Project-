@@ -145,6 +145,8 @@ public class HUDRenderer {
         p.setFont(new Font("Arial", Font.BOLD, 14));
         p.drawString("MITIGATION QUESTION " + (activeAttack.completed + 1) + "/3", 920, 328);
 
+        
+
 
 
 
