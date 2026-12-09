@@ -37,7 +37,7 @@ public class WorldRenderer {
         };
         for (int[] t : trees) {
             g.setColor(new Color(4, 25, 30, 90));
-            
+            g.fillOval(t[0] - 17, t[1] + 10, 38, 13);
 
 
 
