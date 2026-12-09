@@ -20,7 +20,9 @@ public class WorldRenderer {
 
         drawEnvironment(g);
         drawRoads(g, panel);
-        
+        drawObstacles(g, panel);
+
+        for (BuildingInfo b : panel.buildings) {
 
 
 
