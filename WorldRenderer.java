@@ -86,7 +86,9 @@ public class WorldRenderer {
     }
 
     private static void drawCone(Graphics2D g, int x, int y) {
-        
+        Polygon p = new Polygon(
+                new int[]{x, x - 9, x + 9},
+
 
 
 
