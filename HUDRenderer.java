@@ -30,6 +30,7 @@ public class HUDRenderer {
 
         g.setColor(Color.WHITE);
         g.setFont(new Font("Arial", Font.BOLD, 14));
+        
 
 
 
