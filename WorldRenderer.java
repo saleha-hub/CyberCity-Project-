@@ -114,6 +114,8 @@ public class WorldRenderer {
         g.fillOval((int) panel.car1X - 22, 552, 48, 15);
 
         g.setColor(new Color(190, 45, 55));
+        g.fillRoundRect((int) panel.car1X - 23, 526, 46, 24, 8, 8);
+
 
 
 
