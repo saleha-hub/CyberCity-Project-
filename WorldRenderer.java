@@ -192,6 +192,10 @@ public class WorldRenderer {
         g.setColor(new Color(190, 225, 245));
         g.setFont(new Font("Arial", Font.BOLD, 15));
         FontMetrics fm = g.getFontMetrics();
+        g.drawString(b.name, x - fm.stringWidth(b.name) / 2, y + 62);
+
+        
+
 
 
 
