@@ -163,6 +163,12 @@ public class HUDRenderer {
             p.setFont(new Font("Arial", Font.BOLD, 14));
             p.drawString((i + 1) + ".", 932, oy + 28);
 
+            p.setFont(new Font("Arial", Font.PLAIN, 13));
+            drawWrapped(p, question.options[i], 957, oy + 19, 270);
+        }
+
+
+
 
 
 
