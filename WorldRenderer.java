@@ -163,6 +163,9 @@ public class WorldRenderer {
                 new int[]{x - 45, x - 8, x + 78, x + 35},
                 new int[]{y - 65, y - 91, y - 68, y - 45}, 4
         );
+        g.setColor(new Color(6, 13, 30));
+        g.fillPolygon(side);
+
         
 
 
