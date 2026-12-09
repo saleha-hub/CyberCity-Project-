@@ -40,6 +40,7 @@ public class WorldRenderer {
             g.fillOval(t[0] - 17, t[1] + 10, 38, 13);
 
             g.setColor(new Color(93, 65, 43));
+            
 
 
 
