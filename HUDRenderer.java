@@ -101,6 +101,9 @@ public class HUDRenderer {
         Graphics2D p = (Graphics2D) g.create();
         p.translate(panelX - 900, 0);
 
+        Graphics2D p = (Graphics2D) g.create();
+        p.translate(panelX - 900, 0);
+
 
 
 
