@@ -146,6 +146,8 @@ public class HUDRenderer {
         p.drawString("MITIGATION QUESTION " + (activeAttack.completed + 1) + "/3", 920, 328);
 
         p.setColor(new Color(190, 225, 245));
+        p.setFont(new Font("Arial", Font.PLAIN, 14));
+        drawWrapped(p, question.prompt, 920, 354, 315);
 
 
 
