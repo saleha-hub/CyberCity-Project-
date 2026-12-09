@@ -14,4 +14,8 @@ public class InputHandler {
         };
 
         for (int code : codes) {
+            panel.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(
+                    KeyStroke.getKeyStroke(code, 0, false),
+                    "press" + code
+            );
 
