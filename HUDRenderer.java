@@ -22,6 +22,9 @@ public class HUDRenderer {
                 "   |   Lives: " + panel.player.lives + "/3",
                 39, 73
         );
+        // Top alert panel
+        g.setColor(new Color(12, 24, 45));
+        g.fillRoundRect(410, 27, 480, 48, 10, 10);
 
 
    
