@@ -159,6 +159,12 @@ public class WorldRenderer {
                 new int[]{x - 45, x + 35, x + 35, x - 45},
                 new int[]{y - 65, y - 45, y + 35, y + 13}, 4
         );
+        Polygon roof = new Polygon(
+                new int[]{x - 45, x - 8, x + 78, x + 35},
+                new int[]{y - 65, y - 91, y - 68, y - 45}, 4
+        );
+        
+
 
 
 
