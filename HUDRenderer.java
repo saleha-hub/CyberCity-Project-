@@ -173,6 +173,9 @@ public class HUDRenderer {
 
         p.dispose();
     }
+    private static void drawWrapped(Graphics2D g, String text, int x, int y, int width) {
+        FontMetrics fm = g.getFontMetrics();
+        StringBuilder line = new StringBuilder();
 
 
 
